@@ -52,10 +52,10 @@ For SoapySDR, open **Equipment**, select **Detect receivers**, then **Adapt to r
 | [Windows x64 installer](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-R2-Windows-x64.exe) | Fresh installation with bundled runtime, examples, receiver tools and local chat model |
 | [Upgrade package](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-R2-Atualizacao-142-147.zip) | Beta 142 or portable 147 only. Close the station and server, back up, extract separately and run **Atualizar-RF95.cmd**. Select the folder containing **app** and **runtime**. Keep the original for rollback. |
 | [Screenshot collection](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-Capturas.zip) | 32 screenshots in English and Portuguese, 2560 × 1440 |
-| [4K wallpaper pack](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Wallpapers-4K.zip) | Five AI-generated instrument panels upscaled to 3840 × 2160 |
+| [16 desktop wallpapers](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Wallpapers-EN-1440p.zip) | English interface in simulation mode, 2560 × 1440 PNG |
 | [SHA-256 checksums](SHA256SUMS.txt) | Compare all four downloads |
 
-[![Air traffic control wallpaper](docs/wallpapers/RF95-01-Torre-4K.png)](docs/wallpapers/)
+[![Broadcast TV wallpaper](docs/wallpapers/16-TV-Aberta.png)](docs/wallpapers/)
 
 [Browse the wallpaper collection →](docs/wallpapers/)
 

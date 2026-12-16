@@ -4,7 +4,7 @@
 
 Explore o espectro, sintonize uma emissora e compare o que aparece na cascata com o que você ouve. O modo de simulação permite experimentar os painéis antes de conectar um receptor.
 
-[Baixar a beta e conferir os hashes](https://github.com/Propeople2/EstacaoRF95/releases) · [32 capturas](docs/screenshots/) · [Wallpapers 4K](docs/wallpapers/) · [Relatar um bug](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) · [English](#english)
+[Baixar a beta e conferir os hashes](https://github.com/Propeople2/EstacaoRF95/releases) · [32 capturas](docs/screenshots/) · [16 wallpapers](docs/wallpapers/) · [Relatar um bug](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) · [English](#english)
 
 [![Rádio Clássico em simulação](docs/screenshots/PT/02-Radio-Classico.png)](docs/screenshots/PT/02-Radio-Classico.png)
 
@@ -14,7 +14,7 @@ Explore o espectro, sintonize uma emissora e compare o que aparece na cascata co
 | **Satélites** | **Clima** |
 | [![Satélites](docs/screenshots/PT/04-Satelites.png)](docs/screenshots/PT/04-Satelites.png) | [![Clima](docs/screenshots/PT/06-Clima.png)](docs/screenshots/PT/06-Clima.png) |
 
-As imagens mostram dados de demonstração. Os wallpapers são artes conceituais ampliadas para 3840 × 2160.
+As imagens mostram dados de demonstração. Os 16 wallpapers mostram a interface em inglês em PNG de 2560 × 1440.
 
 ## Primeiro teste
 
