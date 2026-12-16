@@ -8,6 +8,8 @@ Windows x64 &nbsp; · &nbsp; Beta 0.970.153 R2 &nbsp; · &nbsp; English + Portug
 
 [**Download the beta**](https://github.com/Propeople2/EstacaoRF95/releases/tag/v0.970.153-r2) &nbsp; · &nbsp; [**See all 16 panels**](docs/screenshots/) &nbsp; · &nbsp; [**Report a bug**](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) &nbsp; · &nbsp; [**Ler em português**](README.pt-BR.md)
 
+[**Browse source code**](https://github.com/Propeople2/EstacaoRF95/tree/main/src) · [**Download source ZIP**](https://github.com/Propeople2/EstacaoRF95/archive/refs/heads/main.zip) · [Build instructions](#build-the-public-core) · [16 wallpapers](docs/wallpapers/)
+
 [![Classic Radio showing the tuning dial, dual frequency displays, spectrum and waterfall](docs/screenshots/EN/02-Radio-Classico.png)](docs/screenshots/EN/02-Radio-Classico.png)
 
 *Classic Radio in simulation. Click any screenshot to open it at full resolution.*

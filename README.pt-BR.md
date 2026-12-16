@@ -6,6 +6,8 @@ Explore o espectro, sintonize uma emissora e compare o que aparece na cascata co
 
 [Baixar a beta e conferir os hashes](https://github.com/Propeople2/EstacaoRF95/releases) · [32 capturas](docs/screenshots/) · [16 wallpapers](docs/wallpapers/) · [Relatar um bug](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) · [English](#english)
 
+[**Ver código**](https://github.com/Propeople2/EstacaoRF95/tree/main/src) · [**Baixar código em ZIP**](https://github.com/Propeople2/EstacaoRF95/archive/refs/heads/main.zip) · [Como compilar](#compilar-sem-o-instalador)
+
 [![Rádio Clássico em simulação](docs/screenshots/PT/02-Radio-Classico.png)](docs/screenshots/PT/02-Radio-Classico.png)
 
 | Busca de Sinais | Aviões |
