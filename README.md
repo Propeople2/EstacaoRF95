@@ -1,62 +1,95 @@
+<div align="center">
+
 # Estação RF 95
 
-**Rádio definido por software para Windows x64** · Beta 0.970.153 R2 · Português e inglês
+**A software-defined radio workbench for Windows, with the feel of a classic receiver.**
 
-Explore o espectro, sintonize uma emissora e compare o que aparece na cascata com o que você ouve. O modo de simulação permite experimentar os painéis antes de conectar um receptor.
+Windows x64 &nbsp; · &nbsp; Beta 0.970.153 R2 &nbsp; · &nbsp; English + Português &nbsp; · &nbsp; Simulation included
 
-[Baixar a beta e conferir os hashes](https://github.com/Propeople2/EstacaoRF95/releases) · [32 capturas](docs/screenshots/) · [Wallpapers 4K](docs/wallpapers/) · [Relatar um bug](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) · [English](#english)
+[**Download the beta**](https://github.com/Propeople2/EstacaoRF95/releases/tag/v0.970.153-r2) &nbsp; · &nbsp; [**See all 16 panels**](docs/screenshots/) &nbsp; · &nbsp; [**Report a bug**](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) &nbsp; · &nbsp; [**Ler em português**](README.pt-BR.md)
 
-[![Rádio Clássico em simulação](docs/screenshots/PT/02-Radio-Classico.png)](docs/screenshots/PT/02-Radio-Classico.png)
+[![Classic Radio showing the tuning dial, dual frequency displays, spectrum and waterfall](docs/screenshots/EN/02-Radio-Classico.png)](docs/screenshots/EN/02-Radio-Classico.png)
 
-| Busca de Sinais | Aviões |
+*Classic Radio in simulation. Click any screenshot to open it at full resolution.*
+
+</div>
+
+## From a peak on the spectrum to a signal you can hear
+
+Estação RF 95 brings radio tuning, spectrum analysis, recording and signal decoding into one desktop interface. Start with a simulated signal, open a saved I/Q recording, or connect a compatible SDR receiver. Turn the dial, watch the signal move across the spectrum and use the waterfall to see how it changes over time.
+
+| [![Signal Search](docs/screenshots/EN/01-Busca-de-Sinais.png)](docs/screenshots/EN/01-Busca-de-Sinais.png) | [![Aircraft](docs/screenshots/EN/03-Avioes.png)](docs/screenshots/EN/03-Avioes.png) |
 |---|---|
-| [![Busca](docs/screenshots/PT/01-Busca-de-Sinais.png)](docs/screenshots/PT/01-Busca-de-Sinais.png) | [![Aviões](docs/screenshots/PT/03-Avioes.png)](docs/screenshots/PT/03-Avioes.png) |
-| **Satélites** | **Clima** |
-| [![Satélites](docs/screenshots/PT/04-Satelites.png)](docs/screenshots/PT/04-Satelites.png) | [![Clima](docs/screenshots/PT/06-Clima.png)](docs/screenshots/PT/06-Clima.png) |
+| **Find a signal** · Sweep a band, compare peaks and inspect promising frequencies. | **Follow aircraft** · Explore ADS-B positions, tracks, altitude and speed. |
+| [![Satellites](docs/screenshots/EN/04-Satelites.png)](docs/screenshots/EN/04-Satelites.png) | [![Maritime](docs/screenshots/EN/05-Maritima.png)](docs/screenshots/EN/05-Maritima.png) |
+| **Plan a satellite pass** · Browse orbital data and explore telemetry tools. | **Explore maritime traffic** · Inspect AIS messages and vessel positions. |
+| [![Workbench](docs/screenshots/EN/08-Bancada.png)](docs/screenshots/EN/08-Bancada.png) | [![Weather](docs/screenshots/EN/06-Clima.png)](docs/screenshots/EN/06-Clima.png) |
+| **Inspect a recording** · Revisit samples, examine waveforms and compare results. | **Read weather data** · Explore weather imagery and sensor measurements. |
 
-As imagens mostram dados de demonstração. Os wallpapers são artes conceituais ampliadas para 3840 × 2160.
+The illustrated panels use demonstration data. Live results depend on your antenna, receiver, location and the signal format. The station also includes amateur radio tools, a recording archive, a local AI assistant and an experimental TV panel. The assistant can help interpret observations. Check its suggestions against decoder output. Live Brazilian digital TV reception through HackRF is still experimental.
 
-## Primeiro teste
+## Try it without an antenna
 
-1. Em [Releases](https://github.com/Propeople2/EstacaoRF95/releases), escolha **RF95-Beta153-R2-Windows-x64.exe** para uma instalação nova. Confira a integridade antes de executar. Instale em uma pasta vazia. Use **Abrir-Estacao-RF95.cmd** na pasta instalada.
-2. Selecione **Simulação → Primeiro sinal**. Experimente **Rádio Clássico**, altere a sintonia e use **SKIP**. Experimente salvar uma favorita e reabrir a estação.
-3. Com uma placa compatível, confira a fonte em **Equipamento**. HackRF One e ADALM-Pluto têm integrações próprias. RTL-SDR, Airspy e LimeSDR são experimentais via SoapySDR. Use um aparelho por driver e tente **Detectar placas → Adaptar à placa**. Drivers USB podem ser necessários. A validação física de todos os modelos continua pendente.
-4. Para atualizar a Beta 142 ou portátil 147, feche a estação e o servidor, faça backup e extraia o ZIP de atualização à parte. Execute **Atualizar-RF95.cmd** e selecione a pasta que contém `app` e `runtime`. O atualizador cria uma cópia nova. Para voltar, feche a nova e abra a original.
+1. [Download the Windows x64 installer](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-R2-Windows-x64.exe) and [check its SHA-256](#verify-your-download). The installer is **unsigned**. Install into an empty folder and launch **Abrir-Estacao-RF95.cmd**.
+2. Select **Simulation** and **First signal**. Choose **EN** if the interface opens in Portuguese.
+3. Open **Classic Radio**. Turn the tuning dial, change the step size and try **SKIP**. Watch the frequency display and waterfall as you tune.
+4. Save a favorite, reopen the station and check whether it comes back. [Tell us what happened](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md).
 
-## Integridade e privacidade
+### Bring your own receiver
 
-O instalador **não tem assinatura digital**. O Windows pode exibir um alerta. Mantenha as proteções ativas. Se preferir, revise e compile o código abaixo. Para comparar o SHA-256, abra o PowerShell na pasta do download.
+| Receiver | Connection | Beta status |
+|---|---|---|
+| HackRF One | Native integration | USB driver required |
+| ADALM-Pluto | Native integration | Check the device connection and supported range |
+| RTL-SDR, Airspy, LimeSDR | SoapySDR | Experimental. Use one device per driver |
+
+For SoapySDR, open **Equipment**, select **Detect receivers**, then **Adapt to receiver**. Check the frequency and sample rate before starting. Hardware validation is still in progress. Please include your model and driver version when reporting a problem.
+
+## Downloads
+
+| File | When to use it |
+|---|---|
+| [Windows x64 installer](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-R2-Windows-x64.exe) | Fresh installation with bundled runtime, examples, receiver tools and local chat model |
+| [Upgrade package](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-R2-Atualizacao-142-147.zip) | Beta 142 or portable 147 only. Close the station and server, back up, extract separately and run **Atualizar-RF95.cmd**. Select the folder containing **app** and **runtime**. Keep the original for rollback. |
+| [Screenshot collection](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Beta153-Capturas.zip) | 32 screenshots in English and Portuguese, 2560 × 1440 |
+| [4K wallpaper pack](https://github.com/Propeople2/EstacaoRF95/releases/download/v0.970.153-r2/RF95-Wallpapers-4K.zip) | Five AI-generated instrument panels upscaled to 3840 × 2160 |
+| [SHA-256 checksums](SHA256SUMS.txt) | Compare all four downloads |
+
+[![Air traffic control wallpaper](docs/wallpapers/RF95-01-Torre-4K.png)](docs/wallpapers/)
+
+[Browse the wallpaper collection →](docs/wallpapers/)
+
+## Verify your download
+
+Open PowerShell in the download folder and run
 
 ```powershell
 Get-FileHash .\RF95-Beta153-R2-Windows-x64.exe -Algorithm SHA256
 ```
 
-Valor esperado para R2
+Expected SHA-256 for the R2 installer
 
 ```text
 8534944272022EB5B551E67C3A0ED6F614325041B98AF4FFB5CF7A478D56BCD8
 ```
 
-Um hash igual identifica os bytes da distribuição. Ele sozinho não comprova a segurança do executável. O servidor da interface usa 127.0.0.1 em porta variável. Mantenha o link de sessão privado. Antes de anexar capturas em Issues, oculte identificadores, endereços, caminhos, horários e coordenadas pessoais.
+A match confirms that the file matches the published checksum. It cannot establish that the program is safe. Keep Windows protections enabled. You can also inspect and compile the core yourself.
 
-## Compilar sem o instalador
+## Build the public core
 
-Requisitos para o núcleo em Windows x64: SDK .NET 8 e navegador moderno. Baixe **Code → Download ZIP**, extraia e abra o PowerShell na pasta que contém este README.
+On Windows x64, install the .NET 8 SDK and use a modern browser. Select **Code → Download ZIP**, extract the archive and run these commands from the directory containing this README.
 
 ```powershell
 dotnet publish .\src\EstacaoRF95.csproj -c Release -o .\build
 .\build\EstacaoRF95.exe
 ```
 
-O projeto inclui o servidor C#, a interface web e os recursos visuais da beta. A compilação local serve para revisar e testar a interface e a simulação. Os exemplos binários de protocolo, ferramentas externas de recepção e decodificação, runtime empacotado e modelo de conversa não acompanham a compilação do núcleo. Para testar o conjunto distribuído, use a versão em Releases. A rota SSH privada do N100 está desativada na edição pública.
+This builds the C# server and web interface for local testing. It does not reproduce the installer byte for byte. The packaged runtime, external receiver and decoder tools, binary sample fixtures and local chat model are separate. The private N100 SSH route is disabled in the public build.
 
-- [Servidor e rotas locais](src/Program.cs) · [Interface](src/wwwroot/app.js) · [Componentes web e licenças](src/wwwroot/vendor/)
-- [Receita do instalador, scripts e lista de componentes](packaging/) · O arquivo Inno Setup pressupõe a distribuição montada. Este projeto não reproduz o instalador byte por byte.
+[Server and API](src/Program.cs) · [Interface](src/wwwroot/app.js) · [Web dependencies and notices](src/wwwroot/vendor/) · [Packaging scripts and component list](packaging/)
 
-## English
+## Help test the beta
 
-Explore the radio spectrum on Windows x64. Start with **Simulation** and try tuning, SKIP and favorites before connecting hardware. [Browse all 16 screens in both languages](docs/screenshots/) or [report a bug](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md).
+[Open a bug report](https://github.com/Propeople2/EstacaoRF95/issues/new?template=bug.md) with your Windows version, receiver or simulation mode, steps to reproduce, expected behavior and actual result. Reports in English or Portuguese are welcome.
 
-The [beta installer](https://github.com/Propeople2/EstacaoRF95/releases) is unsigned. Compare its SHA-256 with the value above before running. Use an empty folder for a fresh install. The upgrade ZIP is for Beta 142 and portable 147 only. Back up your data first.
-
-To inspect and build the public core yourself, use the two PowerShell commands above with the .NET 8 SDK. External decoders, binary sample files, the bundled runtime and the chat model are separate. Hardware support varies by driver. Screenshots use simulated data. Never post session links, private recordings or unredacted diagnostics.
+The interface uses a local server on 127.0.0.1 with a session-specific URL. Keep that link private. Remove names, addresses, coordinates, serial numbers and tokens from screenshots. Avoid posting raw recordings or complete diagnostic files.
