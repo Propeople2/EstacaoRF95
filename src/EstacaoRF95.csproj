@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RF95Release>0.970.153</RF95Release>
+    <DefineConstants>$(DefineConstants);RF95_PUBLIC</DefineConstants>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EstacaoRF95</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RF95Release)' != ''">
+    <AssemblyMetadata Include="RF95Release" Value="$(RF95Release)" />
+  </ItemGroup>
+</Project>

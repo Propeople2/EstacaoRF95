@@ -1,0 +1,726 @@
+/* Crops from the generated hardware plates. Labels and instrument data stay live. */
+.desk101-graphite {
+  --radio-parts:url(assets/rf95-pecas-radio-v3.png);
+  --radio-switches:url(assets/rf95-chaves-radio-v3.png);
+  --radio-instrument-parts:url(assets/rf95-instrumentos-radio-v3.png);
+  --atlas-width:1448;
+  --atlas-height:1086;
+}
+.desk101-graphite,
+.desk101-graphite :is(.radio-lcd,.desk101-vfos,button,.rotor,.front-lever,.desk101-knob-bank,.receiver-rf .instrument,[data-action=radio-power] i) {
+  --part-size:calc(100% * var(--atlas-width) / var(--part-width)) calc(100% * var(--atlas-height) / var(--part-height));
+  --part-position:calc(100% * var(--part-x) / (var(--atlas-width) - var(--part-width)))
+    calc(100% * var(--part-y) / (var(--atlas-height) - var(--part-height)));
+}
+
+.radioSurface .desk101-graphite {
+  --part-x:1091;
+  --part-y:5;
+  --part-width:350;
+  --part-height:348;
+  --panel-metal:linear-gradient(145deg,#12181b22,#05080dae),var(--radio-parts) var(--part-position)/var(--part-size) no-repeat;
+}
+
+.radioSurface .desk101-graphite .desk101-vfos .radio-lcd:not(.lcd-light) {
+  --part-x:9;
+  --part-y:94;
+  --part-width:344;
+  --part-height:191;
+  padding:clamp(.55rem,1.2vw,1.25rem) clamp(.72rem,2vw,2.3rem);
+  border:0;
+  background:#080b0f var(--radio-parts) var(--part-position)/var(--part-size) no-repeat;
+  box-shadow:0 .12rem .22rem #000c;
+}
+.radioSurface .desk101-graphite .desk101-vfos .radio-lcd-secondary:not(.lcd-light) {
+  --part-x:373;
+  --part-y:94;
+  --part-width:340;
+}
+
+.radioSurface .desk101-graphite .radio-lcd :is(small,footer) { color:#98b2c8; }
+.radioSurface .desk101-graphite .radio-lcd small b { color:#bdeede; }
+.radioSurface .desk101-graphite .radio-lcd > span { color:#acbccb; }
+.radioSurface .desk101-graphite .radio-lcd.lcd-light :is(small,footer,small b) { color:#273e49; }
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical {
+  gap:0;
+  align-items:baseline;
+  filter:none;
+  font-family:Bahnschrift,"Segoe UI",Tahoma,sans-serif;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical .lcd-digit {
+  display:inline-grid;
+  place-items:center;
+  width:.62em;
+  height:1em;
+  color:inherit;
+  font:inherit;
+  font-style:normal;
+  text-shadow:inherit;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical button.digit-step {
+  background:none;
+  border:0;
+  box-shadow:none;
+  transform:none;
+}
+.radioSurface .desk101-graphite .radio-lcd:not(.lcd-light) strong {
+  color:#eff8ff;
+  text-shadow:0 0 .1em #8bd2f3a0,0 .025em .035em #04090c;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical .digit-step.active {
+  box-shadow:0 .04em #81ddee;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical .digit-step:hover:enabled {
+  background:#69b9d427;
+}
+.radioSurface .desk101-graphite .desk101-vfos:not(:has(.lcd-light)) {
+  gap:.1rem;
+  padding:.4rem .6rem;
+  border-radius:.36rem;
+  background:#070b10 url(assets/rf95-vidro-frequencia-v1.png) center/100% 100% no-repeat;
+  box-shadow:0 .12rem .22rem #000c,inset 0 0 0 1px #8caabc60;
+}
+.radioSurface .desk101-graphite .desk101-vfos:not(:has(.lcd-light)) .radio-lcd {
+  min-width:0;
+  padding:clamp(.32rem,.61vw,.9rem) clamp(.35rem,.85vw,1.1rem);
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+.radioSurface .desk101-graphite .desk101-vfos:not(:has(.lcd-light)) .radio-lcd+.radio-lcd {
+  border-left:1px solid #9ec8da35;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical .lcd-detail {
+  font-size:.82em;
+}
+.radioSurface .desk101-graphite .radio-lcd .lcd-optical .lcd-group-start {
+  margin-inline-start:.12em;
+}
+@supports (background-clip:text) {
+  .radioSurface .desk101-graphite .radio-lcd:not(.lcd-light) .lcd-filament {
+    background:#e3f5fb url(assets/rf95-fosforo-digito-v1.png) center/90px 90px repeat;
+    background-clip:text;
+    color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 .04em #94e9ffb0);
+  }
+  .radioSurface .desk101-graphite .radio-lcd-secondary:not(.lcd-light) .lcd-filament {
+    filter:brightness(.88) drop-shadow(0 0 .035em #a5c2f795);
+  }
+  @media(forced-colors:active) {
+    .radioSurface .desk101-graphite .radio-lcd:not(.lcd-light) .lcd-filament { color:CanvasText; filter:none; }
+  }
+}
+.radioSurface .desk101-graphite .receiver-rf .screen:has(#radioFall)::after {
+  content:"";
+  position:absolute;
+  inset:var(--screen-inset-top,0) var(--screen-inset-x,0) var(--screen-inset-bottom,0);
+  border-radius:inherit;
+  background:url(assets/rf95-vidro-espectro-radio-v1.png) center/100% 100% no-repeat;
+  mix-blend-mode:screen;
+  opacity:.42;
+  pointer-events:none;
+}
+.receiver-off .desk101-graphite .receiver-rf .screen:has(#radioFall)::after { opacity:.12; }
+.radioSurface .desk101-graphite .receiver-keys .keygrid {
+  gap:.24rem;
+  padding:.3rem;
+  border:1px inset #697579;
+  border-radius:.2rem;
+  background:#11161b;
+}
+.radioSurface .desk101-graphite .receiver-keys .keygrid button {
+  min-height:clamp(1.8rem,2.22vh,3.3rem);
+  font-weight:bold;
+}
+
+.radioSurface .desk101-graphite .receiver-rf .instrument {
+  --atlas-width:1254;
+  --atlas-height:1254;
+  --part-x:5;
+  --part-y:151;
+  --part-width:619;
+  --part-height:328;
+  padding:clamp(.22rem,.55vw,.72rem);
+  border:0;
+  background:#080b0e var(--radio-instrument-parts) var(--part-position)/var(--part-size) no-repeat;
+  box-shadow:0 .16rem .25rem #000e;
+}
+
+.radioSurface .desk101-graphite .desk101-knob-bank {
+  --atlas-width:1254;
+  --atlas-height:1254;
+  --part-x:633;
+  --part-y:705;
+  --part-width:615;
+  --part-height:410;
+  align-self:start;
+  padding:clamp(.8rem,1.15vw,1.7rem) clamp(.42rem,.66vw,1rem);
+  border:0;
+  background:#171a1b var(--radio-instrument-parts) var(--part-position)/var(--part-size) no-repeat;
+}
+.radioSurface .desk101-graphite .desk101-knob-bank::before,
+.radioSurface .desk101-graphite .desk101-knob-bank::after { content:none; }
+.radioSurface .desk101-graphite :is(.desk101-glass,.desk101-bank)::before,
+.radioSurface .desk101-graphite :is(.desk101-glass,.desk101-bank)::after { content:none; }
+.radioSurface .desk101-graphite .desk101-knob-bank .receiver-rotaries { background:transparent; border:0; }
+.radioSurface .desk101-graphite .desk101-left {
+  display:grid;
+  align-content:start;
+  gap:.4rem;
+  min-width:0;
+}
+.radioSurface .desk101-left .control-bank {
+  min-width:0;
+  padding:.24rem;
+  background:#161d21e8;
+  border:1px solid #4a555d;
+  box-shadow:inset 0 1px #93a5b83e,0 2px 3px #080c10;
+}
+.radioSurface .desk101-left .control-bank>b {
+  display:block;
+  color:#dfcfa8;
+  padding:.12rem .27rem;
+  font:700 clamp(.69rem,.58vw,1rem)/1.15 Consolas,monospace;
+  text-transform:uppercase;
+}
+.radioSurface .desk101-left .control-bank>.tools {
+  gap:.16rem;
+  padding:.12rem;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+#workbench .radioSurface .desk101-left .control-bank button {
+  min-height:1.6em;
+  padding:.3em .45em;
+  font:700 clamp(.66rem,.52vw,.85rem)/1.05 Consolas,monospace;
+}
+#workbench .radioSurface .desk101-left .control-bank .radio-record-key { color:#ffd0c1; }
+.radioSurface .desk101 .radio-front-filters {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.3rem;
+  min-width:0;
+  padding:.32rem;
+  border:1px solid #58626a;
+  background:#151b1f;
+  box-shadow:inset 0 1px #8a9ca747,0 .22rem .35rem #050609b2;
+}
+.radio-front-filters .front-filter-knobs {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.23rem;
+}
+.radioSurface .desk101 .front-filter-knobs .rotary-cell {
+  min-width:0;
+  min-height:0;
+  padding:.23rem .13rem;
+  gap:.12rem;
+  background:#292d30;
+  border:1px inset #58626a;
+  font-size:clamp(.73rem,.64vw,.95rem);
+}
+.radioSurface .desk101 .front-filter-knobs .receiver-dial {
+  width:min(76%,clamp(1.65rem,2.02vw,3.55rem));
+}
+.radio-front-filters .control-bank {
+  min-width:0;
+  padding:.23rem;
+  background:#222a2e;
+  color:#e1e8e8;
+  border:1px inset #515e64;
+}
+.radio-front-filters .control-bank>b {
+  display:block;
+  padding:.1rem .22rem;
+  color:#dfcda4;
+  font:700 clamp(.67rem,.6vw,.95rem)/1.1 Consolas,monospace;
+  text-transform:uppercase;
+}
+.radio-front-filters .control-bank>.tools {
+  gap:.24rem;
+  padding:.16rem;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.radio-front-passband .pbt-readings {
+  min-width:0;
+  font-size:clamp(.65rem,.56vw,.85rem);
+}
+.radio-front-agc :is(input,select) { max-width:100%; }
+.radio-front-agc input[type=number] { width:5em; }
+.radioSurface .radio-choice {
+  display:inline-grid;
+  gap:.19em;
+  min-width:0;
+  max-width:100%;
+  padding:.21em .32em .3em;
+  background:#171e23;
+  border:1px inset #626b70;
+  border-radius:.17em;
+}
+.radioSurface .radio-choice>span {
+  color:#f4dfae;
+  font:700 .73em/1.2 Consolas,monospace;
+  letter-spacing:.025em;
+}
+.radioSurface .radio-choice-keys {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.19em;
+  min-width:0;
+}
+.radioSurface .receiver-case .radio-choice-keys button {
+  min-height:1.65em;
+  padding:.24em .42em;
+  font-size:.89em;
+  border-radius:.14em;
+}
+.radioSurface .receiver-case .radio-choice-keys button[aria-pressed=true] {
+  border-bottom-color:#61a687;
+}
+.radioSurface .radio-tool-deck>.radio-choice { flex:1 1 8rem; }
+.radioSurface .receiver-case .radio-front-agc input[type=range] {
+  width:100%;
+  min-width:5em;
+  accent-color:#a3d8c0;
+}
+.radioSurface .desk101 .control-bank .instrument-choice-keys {
+  display:flex;
+  flex:1 1 100%;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.16rem;
+  min-width:0;
+  padding:.16rem .21rem;
+  border:1px inset #555e63;
+  background:#14191c;
+}
+.radioSurface .desk101 .control-bank .instrument-choice-keys>b {
+  flex:1 1 100%;
+  color:#e6d5b1;
+  font:700 clamp(.63rem,.53vw,.85rem)/1.1 Consolas,monospace;
+}
+#workbench .radioSurface .desk101 .control-bank .instrument-choice-keys button {
+  min-height:1.55em;
+  padding:.18em .27em;
+  font:700 clamp(.64rem,.53vw,.85rem)/1 Consolas,monospace;
+}
+.radioSurface .af-scope-keys {
+  display:flex;
+  gap:.24rem;
+  flex-wrap:wrap;
+  padding:.18rem .24rem;
+}
+.radioSurface .af-scope-keys .radio-choice { flex:0 0 auto; }
+.radioSurface .af-scope-keys .radio-choice-keys button[aria-pressed="true"] {
+  border-color:#679e95;
+  color:#d2fff0;
+}
+.radioSurface .receiver-auxiliary {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,.92fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:.45rem;
+  margin-top:.45rem;
+  padding:clamp(.65rem,1vw,1rem) clamp(.9rem,3vw,5.5rem);
+  color:#e9eef1;
+  background:#24282a url(assets/rf95-chapa-auxiliar-radio-v7.png) center/100% 162% no-repeat;
+  box-shadow:0 .25rem .65rem #090b0dc9;
+}
+.radioSurface .receiver-auxiliary :is(.receiver-auxiliary-cs,#radioFuncKeys,.control-bank) {
+  min-width:0;
+  background:#141c2059;
+  border:1px solid #515d648a;
+}
+.radioSurface .receiver-auxiliary .control-bank {
+  padding:.32rem;
+}
+.radioSurface .receiver-auxiliary #radioFuncKeys>.control-bank {
+  border:0;
+}
+.radioSurface .receiver-auxiliary .control-bank>b {
+  color:#efdbab;
+  font:700 .8em Consolas,monospace;
+  text-transform:uppercase;
+}
+.radioSurface .receiver-auxiliary .tools {
+  margin:0;
+  background:none;
+  border:0;
+  color:inherit;
+  box-shadow:none;
+  gap:.32rem;
+  align-items:center;
+  padding:.3rem;
+}
+.radioSurface .receiver-auxiliary-cs .radio-choice {
+  display:grid;
+  margin:.3rem;
+  border-color:#60686b;
+  background:#10171bc0;
+}
+.radioSurface .receiver-auxiliary-cs .radio-choice-keys {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:.29rem;
+}
+.radioSurface .receiver-auxiliary button {
+  min-height:2.38em;
+  padding:.33em .54em;
+  white-space:normal;
+}
+.radioSurface .receiver-auxiliary-cs .radio-choice-keys button { min-height:2.75em; }
+.radioSurface .receiver-auxiliary label { font-size:.86em; }
+.radioSurface .receiver-auxiliary input[type=number] { width:6em; }
+.radioSurface .receiver-auxiliary output {
+  display:inline-block;
+  padding:.28em .45em;
+  color:#bdf1d3;
+  background:#071312;
+  border:1px inset #4b615d;
+  font:700 .84em/1.3 Consolas,monospace;
+}
+.radioSurface .receiver-auxiliary button:focus-visible { outline-offset:2px; }
+@media (max-width:1220px) {
+  .radioSurface .receiver-auxiliary {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    background-size:cover;
+  }
+  .radioSurface .receiver-auxiliary-cs { grid-column:1/-1; }
+}
+@media (max-width:680px) {
+  .radioSurface .receiver-auxiliary { grid-template-columns:minmax(0,1fr); }
+  .radioSurface .receiver-auxiliary-cs .radio-choice-keys { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1460px) and (max-height:1140px) {
+  .radioSurface .desk101 .receiver-rf:not(.scope-large) .screen {
+    min-height:clamp(4rem,7.35vh,6rem);
+  }
+}
+#workbench .radioSurface .radio-front-filters .control-bank button {
+  min-height:1.7em;
+  padding:.29em .48em;
+  font:700 clamp(.67rem,.56vw,.85rem)/1.1 Consolas,monospace;
+}
+@media(max-height:1150px) {
+  .radioSurface .desk101 .radio-front-filters,
+  .radioSurface .desk101 .radio-front-filters .rotary-cell,
+  .radioSurface .desk101 .radio-front-filters .control-bank { padding:.14rem; }
+}
+@media(max-width:1459px) {
+  .radioSurface .desk101 .desk101-left { grid-column:1/-1; }
+}
+@media(min-width:1050px) and (max-width:1459px) {
+  .radioSurface .desk101 {
+    grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+    grid-template-areas:"top top" "keys keys" "displays tuning" "audio audio";
+  }
+  .radioSurface .desk101>header { grid-area:top; }
+  .radioSurface .desk101 .desk101-fixed { grid-area:keys; }
+  .radioSurface .desk101 .desk101-glass { grid-area:displays; }
+  .radioSurface .desk101 .desk101-bank { grid-area:tuning; }
+  .radioSurface .desk101 .desk101-left { grid-area:audio; }
+}
+
+.radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step) {
+  --part-y:441;
+  --part-width:341;
+  --part-height:213;
+  --key-rest:12;
+  --key-pressed:373;
+  --part-x:var(--key-rest);
+  background:#0b0e10 var(--radio-parts) var(--part-position)/var(--part-size) no-repeat;
+  border-color:#090c0e;
+  box-shadow:0 .1em .16em #000b;
+}
+.radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step):is(.active,[aria-pressed=true],.key-green) {
+  --key-rest:737;
+  --key-pressed:1097;
+}
+.radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step):is(.key-red,[data-front-fixed][data-action=save],[data-front-fixed][data-action^=listen-wav]) {
+  --part-y:804;
+  --key-rest:12;
+  --key-pressed:373;
+}
+.radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step):enabled:is(:active,[data-key-held]) {
+  --part-x:var(--key-pressed);
+  background-position:var(--part-position);
+  box-shadow:inset 0 1px 2px #0008;
+}
+
+.radioSurface .desk101-graphite .main-dial .rotor {
+  --part-x:733;
+  --part-y:729;
+  --part-width:340;
+  --part-height:340;
+  background:#0b0d0e var(--radio-parts) var(--part-position)/var(--part-size) no-repeat;
+  box-shadow:0 .17rem .3rem #000d;
+}
+.radioSurface .desk101-graphite .receiver-dial:not(.main-dial,[data-rotary=mpvd]) .rotor {
+  --part-x:1144;
+  --part-y:783;
+  --part-width:240;
+  --part-height:240;
+  background:#0c0f11 var(--radio-parts) var(--part-position)/var(--part-size) no-repeat;
+}
+.radioSurface .desk101-graphite .tuning-stage [data-rotary=mpvd] .rotor {
+  --atlas-width:1254;
+  --atlas-height:1254;
+  --part-x:24;
+  --part-y:629;
+  --part-width:576;
+  --part-height:576;
+  background:#090b0c var(--radio-instrument-parts) var(--part-position)/var(--part-size) no-repeat;
+}
+
+.radioSurface .desk101-graphite :is(.front-lever,[data-front-fixed][data-action=radio-power] i) {
+  --atlas-width:1536;
+  --atlas-height:1024;
+  border:0;
+  background:#080b0d var(--radio-switches) var(--part-position)/var(--part-size) no-repeat;
+  box-shadow:none;
+}
+.radioSurface .desk101-graphite .front-lever {
+  --part-x:101;
+  --part-y:30;
+  --part-width:313;
+  --part-height:504;
+  width:.93em;
+  height:1.39em;
+  border-radius:.14em;
+}
+.radioSurface .desk101-graphite .front-lever::before,
+.radioSurface .desk101-graphite .front-lever::after { content:none; }
+.radioSurface .desk101-graphite [aria-pressed=true] > .front-lever { --part-x:613; }
+.radioSurface .desk101-graphite button:active > .front-lever { --part-x:1125; }
+.radioSurface .desk101-graphite [data-front-fixed][data-action=radio-power] i {
+  --part-x:18;
+  --part-y:620;
+  --part-width:474;
+  --part-height:328;
+  width:.92em;
+  height:.62em;
+  border-radius:.12em;
+}
+.radioSurface .desk101-graphite [data-front-fixed][data-action=radio-power][aria-pressed=true] i {
+  --part-x:532;
+  background:#102015 var(--radio-switches) var(--part-position)/var(--part-size) no-repeat;
+  box-shadow:0 0 .24rem #78ec6563;
+}
+
+/* Each control uses its own plate, independently of its mounting panel. */
+.desk101-graphite :is(button,.rotor) {
+  --atlas-width:1448;
+  --atlas-height:1086;
+}
+@media (min-width: 1460px) and (min-height:820px) and (min-aspect-ratio: 8/5) {
+  .radioSurface .receiver-case .desk101-graphite { zoom:.88; gap:.32rem; padding:.36rem; }
+  .radioSurface .desk101-graphite .receiver-monitor:not(:has(.scope-large)) { zoom:.84; }
+  .radioSurface .desk101-graphite .desk101-knob-bank { padding-block:.65rem; }
+  .radioSurface .desk101-graphite .desk101-glass { padding-block:.3rem; }
+  .radioSurface .desk101-graphite .receiver-rf:not(.scope-large) .screen { min-height:8.3vh; }
+}
+.radioSurface .desk101-graphite .receiver-keys>.tools {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;
+}
+.radioSurface .desk101-graphite .receiver-keys>.tools :is(button,output) {
+  min-width:0; white-space:normal; text-align:center; align-content:center;
+}
+.radioSurface .desk101-graphite .receiver-keys>.tools [data-action=radio-events] {grid-column:1/-1}
+@media (min-width:1460px) and (min-height:820px) and (min-aspect-ratio:8/5) {
+  .radioSurface .desk101-graphite .desk101-glass .receiver-monitor {
+    grid-template-columns:minmax(0,1fr) minmax(0,2.55fr);
+  }
+  .radioSurface .desk101-graphite .receiver-monitor>.receiver-meter:first-child>.tools {
+    display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:.24rem;height:100%;
+  }
+  .radioSurface .desk101-graphite .receiver-meter:first-child>.tools button {
+    min-width:0;white-space:normal;font-size:.84rem;
+  }
+  .radioSurface .desk101-graphite .receiver-meter:first-child>.tools [data-action=acquire] {grid-column:1/-1}
+  .radioSurface .desk101-graphite .receiver-monitor>.receiver-meter:last-child {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(38%,1fr));align-content:start;
+  }
+  .radioSurface .desk101-graphite .receiver-monitor .af-scope-controls {grid-column:1/-1}
+  .radioSurface .desk101-graphite .desk101-bands {
+    display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.19rem;
+  }
+  .radioSurface .desk101-graphite .desk101-bands button:last-child {grid-column:span 2}
+  .radioSurface .desk101-graphite .desk101-bank .receiver-center {display:flex;flex-direction:column;gap:.42rem}
+  .radioSurface .desk101-graphite .receiver-center>.tools {justify-content:center}
+}
+@media (min-width:1460px) and (min-height:820px) and (min-aspect-ratio:8/5) {
+  .radioSurface .desk101-graphite .receiver-meter:last-child:not(:has(#radioScopeExtra))>.instrument {grid-column:1/-1}
+  .radioSurface .desk101-graphite .af-scope-keys {justify-content:space-between}
+  .radioSurface .desk101-graphite .desk101-left .control-bank[aria-label="Memórias"]>.tools {
+    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.18rem;
+  }
+  .radioSurface .desk101-left .control-bank [data-action="memory-store"],
+  .radioSurface .desk101-left .control-bank[aria-label="Memórias"] .radio-choice {grid-column:span 4}
+  .radioSurface .desk101-left .control-bank [data-action="memory-bank"] {grid-column:span 2}
+  #workbench .radioSurface .desk101-left .control-bank [data-action="memory-load"]:not(:empty) {
+    min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:.05rem;
+  }
+  .radioSurface .desk101-left .control-bank [data-action="memory-load"]:has(+button) {min-width:0}
+  .radioSurface .desk101-left .control-bank:not([aria-label="Memórias"])>.tools>button,
+  .radioSurface .desk101-left .control-bank .instrument-choice-keys>button {flex-grow:1}
+  .radioSurface .desk101-graphite .receiver-rf>.tools {justify-content:space-between}
+  .radioSurface .desk101-graphite .receiver-rf>.tools>button {flex-grow:1}
+}
+@media (min-width:1460px) and (min-height:820px) and (max-width:3000px) and (min-aspect-ratio:8/5) {
+  .radioSurface .receiver-case .desk101-graphite {zoom:.82}
+}
+@media (min-width:2250px) and (max-width:3000px) and (min-aspect-ratio:8/5) {
+  .radioSurface .receiver-case .desk101-graphite {zoom:.79}
+}
+
+.radioSurface .desk101>header #dialMonitor {min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font:700 1em/1.08 Consolas,monospace;color:#9fffee;letter-spacing:.025em}
+.radioSurface .desk101>header #dialMonitor:not(:empty) {background:#051715;box-shadow:inset 0 1px 3px #000;padding-inline:.75em}
+#workbench .radioSurface .desk101 [data-rotary]:focus-visible {outline:2px solid #ffd27c;outline-offset:1px;border-radius:50%}
+@media(max-width:1550px){
+ .radioSurface .desk101>header:has(#dialMonitor:not(:empty))>span {display:none}
+}
+
+
+@media(min-width:1280px) and (min-height:720px) and (max-height:759px){
+ #workbench .radioSurface>.tools button,#workbench .radioSurface>.tools>button {font-size:11px;padding-inline:3px;min-height:21px}
+ #workbench .radioSurface .desk101>header {padding-block:1px;min-height:15px}
+}
+
+@media(min-width:1460px) and (max-width:1759px) and (min-height:820px) and (min-aspect-ratio:8/5){
+ .radioSurface .receiver-case .desk101-graphite {zoom:.615}
+ @media(min-height:854px){.radioSurface .receiver-case .desk101-graphite {zoom:.65}}
+ @media(min-height:900px){.radioSurface .receiver-case .desk101-graphite {zoom:.69}}
+ @media(min-height:945px){.radioSurface .receiver-case .desk101-graphite {zoom:.735}}
+}
+
+
+/* Keep the shaft fixed while the cap travels. */
+.receiver-dial[data-rotary] .rotor {transition:none}
+@media (prefers-reduced-motion:no-preference) {
+ .radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step):enabled {
+   transition:translate 118ms cubic-bezier(.22,.85,.28,1.24),scale 100ms ease-out;
+ }
+ .radioSurface .desk101-graphite button:not(.receiver-dial,.digit-step):enabled:is(:active,[data-key-held]) {
+   translate:0 clamp(.65px,.045vw,1.8px);
+   scale:.976;
+   transition-duration:32ms;
+ }
+ .radioSurface .desk101-graphite .receiver-dial .rotor {transition:scale 120ms ease-out}
+ .radioSurface .desk101-graphite .receiver-dial:enabled:is(:active,.is-turning) .rotor {
+   scale:.986;
+   transition-duration:48ms;
+ }
+}
+
+.rx-console95,.rx-monitor95 {display:contents}
+@media(min-width:3001px) {
+ #workbench .radioSurface .rx-console95 {display:grid;gap:5px;padding:7px;background:#14181b;border:3px ridge #485057}
+ #workbench .rx-monitor95 {display:flex;flex-wrap:wrap;gap:8px}
+ #workbench .rx-console95 .tools {flex:1 1 auto;margin:0;padding:5px;gap:6px;align-items:center;background:#21272d;border:2px groove #4b545b}
+ #workbench .rx-console95 .tools>button {
+  flex:1 0 auto;padding:8px 16px;font:600 22px/1.15 'Segoe UI',sans-serif;
+  color:#edece7;text-shadow:0 2px 2px black;border:1px solid #080b0c;
+  background:#101519 url(assets/rf95-pecas-radio-v3.png) 1.084% 50.515% /424.63% 509.86% no-repeat;
+ }
+ #workbench .rx-console95 .tools>button:is(.active,[aria-pressed=true]) {background-position-x:66.58%;color:#98ffdb}
+ #workbench .rx-console95 .tools>button:enabled:active {background-position-x:33.69%;translate:0 2px}
+ #workbench .rx-console95 .tools>button:is(.active,[aria-pressed=true]):enabled:active {background-position-x:99.1%}
+ #workbench .rx-console95 .tools>button[data-action=indicator95] {color:#ffd68a;font-family:Consolas,monospace}
+ #workbench .rx-console95 .tools>button:disabled {color:#999}
+ #workbench .rx-monitor95 label:has(meter) {color:#86ebce;font:600 21px Consolas,monospace}
+}
+@media(min-width:1200px) and (max-width:1759px) and (max-height:960px) {
+ #workbench .radioSurface .rx-console95 .tools {padding:2px;gap:2px;margin:0}
+ #workbench .radioSurface .rx-console95 .tools button {font-size:11px;padding:2px 3px;min-height:21px;flex-grow:1}
+ #workbench .rx-monitor95 label:has(meter)>span {max-width:76px}
+ #workbench .rx-monitor95 label:has(meter) {font-size:10px}
+ #workbench .rx-monitor95 .tools:has(#speech95Volume) {font-size:11px}
+}
+@media(min-width:1200px) and (max-width:1459px) and (max-height:820px) {
+ #workbench .radioSurface .receiver-case .desk101-graphite {zoom:.74}
+ #workbench .radioSurface .desk101-graphite .desk101-fixed {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #workbench .radioSurface .desk101-graphite .desk101-fixed .tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1200px) and (max-width:1459px) and (max-height:820px) {
+ #workbench .radioSurface .desk101-graphite .tuning-stage {width:83%;justify-self:center;margin-inline:auto}
+}
+
+.vfo-trim95 {display:none}
+@media(min-width:1460px) and (min-height:820px){
+ #workbench .desk101-graphite .desk101-vfos {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workbench .desk101-graphite .desk101-vfos .radio-lcd {position:relative;align-content:start;padding:.23vw .62vw .24vw}
+ #workbench .desk101-graphite .desk101-vfos .radio-lcd strong {font-size:2.52vw;line-height:1}
+ #workbench .desk101-graphite .desk101-vfos .radio-lcd small {font:bold .72vw Consolas;letter-spacing:.08em}
+ #workbench .desk101-graphite .desk101-vfos .radio-lcd small b {padding:.03em .6em;color:#f5ffff;background:#164b78}
+ #workbench .desk101-graphite .desk101-vfos .radio-lcd-secondary small b {background:#206348}
+ #workbench .desk101-graphite .vfo-trim95 {position:absolute;right:.55vw;top:.33vw;display:grid;grid-template-columns:1fr 1fr;gap:.12vw;width:3.75vw}
+ #workbench .desk101-graphite .vfo-trim95 output {grid-column:span 2;color:#ffda84;text-align:center;font:bold .64vw Consolas;background:#090e12}
+ #workbench .desk101-graphite .vfo-trim95 button {min-width:0;padding:0;height:1.63vw;font:bold .94vw Consolas;color:white;border:1px solid #121418;background:#272a2d url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%}
+ #workbench .desk101-graphite .vfo-trim95 button:active:enabled {background-position:33.33% 0;translate:0 2px}
+ #workbench .desk101-graphite .radio-lcd .lcd-optical .lcd-detail {font-size:.85em}
+ #workbench .desk101-graphite .radio-lcd .lcd-optical .digit-step.active {box-shadow:0 .045em #ffb942}
+}
+
+.rotary-scale95 {display:none}
+.radioSurface .desk101-graphite .receiver-dial:has(.rotary-scale95) {background:#101317}
+.radioSurface .desk101-graphite .rotary-scale95 {display:block;position:absolute;inset:-10%;width:120%;height:120%;pointer-events:none;stroke:#cacbc9;filter:drop-shadow(0 1px 1px #000)}
+.radioSurface .desk101-graphite .receiver-dial:is(:focus-visible,.is-turning) .rotary-scale95 {stroke:#ffcd82}
+.radioSurface .desk101-graphite .receiver-dial:disabled .rotary-scale95 {opacity:.4}
+@media(min-width:1750px){
+ #workbench .desk101-graphite .desk101-knob-bank .rotary-cell>span {font:bold .7vw Tahoma}
+ #workbench .desk101-graphite .desk101-knob-bank .rotary-cell>output {font:bold .68vw Consolas}
+ #workbench .desk101-graphite .desk101-knob-bank .rotary-cell {row-gap:.26vw}
+ #workbench .desk101-graphite .desk101-knob-bank .receiver-dial {width:3.27vw;max-width:100%}
+}
+
+@media(min-width:1750px) and (max-width:2140px) and (min-aspect-ratio:8/5){
+ #workbench .radioSurface .receiver-case .desk101-graphite {zoom:.70}
+}
+@media(min-width:1460px) and (max-width:1749px) and (min-aspect-ratio:8/5){
+ #workbench .radioSurface .receiver-case .desk101-graphite {zoom:.565}
+}
+@media(max-width:1459px),(max-height:819px){
+ .radioSurface .desk101-graphite .vfo-trim95 {display:inline-flex;align-items:center;gap:.25em;margin-left:.5em;font:700 11px Consolas}
+ .radioSurface .desk101-graphite .vfo-trim95 button {min-width:24px;min-height:22px}
+}
+
+.radioSurface .desk101-graphite .subWheel95 {
+ display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:center;
+ color:#e5d5b6;font:bold clamp(11px,.59vw,28px) Consolas;gap:.15em .5em;
+ padding:.45em 0;border-top:1px solid #535457;
+}
+.radioSurface .desk101-graphite .subWheel95 button.receiver-dial {
+ grid-row:1/3;grid-column:1;width:clamp(46px,4.5vw,220px);height:auto;aspect-ratio:1;margin:.15em;
+}
+.radioSurface .desk101-graphite .subWheel95 output {
+ align-self:start;background:#060a0f;color:#bde6ec;padding:.4em .22em;
+ border:2px inset #52565b;text-align:center;font-variant-numeric:tabular-nums;
+}
+.radioSurface .subWheel95 b {align-self:end;letter-spacing:.08em}
+
+#workbench .desk101-graphite .meterPanel24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.18vw;background:#101216;border:2px groove #343639;padding:.21vw}
+#workbench .desk101-graphite .meterPanel24 button{background:#131415 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;color:#ffe8c0;border:none;font:bold clamp(11px,.67vw,32px) Consolas;padding:.38em .22em;min-width:0}
+#workbench .desk101-graphite .meterPanel24 button[aria-pressed=true]{background-position:66.667% 0;color:#a4ffde}
+#workbench .desk101-graphite .meterPanel24 button:active{background-position:33.333% 0}
+#workbench .desk101-graphite .desk101-needles[data-face=led] .meter-face{border:2px inset #45474b;background:#030709}
+
+#workbench .desk101-graphite .receiver-center>.tools:has(.detents24){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.15vw;margin:0;padding:.14vw;background:#151619;position:relative}
+#workbench .desk101-graphite .detents24{display:grid;grid-template-columns:1fr 1fr;gap:.08vw;text-align:center;color:#e8d4ae;font:700 clamp(11px,.57vw,24px) Consolas}
+#workbench .desk101-graphite .detents24 b{grid-column:1/-1}
+#workbench .desk101-graphite .detents24 button{min-width:0;font:inherit;padding:.12em .2em}
+#workbench .desk101-graphite .detents24 button[aria-pressed=true]{color:#a2ffda;box-shadow:inset 0 0 .35em #44bd98}
+#workbench .desk101-graphite .detents24:last-of-type button:last-child{grid-column:span 2}
+#workbench .desk101-graphite .tools:has(.detents24) #radioFuncChoice:not([hidden]){position:absolute;bottom:100%;left:15%;right:15%;z-index:4;background:#07111c;color:#ffce72;text-align:center}
+@media(max-width:1459px),(max-height:819px){
+ #workbench .desk101-vfos .radio-lcd{position:relative;padding-bottom:2rem}
+ #workbench .desk101-vfos .radio-lcd .vfo-trim95{position:absolute;bottom:0;right:.3em}
+}

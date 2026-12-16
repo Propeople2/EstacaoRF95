@@ -1,0 +1,392 @@
+/* Rádio Clássico — face de metal, instrumentos e teclas da Estação RF 95. */
+.radioSurface .receiver-case:has(>.desk101) {
+  padding:clamp(.2rem,.45vw,.65rem);
+  border:2px outset #525961;
+  border-radius:.45rem;
+  background:linear-gradient(#30363c,#111419);
+  box-shadow:inset 0 0 0 2px #0a0d0f,0 .28rem .5rem #0009;
+}
+
+.radioSurface .desk101 {
+  --panel-art:url(assets/rf95-clima-hardware.png);
+  --key-art:url(assets/rf95-teclas-fotograficas.png);
+  --metal-art:url(assets/rf95-materiais-fotograficos.png);
+  --panel-base:#151a20;
+  --ink:#eeeff1;
+  --panel-metal:linear-gradient(155deg,#35414946,#10171c62 62%,#06090bbe),
+    var(--metal-art) 0 0/400% 200% no-repeat;
+  padding:clamp(.43rem,.58vw,.9rem);
+  gap:clamp(.35rem,.48vw,.8rem);
+  background:var(--panel-metal),var(--panel-base);
+  border:1px solid #0d1014;
+  border-radius:.34rem;
+  box-shadow:inset 0 1px #9ea5ab91,inset 0 -2px #090c10;
+  color:var(--ink);
+}
+
+.radioSurface .desk101>header {
+  padding:.32rem .72rem;
+  background:linear-gradient(90deg,#30373d,#161a20 46%,#222a31);
+  border:1px solid #090b0d;
+  border-radius:.14rem;
+  box-shadow:0 2px 4px #291f15a6;
+  color:#f0f4f7;
+  font:700 clamp(.82rem,.66vw,1.5rem)/1.24 Tahoma,sans-serif;
+  letter-spacing:.065em;
+}
+
+.radioSurface .desk101>header span {
+  color:#a9b9c7;
+  font:700 .76em Consolas,monospace;
+  font-style:normal;
+  white-space:nowrap;
+}
+
+.radioSurface .desk101 :is(.desk101-knob-bank,.desk101-bank,.desk101-fixed [role=group]) {
+  position:relative;
+  min-width:0;
+  padding:.46rem;
+  border:2px ridge #4e555d;
+  border-radius:.26rem;
+  background:var(--panel-metal),var(--panel-base);
+  box-shadow:inset 0 1px 2px #c5cdcf24,0 2px 3px #080a0dba;
+}
+
+.desk101 :is(.desk101-knob-bank,.desk101-bank,.desk101-glass)::before,
+.desk101 :is(.desk101-knob-bank,.desk101-bank,.desk101-glass)::after {
+  content:'';
+  position:absolute;
+  top:.26rem;
+  width:clamp(.5rem,.58vw,.87rem);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--panel-art) 100% 0/400% 200% no-repeat;
+  box-shadow:0 .07rem .13rem #17110da6;
+  pointer-events:none;
+}
+.desk101 :is(.desk101-knob-bank,.desk101-bank,.desk101-glass)::before { left:.28rem; }
+.desk101 :is(.desk101-knob-bank,.desk101-bank,.desk101-glass)::after { right:.28rem; }
+
+.radioSurface .desk101 :is(.desk101-knob-bank,.desk101-bank) { padding-block-start:1.18rem; }
+.radioSurface .desk101 .desk101-knob-bank { align-self:stretch; }
+.radioSurface .desk101 .rotary-cell {
+  padding:.25rem .08rem;
+  color:#edf2f7;
+  font:700 clamp(.69rem,.51vw,1.03rem)/1.15 Tahoma,sans-serif;
+}
+.radioSurface .desk101 .rotary-cell output {
+  color:#cdedff;
+  background:#0a131c;
+  padding:.14rem .28rem;
+  border:1px inset #a99878;
+  border-radius:.12rem;
+  font-size:.88em;
+}
+.radioSurface .desk101 .rotary-cell output:empty { visibility:hidden; }
+.radioSurface .desk101 .desk101-knob-bank .rotary-cell,
+.radioSurface .desk101 .desk101-bank label:has(>#radioMultiControl) { color:#e3e9ef; }
+.radioSurface .desk101 .receiver-dial:not(.main-dial) .rotor {
+  background:var(--panel-art) 100% 100%/400% 200% no-repeat;
+  border:1px solid #111316;
+  box-shadow:0 .15rem .25rem #050809d9,inset 0 0 0 1px #c6ccd15c;
+}
+.radioSurface .desk101 .receiver-rotaries .receiver-dial {
+  border-color:#6f777d #2f3338 #1a2024;
+  box-shadow:0 .12rem .22rem #000d,inset 0 0 .22rem #05080c;
+}
+.radioSurface .desk101 .receiver-dial:not(.main-dial,[data-rotary=mpvd]) .rotor-index {
+  display:none;
+}
+.radioSurface .desk101 .tuning-stage [data-rotary=mpvd] .rotor {
+  background:none;
+  border:0;
+  box-shadow:none;
+}
+.radioSurface .desk101 .receiver-dial .rotor-index {
+  background:#ffdeb2;
+  box-shadow:0 0 2px #fccd7b,0 1px 2px #23160a;
+}
+.radioSurface .desk101 .desk101-bank .receiver-center {
+  padding:.45rem;
+  border:1px inset #454d56;
+  border-radius:.22rem;
+  background:radial-gradient(ellipse at 48% 30%,#333b43,#171c22 76%);
+  color:var(--ink);
+}
+.radioSurface .desk101 .tuning-stage {
+  min-height:clamp(8rem,15vw,20rem);
+  padding:.38rem;
+}
+.radioSurface .desk101 .tuning-stage [data-rotary=main] {
+  width:min(79%,18rem);
+  border:2px ridge #b8ac9b;
+  box-shadow:0 0 0 2px #211f1c,0 .45rem .68rem #201813aa;
+}
+.radioSurface .desk101 .tuning-stage [data-rotary=mpvd] {
+  width:min(100%,22rem);
+  border:2px ridge #a69980;
+  box-shadow:inset 0 0 0 2px #1a1e22,0 .24rem .4rem #05080cb8;
+  background:
+    radial-gradient(circle,#171b1f 62%,transparent 63%),
+    conic-gradient(from -60deg,#6b7175aa,#101518ca,#686d71a8,#171c20ca,#6b7175aa),
+    var(--metal-art) 33.333% 100%/400% 200% no-repeat;
+}
+
+.radioSurface .desk101 .desk101-glass {
+  position:relative;
+  padding:1.05rem .52rem .55rem;
+  border:clamp(.24rem,.32vw,.6rem) ridge #57626b;
+  border-radius:.56rem;
+  background:linear-gradient(152deg,#181c1c81,#070b0ed6 61%),var(--panel-art) 33.333% 0/400% 200% no-repeat,#13181a;
+  box-shadow:inset 0 0 .65rem #000,0 .24rem .37rem #201d18c9;
+  color:#ffeac3;
+}
+.radioSurface .desk101 .desk101-vfos {
+  gap:.46rem;
+}
+.radioSurface .desk101 .desk101-vfos .radio-lcd:not(.lcd-light) {
+  padding:.5rem .6rem .42rem;
+  background:
+    linear-gradient(166deg,#14232c48,#04070ad6 34%,#020508e6 77%,#121e2659),
+    var(--panel-art) 66.667% 100%/400% 200% no-repeat;
+  border:2px inset #525d62;
+  border-radius:.29rem;
+  box-shadow:inset 0 .1rem .45rem #080400,0 .08rem .17rem #000;
+}
+.radioSurface .desk101 .desk101-vfos .radio-lcd:not(.lcd-light) strong {
+  color:#f2f8fc;
+  text-shadow:0 0 .36rem #b4d9ff73;
+}
+.radioSurface .desk101 .desk101-vfos .radio-lcd:not(.lcd-light) .digit-step { color:#e4f1ff; }
+.radioSurface .desk101 .desk101-vfos .radio-lcd small {
+  letter-spacing:.082em;
+}
+.radioSurface .desk101 .receiver-monitor .meter-face {
+  border:3px ridge #8a8070;
+  border-radius:.34rem;
+  box-shadow:inset 0 0 .32rem #000c,0 .12rem .23rem #000b;
+}
+.radioSurface .desk101 .receiver-monitor .instrument {
+  min-width:0;
+  border:2px ridge #797569;
+  border-radius:.32rem;
+  box-shadow:0 .1rem .2rem #000b;
+}
+.radioSurface .desk101 .receiver-monitor .instrument header {
+  background:linear-gradient(90deg,#181a1a,#34312b);
+  color:#f9e6bc;
+  border-bottom:1px solid #74644d;
+  letter-spacing:.055em;
+}
+.radioSurface .desk101 .receiver-rf .screen {
+  border:2px inset #686965;
+  border-radius:.3rem;
+  background:#060f12;
+  box-shadow:inset 0 0 .5rem #000;
+}
+.radioSurface .desk101 .receiver-rf:not([hidden]) { display:flex; flex-direction:column; }
+.radioSurface #radioFallScale {
+  display:inline-flex;
+  align-items:center;
+  gap:.48em;
+  white-space:nowrap;
+}
+.radioSurface #radioFallScale[data-palette]::before {
+  content:"";
+  width:clamp(1.8rem,4vw,6rem);
+  height:.55em;
+  border:1px inset #7c7e73;
+  border-radius:.12em;
+  background:linear-gradient(90deg,#050f1d,#181c65,#4531a5,#ca2d64,#ffaa3e,#fff9b5);
+}
+.radioSurface #radioFallScale[data-palette="amber"]::before {
+  background:linear-gradient(90deg,#150e08,#391d09,#6c350e,#ad5b18,#ee9c33,#fff0a4);
+}
+
+.radioSurface .desk101 .desk101-fixed {
+  gap:clamp(.36rem,.65vw,.9rem);
+}
+.radioSurface .desk101 .desk101-fixed [role=group] {
+  gap:.29rem;
+}
+.radioSurface .desk101 .desk101-fixed [role=group]>small {
+  color:#d5e2e9;
+  background:#171d23;
+  border:1px inset #535a63;
+  border-radius:.12rem;
+  text-align:center;
+  letter-spacing:.09em;
+}
+.radioSurface .desk101 .desk101-context {
+  border:1px inset #8d7e68;
+  background:#171817;
+}
+.radioSurface .desk101 button:not(.receiver-dial,.digit-step) {
+  background:#101418 var(--key-art) var(--cap-x) var(--cap-y)/400% 200% no-repeat;
+  border:1px solid #06090b;
+  border-radius:.17em;
+  color:#f0f4f7;
+  text-shadow:0 1px 1px #020405,0 0 2px #000a;
+  box-shadow:0 0 0 1px #87909942,0 .12em .18em #000d;
+}
+.radioSurface .desk101 button:not(.receiver-dial,.digit-step):is(.active,[aria-pressed=true],.key-green) {
+  color:#e9fff9;
+  border-color:#071618;
+}
+.radioSurface .desk101 button:not(.receiver-dial,.digit-step):is(.key-red,[data-front-fixed][data-action=save],[data-front-fixed][data-action^=listen-wav]) {
+  color:#fff0e2;
+  text-shadow:0 1px #381009;
+  border-color:#4b1b13;
+}
+.radioSurface .desk101 button:not(.receiver-dial,.digit-step):enabled:is(:active,[data-key-held]) {
+  background-position:var(--cap-down) var(--cap-y);
+  box-shadow:inset 0 .11em .18em #06080ab8,0 0 0 1px #5b666e4f;
+  transform:translateY(1px);
+}
+.radioSurface .desk101 .digit-step {
+  border:0;
+  color:inherit;
+  background:none;
+  box-shadow:none;
+}
+.radioSurface .desk101 .digit-step.active { box-shadow:0 .045em #f9c67f; }
+.radioSurface .desk101 button:focus-visible {
+  outline:2px solid #a8d6ff;
+  outline-offset:-2px;
+}
+.radioSurface .desk101 button:has(> .front-lever) {
+  display:grid;
+  grid-template-columns:auto minmax(0,max-content);
+  place-content:center;
+  align-items:center;
+  column-gap:.48em;
+  color:#e9dfc9;
+  text-shadow:0 1px #141616;
+  border-color:#151816;
+}
+.radioSurface .desk101 button[aria-pressed=true]:has(> .front-lever) {
+  color:#edffed;
+  border-color:#386368;
+}
+.radioSurface .desk101 .front-lever {
+  position:relative;
+  display:block;
+  margin:0;
+  width:1.44em;
+  height:1.42em;
+  border:0;
+  border-radius:.25em;
+  background:
+    radial-gradient(circle at 50% 64%,#06090b 0 16%,#565d60 21%,#d0d5d0 28%,#323735 36%,#909792 42%,#171c1e 51%,transparent 54%),
+    var(--metal-art) 0 100%/400% 200% no-repeat;
+  box-shadow:inset 0 1px 3px #000c,0 1px #b2b7ad60;
+}
+.radioSurface .desk101 .front-lever::before {
+  content:"";
+  position:absolute;
+  width:.23em;
+  height:.23em;
+  top:.12em;
+  right:.12em;
+  border-radius:50%;
+  background:#646758;
+  box-shadow:0 0 0 1px #131612;
+}
+.radioSurface .desk101 .front-lever::after {
+  content:"";
+  position:absolute;
+  inset:auto auto 38% 50%;
+  width:.37em;
+  height:.87em;
+  margin:0;
+  border:1px solid #37342d;
+  border-radius:.15em;
+  background:
+    radial-gradient(ellipse at 46% 12%,#fff 0 10%,#b8c1bf 16%,transparent 31%),
+    linear-gradient(90deg,#171d22db,#c6d3d75c 39%,#e4eef0ac 53%,#24292bd9 89%),
+    var(--metal-art) 0 0/400% 200% no-repeat;
+  box-shadow:.1em .09em .11em #000e,inset 0 0 1px #fff;
+  transform-origin:50% 90%;
+  transform:translate(-50%,7%) rotate(132deg) scaleY(.69);
+  transition:transform 100ms ease-out;
+}
+.radioSurface .desk101 [aria-pressed=true] > .front-lever::before {
+  background:#b9fa92;
+  box-shadow:0 0 .32em #72e59e,0 0 0 1px #122917;
+}
+.radioSurface .desk101 [aria-pressed=true] > .front-lever::after {
+  transform:translate(-50%,7%) rotate(-24deg);
+}
+.radioSurface .desk101 button:enabled:active > .front-lever::after {
+  transform:translate(-50%,7%) rotate(49deg) scaleY(.74);
+}
+@media (prefers-reduced-motion:reduce) {
+  .radioSurface .desk101 .front-lever::after { transition:none; }
+}
+.receiver-off .desk101 .radio-lcd,
+.receiver-off .desk101 .receiver-rf .screen {
+  filter:brightness(.42);
+}
+
+@media (min-width:1460px) {
+  .radioSurface .desk101 {
+    grid-template-columns:minmax(9rem,.55fr) minmax(0,1.8fr) minmax(0,1.02fr);
+  }
+  .radioSurface .desk101 .receiver-rf .screen {
+    min-height:clamp(5rem,8.2vh,11rem);
+  }
+}
+@media (min-width:2800px) {
+  .radioSurface .desk101 .desk101-fixed [role=group] {
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  .radioSurface .desk101 :is([data-front-fixed],[data-front-context]) {
+    min-height:clamp(2rem,1.8vh,3.55rem);
+    font-size:clamp(.88rem,.59vw,1.25rem);
+  }
+  .radioSurface .desk101 [data-front-fixed][data-action=front-play] {
+    font-size:clamp(.68rem,.46vw,1.05rem);
+    letter-spacing:-.015em;
+  }
+}
+.radioSurface .desk101 .desk101-glass .receiver-monitor > .receiver-rf {
+  grid-row:1;
+}
+.radioSurface .desk101 .desk101-glass .receiver-monitor > .receiver-meter {
+  grid-row:2;
+}
+.radioSurface .desk101 .desk101-needles {
+  display:grid;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+  gap:.46rem;
+  margin-top:.3rem;
+}
+.radioSurface .desk101 .desk101-needles .meter-face {
+  min-height:0;
+  height:clamp(2.5rem,4.5vh,4.15rem);
+  border:2px inset #525d62;
+  border-radius:.22rem;
+  overflow:hidden;
+}
+.radioSurface .desk101 .desk101-needles canvas {
+  display:block;
+  width:100%;
+  height:100%;
+}
+.radioSurface .desk101 .receiver-monitor .instrument header {
+  background:linear-gradient(90deg,#141c24,#28333d);
+  color:#e1eef8;
+  border-color:#4b5866;
+}
+.radioSurface .desk101 select {
+  color:#e6f1fc;
+  color-scheme:dark;
+  border:1px inset #6b767d;
+  border-radius:.13rem;
+  background:linear-gradient(#0c1115,#242c32);
+  box-shadow:inset 0 .1rem .2rem #040609;
+}
+@media (max-width:740px) {
+  .radioSurface .desk101 .desk101-vfos { gap:.22rem; }
+  .radioSurface .desk101 .desk101-vfos .radio-lcd { padding-inline:.3rem; }
+}

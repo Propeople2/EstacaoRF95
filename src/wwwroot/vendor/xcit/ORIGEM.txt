@@ -1,0 +1,11 @@
+XCiT narrowband, TorchDSP TorchSig Models v1.0.0
+https://github.com/TorchDSP/torchsig-models/releases/tag/v1.0.0
+Peso .pt original SHA-256 4f205eb22598ce21fe97984107c9c899c0d02589a5311a6fbf1182c884db5565
+Convertido para ONNX opset 17, entrada I/Q float32 [1,2,4096].
+Modelo ONNX SHA-256 91230f9f0592ca788aa17a4f76557f1c08fa43ca696d79c8fade3f2f2a9ca442
+Rótulos na ordem dos geradores do TorchSig 2.1.1.
+
+ONNX Runtime Web 1.22.0, Microsoft, MIT
+https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz
+Integridade npm sha512-Ud/+EBo6mhuaQWt/OjaOk0iNWjXqJoeeMFr6xQEERZdIZH2OWpGzuujz7lfuOBjUa6TEE/sc4nb7Da5dNL34fg==
+Incluídos somente os arquivos necessários para o motor WASM local.

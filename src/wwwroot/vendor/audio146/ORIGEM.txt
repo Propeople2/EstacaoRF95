@@ -1,0 +1,18 @@
+YAMNet • modelo de eventos sonoros do Google treinado no AudioSet.
+Copyright Google LLC. Licença Apache 2.0 conforme MODEL.md e LICENSE.
+
+Pesos ONNX de zeropointnine, distribuídos sem alterações pelo espelho
+https://huggingface.co/andrelgomes/yamnet-onnx/tree/8a03a1572569685c42fdbef54ff36435dbaaf689
+yamnet.onnx (16.093.603 bytes)
+SHA-256 1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19
+MODEL.md reproduz a ficha README.md da mesma revisão.
+
+Modelo upstream
+https://www.kaggle.com/models/google/yamnet/tensorFlow2/yamnet/1
+Mapa de classes e licença do repositório TensorFlow Models
+https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/yamnet_class_map.csv
+https://github.com/tensorflow/models/blob/master/LICENSE
+
+O aplicativo usa ONNX Runtime Web (licença e avisos em ../xcit) localmente.
+As pontuações médias de Speech (0) e Music (132) descrevem apenas o trecho
+analisado. Não são probabilidades calibradas ou uma identificação da emissora.

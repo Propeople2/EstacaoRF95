@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estação RF 95</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="radio-95.css">
+<link rel="stylesheet" href="radio-pecas-95.css">
+<link rel="stylesheet" href="navigation-95.css">
+<link rel="stylesheet" href="environment-95.css">
+<link rel="stylesheet" href="workbench-95.css">
+<link rel="stylesheet" href="station-95.css">
+<script type="module" src="app.js"></script>
+<script src="ms30.js"></script>
+</head>
+<body>
+<input type="file" id="tetraBschFile" accept=".bsch,.bin" hidden>
+<input type="file" id="tetraAirFile" accept=".bin,.bits" hidden>
+<input type="file" id="tetraReferenceFile" accept=".chd,.in" hidden>
+<main id="station">
+  <header class="title"><span>◬ &nbsp; Estação RF 95</span><span id="sectionTitle">Busca de Sinais</span><nav id="quickMHz30" aria-label="Sintonia rápida desta mesa"></nav><button id="full" title="Alternar tela cheia" aria-label="Alternar tela cheia">□</button></header>
+  <div class="menubar" aria-label="Comandos gerais">
+    <div class="station-keys" role="group" aria-label="Mesas">
+      <button data-go="archive">Arquivo</button><button data-go="radio">Rádio</button><button data-go="search">Busca</button><button data-go="programs">Programas</button><button data-go="device">Equipamento</button><button data-go="help">Ajuda</button>
+    </div>
+    <div class="station-keys" role="group" aria-label="Arquivo e bancada">
+      <button type="button" class="station-quick" data-action="file-iq">Abrir I/Q</button><button type="button" class="station-quick" data-action="search-tab" data-value="investigate">Inspetor I/Q</button><button id="deskLayout">Painéis</button><button id="workbenchSnap" data-action="workbench-snap">SNAP bancada</button>
+    </div>
+    <div class="station-keys" role="group" aria-label="Primeiro uso">
+      <button id="firstSignalOpen" type="button">Primeiro sinal</button><button id="firstSignalDemoEntry" type="button" hidden>Testar sem antena</button><button id="firstSignalFmEntry" type="button" hidden>Ouvir rádio FM</button>
+    </div>
+    <div class="station-keys station-source-keys" role="group" aria-label="Fonte disponível para recepção">
+      <button type="button" data-source-key="demo" data-action="source" data-value="demo" aria-pressed="true">Simulação</button>
+      <button type="button" data-source-key="live" data-action="source" data-value="live" aria-pressed="false">HackRF</button>
+      <button type="button" data-source-key="pluto" data-action="source" data-value="pluto" aria-pressed="false">Pluto</button>
+    </div>
+    <span id="headerSource" class="readout">DEMONSTRAÇÃO</span>
+  </div>
+  <div class="shell">
+    <aside id="navigation" aria-label="Módulos"></aside>
+    <section id="workbench" aria-label="Instrumentos"></section>
+  </div>
+  <div class="console">
+    <div class="console-bank console-tuning" role="group" aria-label="Sintonia">
+    <div class="frequency"><label for="frequency">Frequência central</label><output id="dialPreview95" hidden></output><div class="readout"><input id="frequency" type="text" value="433,920" aria-label="Frequência em MHz" title="MHz ou digite a unidade, como 7.074M, 1090M ou 2.437G"><span>MHz</span></div></div>
+    <div class="console-dials" role="group" aria-label="Dial e comandos de sintonia">
+      <button type="button" class="console-key" id="tuneDown" aria-label="Diminuir frequência">−</button>
+      <button class="knob tune" id="tune" title="Arraste e solte para sintonizar · roda ou setas para um passo" aria-label="Dial de sintonia"><i class="dialFace34"></i></button>
+      <button type="button" class="console-key" id="tuneUp" aria-label="Aumentar frequência">+</button>
+    </div>
+    <div class="console-choice" data-console-choice><label for="step">Passo</label><select id="step"><option value="0.000001">1 Hz</option><option value="0.00001">10 Hz</option><option value="0.0001">100 Hz</option><option value="0.001">1 kHz</option><option value="0.005">5 kHz</option><option value="0.01">10 kHz</option><option value="0.025" selected>25 kHz</option><option value="0.1">100 kHz</option><option value="1">1 MHz</option><option value="10">10 MHz</option><option value="100">100 MHz</option><option value="1000">1 GHz</option></select></div>
+    </div>
+    <div class="console-bank console-receiver" role="group" aria-label="Receptor">
+    <div class="console-choice" data-console-choice data-hack-gain><label for="lna">Ganho IF (dB)</label><select id="lna"><option>0</option><option>8</option><option selected>16</option><option>24</option><option>32</option><option>40</option></select></div>
+    <div class="console-choice" data-console-choice data-hack-gain><label for="vga">Ganho BB (dB)</label><select id="vga"><option>0</option><option>8</option><option selected>16</option><option>24</option><option>32</option><option>40</option><option>48</option><option>56</option><option>62</option></select></div>
+    <div class="console-choice" data-console-choice data-pluto-gain hidden><label for="plutoAgc">Ganho Pluto</label><select id="plutoAgc"><option value="">Usar ajuste do rádio</option><option value="slow_attack">AGC lento</option><option value="fast_attack">AGC rápido</option><option value="manual">Manual</option></select></div>
+    <div class="console-choice" data-console-choice data-pluto-manual hidden><label for="plutoGain">Ganho manual (dB)</label><select id="plutoGain"><option>0</option><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option><option>60</option></select></div>
+    <div class="console-choice" data-console-choice><label for="antenna">Perfil de antena</label><select id="antenna"><option>Genérica</option><option>HF</option><option>VHF/UHF</option><option>1090 MHz</option><option>2,4 GHz</option><option>5,8 GHz</option></select></div>
+    </div>
+    <div class="console-bank console-audio" role="group" aria-label="Áudio">
+    <button class="audio-wheel95" type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-label="Volume geral" title="Arraste, use a roda ou as setas"><i></i></button>
+    <div class="level"><div class="afHeader34"><button type="button" id="afMute34" aria-pressed="false" title="Zerar ou restaurar o volume geral">MUTE</button><label for="volume">VOL <output id="audioPercent95">45%</output></label></div><input id="volume" type="range" min="0" max="100" value="45" aria-label="Volume geral"><meter id="volumeMeter" min="0" max="100" value="0" aria-label="Nível de áudio"></meter><div id="af34" aria-hidden="true" title="Nível de áudio · retenção de pico de 650 ms"><i></i><b></b></div></div>
+    </div>
+    <div class="console-bank console-acquire" role="group" aria-label="Captura">
+    <button id="record" class="record">● Capturar I/Q</button>
+    <span id="mode" class="lamp">SIM</span>
+    </div>
+  </div>
+  <footer class="statusbar"><output id="status" aria-live="polite">Demonstração pronta</output><span id="rateStatus">8 MS/s</span><span id="sourceStatus">I/Q simulado</span><time id="utcClock" title="Relógio UTC"></time></footer>
+</main>
+<dialog id="firstSignal" translate="no" aria-describedby="firstSignalStatus" aria-labelledby="firstSignalTitle">
+  <h2 id="firstSignalTitle">Primeiro sinal</h2>
+  <div class="tools">
+    <button type="button" id="firstSignalDemo">Testar sem antena</button>
+    <button type="button" id="firstSignalFm" aria-controls="firstSignalFmFields">Ouvir rádio FM</button>
+    <button type="button" id="firstSignalChooseReplay">Escolher pacote SigMF</button>
+    <button type="button" id="firstSignalAdvanced">Avançado</button>
+    <input type="file" id="firstSignalReplayFile" accept=".sigmf" hidden>
+  </div>
+  <div id="firstSignalFmFields" hidden>
+    <label>Frequência FM em MHz <input type="text" inputmode="decimal" value="94,9" id="firstSignalFrequency" aria-describedby="firstSignalStatus"></label>
+    <button type="button" id="firstSignalStart">Verificar fonte e ouvir</button>
+  </div>
+  <p id="firstSignalStatus" role="status" aria-atomic="true"></p>
+  <div class="tools">
+    <button type="button" id="firstSignalAudio" hidden>Selecionar saída de áudio</button>
+    <button type="button" id="firstSignalDevice" hidden>Selecionar fonte de recepção</button>
+    <button type="button" id="firstSignalGain" hidden>Ajustar ganho de entrada</button>
+    <button type="button" id="firstSignalHeard" hidden>Ouvi o tom</button>
+    <button type="button" id="firstSignalReview" hidden>Abrir cascata da gravação</button>
+    <button type="button" id="firstSignalArchive" hidden>Ir para o Arquivo</button>
+  </div>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+<template id="frameWorkshop">
+  <section class="field-assembly workshop-assembly" aria-label="Oficina de quadros BPSK">
+    <div class="workshop-editor">
+      <label for="frameWorkshopFields">Mensagem · nome=valor por linha</label>
+      <textarea id="frameWorkshopFields" rows="5" spellcheck="false">temperatura=21
+estacao=7</textarea>
+    </div>
+    <div class="workshop-trace">
+      <b>Forma de onda BPSK · 48 kS/s</b>
+      <canvas role="img" aria-label="Amostras em banda-base no início do quadro sintético"></canvas>
+    </div>
+    <div class="workshop-printout" aria-label="Relatório da leitura">
+      <pre aria-live="polite">Aguardando quadro.</pre>
+    </div>
+    <div class="field-rail">
+      <div class="control-bank" role="group" aria-label="Simulação e arquivos">
+        <b>Simulação e arquivos</b>
+        <div class="tools">
+          <button type="button" data-workshop-run>Gerar e recuperar</button>
+          <button type="button" data-workshop-corrupt>Injetar erro</button>
+          <button type="button" data-workshop-iq disabled>Salvar I/Q</button>
+          <button type="button" data-workshop-recipe>Salvar receita e exemplos</button>
+          <button type="button" data-workshop-pick-recipe>Reabrir receita</button>
+          <button type="button" data-workshop-pick-iq>Recuperar de I/Q</button>
+          <input type="file" accept=".json" data-workshop-open-recipe hidden>
+          <input type="file" accept=".cs8" data-workshop-open-iq hidden>
+        </div>
+      </div>
+      <div class="display-bank workshop-readouts">
+        <div class="dial-display"><span>CRC recebido</span><strong data-workshop-received>—</strong></div>
+        <div class="dial-display"><span>CRC calculado</span><strong data-workshop-calculated>—</strong></div>
+        <div class="dial-display"><span>Pares I/Q</span><strong data-workshop-samples>—</strong></div>
+      </div>
+    </div>
+  </section>
+</template>
+<input type="file" id="iqFile" accept=".iq,.raw,.cs8,.cu8,.cs16,.cf32,.cfile,.sigmf,.sigmf-data,.bin,.wav,.sdriq" hidden>
+<input type="file" id="subReplayFile" accept=".cs8,.cu8,.sigmf" hidden>
+<input type="file" id="portaPackFiles" accept=".c8,.c16,.txt" multiple hidden>
+<input type="file" id="sstvFile" accept=".wav" hidden>
+<input type="file" id="pskWaveFile" accept=".wav" hidden>
+<input type="file" id="dabIqFile" accept=".raw,.u8,.cu8,.iq,.bin" hidden>
+<input type="file" id="etiFile" accept=".eti,.bin" hidden>
+<input type="file" id="spiFiles" accept=".spi,.bin,.si,.pi" multiple hidden>
+<input type="file" id="spiDabFile" accept=".eti,.bin" hidden>
+<input type="file" id="spiDrmFile" accept=".mdi,.af,.bin" hidden>
+<input type="file" id="spiDrmIqFile" accept=".iq24,.wav,.flac" hidden>
+<input type="file" id="journalineFile" accept=".eti,.mdi,.af,.bin" hidden>
+<input type="file" id="dabFile" accept=".fib,.bin" hidden>
+<input type="file" id="drmFile" accept=".iq24,.wav,.flac" hidden>
+<input type="file" id="offlineAudioFile" accept=".wav" hidden>
+<input type="file" id="cwWaveFile" accept=".wav" hidden>
+<input type="file" id="textWaveFile" accept=".wav" hidden>
+<input type="file" id="spectralMaskFile" accept=".json" hidden>
+<input type="file" id="compositeVideoFile" accept=".s8,.cvbs,.bin" hidden>
+<input type="file" id="faxFile" accept=".wav" hidden>
+<input type="file" id="navtexFile" accept=".wav" hidden>
+<input type="file" id="dscFile" accept=".bits,.txt,.bin,.dsc,.wav" hidden>
+<input type="file" id="m17File" accept=".bin,.lsf,.m17" hidden>
+<input type="file" id="dmrFile" accept=".bin,.dmr" hidden>
+<input type="file" id="dstarFile" accept=".bin,.dstar" hidden>
+<input type="file" id="dsdGroupsFile" accept=".groups" hidden><input type="file" id="trunkEventFile" accept=".csv,.log" hidden><input type="file" id="wwvFile" accept=".wav" hidden><input type="file" id="tdmaFile" accept=".p2,.bin" hidden>
+<input type="file" id="dpmrFile" accept=".bin,.dpmr" hidden>
+<input type="file" id="nxdnFile" accept=".nxdn,.bin" hidden><input type="file" id="imbeFile" accept=".imbe" hidden><input type="file" id="p25File" accept=".bin,.nid,.p25" hidden>
+<input type="file" id="p25Wav" accept=".wav" hidden>
+<input type="file" id="modeSFile" accept=".txt,.log,.hex,.avr" hidden>
+<input type="file" id="selcalFile" accept=".wav" hidden>
+<input type="file" id="acarsFile" accept=".wav,audio/wav" hidden>
+<input type="file" id="vdl2File" accept=".json,.jsonl,.ndjson,.log,application/json,text/plain" hidden>
+<input type="file" id="hfdlFile" accept=".json,.jsonl,.ndjson,.log,application/json,text/plain" hidden>
+<input type="file" id="mfskFile" accept=".wav,audio/wav" hidden>
+<input type="file" id="oliviaFile" accept=".wav,.ogg,audio/wav,audio/ogg" hidden>
+<input type="file" id="rsidFile" accept=".wav,audio/wav" hidden>
+<input type="file" id="freeDvFile" accept=".wav,audio/wav" hidden>
+<input type="file" id="js8File" accept=".wav,audio/wav" hidden>
+<input type="file" id="loraFloatFile" accept=".cf32,.cfile,.sigmf-data" hidden>
+<input type="file" id="g3ruhFile" accept=".wav,audio/wav" hidden>
+<input type="file" id="ysfFile" accept=".wav,.bin,.ysf,.raw" hidden>
+<input type="file" id="qualityAudioFile" accept=".wav" hidden>
+<input type="file" id="sondeFile" accept=".csv,.log,.json,.jsonl" hidden>
+<input type="file" id="horusFile" accept=".bin,.hex,.txt,application/octet-stream,text/plain" hidden>
+<input type="file" id="rs41File" accept=".rs41,.bin,.hex,.txt" hidden>
+<input type="file" id="rs41Wav" accept=".wav" hidden>
+<input type="file" id="dfmWav" accept=".wav,audio/wav" hidden>
+<input type="file" id="dfmIqWav" accept=".wav,audio/wav" hidden>
+<input type="file" id="meteomodemWav" accept=".wav,audio/wav" hidden>
+<input type="file" id="meteomodemIqWav" accept=".wav,audio/wav" hidden>
+<input type="file" id="rs92Input" accept=".bin,.wav" hidden>
+<input type="file" id="rs92States" hidden>
+<input type="file" id="tvTsFile" accept=".ts,.m2ts,.mts,.trp" hidden>
+<input type="file" id="tvLnbFile" accept=".json" hidden>
+<input type="file" id="directionalFile" accept=".json" hidden>
+<input type="file" id="sweepRouteFile" accept=".json" hidden>
+<input type="file" id="weakAudioFile" accept=".wav" hidden>
+<input type="file" id="comparisonImageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="metadataFile" accept=".sigmf-meta,.json" hidden>
+<input type="file" id="sharpMemoryFile" accept=".xml" hidden><input type="file" id="sdrppMemoryFile" accept=".json" hidden><input type="file" id="gqrxMemoryFile" accept=".csv,.txt" hidden><input type="file" id="memoryFile" accept=".json" hidden>
+<input type="file" id="sameFile" accept=".wav" hidden>
+<input type="file" id="feldFile" accept=".wav" hidden><input type="file" id="feldLinkFile" accept=".json" hidden><input type="file" id="nordicPcap" accept=".pcap,.cap" hidden><input type="file" id="nordicFile" accept=".tsv,.txt" hidden><input type="file" id="coverageFile" accept=".json" hidden><input type="file" id="rfMeterFile" accept=".json" hidden><input type="file" id="splitPairFile" accept=".rfpair" hidden><input type="file" id="stationChannelFile" accept=".rfchannel" hidden><input type="file" id="stationIdentityFile" accept=".rfkey" hidden><input type="file" id="stationTrustFile" accept=".rfpub" hidden><input type="file" id="stationBatchFiles" accept=".rfiq" multiple hidden><input type="file" id="stationPacketFile" accept=".rfiq" hidden>
+<input type="file" id="messageFile" accept=".txt,.nmea,.csv,.log,.json,.jsonl,.ndjson" hidden>
+<input type="file" id="grcFile" accept=".grc" hidden>
+<input type="file" id="hritFile" hidden>
+<input type="file" id="fciFile" accept=".nc" hidden>
+<input type="file" id="goesRasterFile" accept=".lrit,.hrit" hidden>
+<input type="file" id="funcubeFile" accept=".bin,.fc1,application/octet-stream" hidden>
+<input type="file" id="funcubeRs" accept=".bin,.rs,application/octet-stream" hidden>
+<input type="file" id="funcubeSymbols" accept=".u8,.bin,application/octet-stream" hidden>
+<input type="file" id="hritEphemeris" accept=".csv,.sp3,.h,.10h,.11h,.12h,.13h,.14h,.15h,.16h,.17h,.18h,.19h,.20h,.gz,text/csv" hidden>
+<input type="file" id="hritGeonav" accept=".10h,.11h,.12h,.13h,.14h,.15h,.16h,.17h,.18h,.19h,.20h,.gz" hidden>
+<input type="file" id="msumrFile" accept=".msumr,.bin" hidden>
+<input type="file" id="metopFile" accept=".ccsds,.bin,.pkt" hidden>
+<input type="file" id="metopPackageFile" accept=".rf95avh" hidden>
+<input type="file" id="emwinFile" accept=".lrit,.hrit,.bin" hidden>
+<input type="file" id="emwinCadu" accept=".cadu,.bin" hidden>
+<input type="file" id="goesImageCadu" accept=".cadu,.bin" hidden>
+<input type="file" id="metopCadu" accept=".cadu,.bin" hidden>
+<input type="file" id="msumrCadu" accept=".cadu,.bin" hidden>
+    <input type="file" id="meteorLrptCadu" accept=".cadu,.bin" hidden>
+    <input type="file" id="meteorLrptSoft" accept=".s,.soft,.bin" hidden>
+    <input type="file" id="satCs16Input" accept=".cs16,.ci16,.iq,.bin,.wav,.wave" hidden>
+    <input type="file" id="satPortaPackFiles" accept=".c8,.c16,.txt" multiple hidden>
+    <input type="file" id="satCf32Input" accept=".cf32,.cfile,.raw,.wav,.wave" hidden>
+    <input type="file" id="hackRfBenchFile" accept=".json,application/json" hidden>
+<input type="file" id="dualCaptureZip" accept=".zip,application/zip" hidden>
+<input type="file" id="jmaCaduFile" hidden>
+<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tleFile" accept=".tle,.txt" hidden>
+<input type="file" id="rotorAuditPlan" accept=".json,application/json" hidden>
+<input type="file" id="rotorAuditLog" accept=".csv,text/csv" hidden>
+<input type="file" id="throbFile" accept=".wav" hidden>
+<input type="file" id="contestiaFile" accept=".wav" hidden><input type="file" id="contestiaLinkFile" accept=".json" hidden>
+<input type="file" id="oliviaLinkFile" accept=".json" hidden><input type="file" id="mfskLinkFile" accept=".json" hidden>
+<input type="file" id="thorFile" accept=".wav" hidden>
+<input type="file" id="thorLinkFile" accept=".json,application/json" hidden>
+<input type="file" id="dominoLinkFile" accept=".json,application/json" hidden>
+<input type="file" id="dominoFile" accept=".wav" hidden>
+<input type="file" id="mt63File" accept=".wav" hidden>
+<input type="file" id="nrsc5File" accept=".cu8,.iq,.raw,.bin" hidden>
+<input type="file" id="nrsc5Ci8File" accept=".ci8,.sigmf-data,.iq,.raw,.bin" hidden>
+<input type="file" id="funcubeWave" accept=".wav" hidden>
+<input type="file" id="weatherInmetFile" accept=".csv" hidden>
+</body>
+</html>
+

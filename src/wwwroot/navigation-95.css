@@ -1,0 +1,1452 @@
+/* Mesas 95 — um chassis comum e instrumentos próprios em cada bancada. */
+.navigation-console {
+  --hardware:url(assets/rf95-clima-hardware.png);
+  --keycaps:url(assets/rf95-teclas-fotograficas.png);
+  --chassis:#c4bda9;
+  --chassis-light:#e0d7c0;
+  --console-edge:#747161;
+  --plate:#17211d;
+  --title-left:#0b2b22;
+  --title-right:#284c3a;
+  --display-light:#adf3ad;
+  --needle:#e7af48;
+  --tint:#bbb58ab5;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  gap:clamp(.36rem,.52vw,.86rem);
+  min-width:0;
+  padding:clamp(.4rem,.65vw,1.1rem);
+  border:2px ridge #e1d9c8;
+  background:linear-gradient(154deg,var(--tint),#b6af9ddc 66%),var(--hardware) 0 0/400% 200% no-repeat,var(--chassis);
+  box-shadow:inset 0 0 0 1px #f0ebdf,0 3px 5px #25282373;
+}
+.navigation-console.navigation-sea {
+  --chassis:#b4c2c0;
+  --chassis-light:#dce5e0;
+  --console-edge:#657e7e;
+  --plate:#172529;
+  --title-left:#0b2b3d;
+  --title-right:#1e5d69;
+  --display-light:#acfae3;
+  --needle:#5ad8da;
+  --tint:#8aafb1b5;
+}
+.navigation-console.navigation-orbit {
+  --chassis:#bdb9b0;
+  --chassis-light:#e0d8c6;
+  --console-edge:#7b7077;
+  --plate:#222030;
+  --title-left:#1c1f3f;
+  --title-right:#50436b;
+  --display-light:#ffd18a;
+  --needle:#ffc06a;
+  --tint:#b29dbaa5;
+}
+
+.navigation-console>.tower-bridge {
+  grid-template-columns:minmax(12rem,1.15fr) repeat(2,minmax(9rem,1fr)) minmax(12rem,1.06fr);
+  gap:clamp(.35rem,.53vw,.86rem);
+  padding:clamp(.34rem,.6vw,.9rem);
+  border:2px inset var(--console-edge);
+  background:#313433;
+  border-radius:.35rem;
+  font-size:clamp(.8rem,.55vw,1.15rem);
+}
+.navigation-air>.tower-bridge {
+  grid-template-columns:minmax(12rem,1.18fr) repeat(3,minmax(8rem,1fr)) minmax(12rem,1.12fr);
+}
+.navigation-console .tower-bridge :is(.tower-badge,.tower-annunciator,.tower-dial) {
+  position:relative;
+  min-width:0;
+  border:2px ridge #96988d;
+  border-radius:.3rem;
+  background:linear-gradient(145deg,#424b4d94,var(--plate) 63%),var(--hardware) 33.333% 0/400% 200% no-repeat;
+  box-shadow:inset 0 0 .48rem #071014a3,0 .14rem .24rem #0c1512b5;
+}
+.navigation-console .tower-bridge :is(.tower-badge,.tower-annunciator) {
+  padding:clamp(.55rem,.82vw,1.25rem);
+}
+.navigation-console .tower-badge b {
+  font:700 clamp(.96rem,.78vw,1.53rem)/1.12 Tahoma,sans-serif;
+  letter-spacing:.095em;
+  color:#fff0cc;
+}
+.navigation-console .tower-annunciator strong { color:#f8edcf; }
+.navigation-console .tower-bridge .tower-lamp::before {
+  background:radial-gradient(circle at 35% 28%,#8b9692,#303838 57%,#101414);
+  border:1px solid #929e96;
+}
+.navigation-console .tower-bridge .tower-lamp[data-lit=true]::before {
+  background:radial-gradient(circle at 36% 28%,#fbffdf,#92fc5b 42%,#27731d 87%);
+  box-shadow:0 0 .46rem #83ed678c;
+}
+.navigation-console .tower-bridge .tower-dial {
+  display:grid;
+  grid-template-columns:minmax(3rem,.82fr) minmax(4rem,1fr);
+  gap:.55rem;
+  align-items:center;
+  padding:clamp(.35rem,.46vw,.82rem);
+  color:#f9eed7;
+}
+.navigation-console .tower-dial svg {
+  display:block;
+  width:min(100%,9.6rem);
+  min-width:0;
+  max-height:none;
+  height:auto;
+  border:3px ridge #8d9189;
+  border-radius:46% 46% 42% 42%;
+  background:radial-gradient(ellipse at 38% 22%,#385259,#17272b 61%,#0a1214);
+  box-shadow:inset 0 0 .42rem #000,0 .17rem .24rem #000a;
+  stroke:#d5e4d1;
+}
+.navigation-console .tower-dial .tower-pointer { stroke:var(--needle); }
+.navigation-console .tower-dial.bearing .tower-pointer { fill:var(--needle); stroke:var(--needle); }
+.navigation-console .tower-dial output {
+  margin-top:.25rem;
+  padding:.19rem .3rem;
+  border:1px inset #69736d;
+  background:#08120f;
+  color:var(--display-light);
+  font-size:clamp(.83rem,.74vw,1.45rem);
+}
+
+.navigation-console>.tools,.navigation-console .navigation-controls>.tools {
+  min-width:0;
+  padding:.42rem;
+  gap:.34rem;
+  background:linear-gradient(#dbe0d780,#8d938c6e),var(--chassis);
+  border:1px ridge #dce1d9;
+}
+.navigation-console :is(.navigation-controls,.tower-bridge) :is(select,input) {
+  min-width:0;
+  max-width:100%;
+}
+.navigation-console>.tools>button,.navigation-console .navigation-controls button {
+  --cap:0%;
+  --pressed:33.333%;
+  --shade:linear-gradient(#e1d9c2eb,#b5ac97c9);
+  padding:.45rem .62rem;
+  border:1px solid #645a49;
+  border-radius:.22rem;
+  box-shadow:inset 0 1px #fff8,0 2px 2px #302c2873;
+  background:var(--shade),var(--keycaps) var(--cap) 0/400% 200% no-repeat;
+  background-blend-mode:screen,normal;
+  color:#242118;
+  text-shadow:0 1px #fff7;
+  white-space:normal;
+}
+.navigation-console>.tools>button.active,.navigation-console .navigation-controls button.active {
+  --cap:66.667%;
+  --pressed:100%;
+  --shade:linear-gradient(#486cb9a8,#102357cf);
+  border-color:#14204e;
+  color:#fff7e2;
+  text-shadow:0 1px #091735;
+}
+.navigation-console>.tools>button:enabled:is(:active,[data-key-held]),
+.navigation-console .navigation-controls button:enabled:is(:active,[data-key-held]) {
+  transform:translateY(1px);
+  background-position:0 0,var(--pressed) 0;
+  box-shadow:inset 0 2px 4px #140d098a;
+}
+.navigation-console :is(button,select,input):focus-visible {
+  outline:2px solid #4e7bd8;
+  outline-offset:2px;
+}
+
+.navigation-console .workspace {
+  grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);
+  gap:clamp(.42rem,.68vw,1rem);
+  min-height:0;
+}
+.navigation-console .workspace>.rack { gap:clamp(.4rem,.58vw,.85rem); }
+.navigation-console .workspace>.rack>.sheet { flex:none; }
+.view .navigation-console .workspace .instrument {
+  position:relative;
+  flex:none;
+  min-width:0;
+  border:clamp(3px,.24vw,7px) ridge #81877e;
+  border-radius:.45rem;
+  background:#121819;
+  box-shadow:inset 0 0 0 1px #0a0d0b,0 3px 5px #242b297a;
+}
+.view .navigation-console .workspace :is(.instrument,.sheet)>header {
+  background:linear-gradient(90deg,var(--title-left),var(--title-right));
+  border:1px solid #0b1b1c;
+  box-shadow:inset 0 1px #cfddd955;
+  color:#f5eed9;
+}
+.navigation-console .workspace .instrument .screen {
+  flex:none;
+  height:clamp(10rem,20vh,23rem);
+  border:2px inset #738179;
+  border-radius:.38rem;
+  box-shadow:inset 0 0 .9rem #000;
+  isolation:isolate;
+}
+.view .navigation-console .workspace .instrument:has(#map,#satSky) .screen {
+  height:clamp(15rem,44.7vh,70rem);
+  min-height:0;
+  flex:none;
+}
+.navigation-console .workspace .instrument:has(#map,#satSky) .screen::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:inherit;
+  box-shadow:inset 0 2px 3px #d4e4d037,inset 0 0 1.25rem #020602bc;
+  background:linear-gradient(154deg,#d9f3ff15 0%,transparent 28%);
+  pointer-events:none;
+}
+.navigation-console .workspace .sheet {
+  background:#e8e4d5;
+  border:2px ridge #a0a296;
+}
+.navigation-console .workspace .sheet th {
+  background:#d2d5cb;
+  color:#222d2c;
+}
+.navigation-console .workspace .sheet tbody tr:nth-child(even) { background-color:#dee0d6; }
+.navigation-console .workspace .sheet tbody tr[data-hit]:hover,
+.navigation-console .workspace .sheet tbody tr.selected { background-color:#ccd9f4; }
+.navigation-console .workspace .sheet table { font-variant-numeric:tabular-nums; }
+
+@media(max-width:1120px) {
+  .navigation-console>.tower-bridge { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .navigation-air>.tower-bridge>.tower-annunciator { grid-column:1/-1; }
+}
+@media(max-width:830px) {
+  .navigation-console .workspace { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:450px) {
+  .navigation-console>.tower-bridge { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Generated housings for the three navigation consoles. */
+.navigation-console {
+  --navigation-hardware:url(assets/rf95-vidros-navegacao-v3.png);
+  --frame-x:5;
+  --frame-y:80;
+  --frame-width:501;
+  --frame-height:355;
+  --dial-x:9;
+  --dial-y:466;
+  --dial-width:486;
+  --dial-height:490;
+  --glass-side:8.8%;
+  --glass-top:14.1%;
+  --glass-bottom:12.6%;
+  --glass-radius:3.2%;
+}
+.navigation-console.navigation-sea {
+  --frame-x:520;
+  --frame-y:86;
+  --frame-width:497;
+  --frame-height:346;
+  --dial-x:521;
+  --dial-width:484;
+  --glass-side:5.5%;
+  --glass-top:15%;
+  --glass-bottom:14%;
+  --glass-radius:1.4%;
+}
+.navigation-console.navigation-orbit {
+  --frame-x:1032;
+  --frame-y:86;
+  --frame-width:497;
+  --frame-height:345;
+  --dial-x:1031;
+  --dial-width:491;
+  --glass-side:6.3%;
+  --glass-top:14.5%;
+  --glass-bottom:14%;
+  --glass-radius:1.8%;
+}
+.view .navigation-console .workspace .instrument:has(#map,#satSky) .screen {
+  border:0;
+  border-radius:.4rem;
+  background:#0c1112 var(--navigation-hardware)
+    calc(100% * var(--frame-x) / (1536 - var(--frame-width)))
+    calc(100% * var(--frame-y) / (1024 - var(--frame-height))) /
+    calc(100% * 1536 / var(--frame-width)) calc(100% * 1024 / var(--frame-height)) no-repeat;
+  box-shadow:0 0 .3rem #090e0b;
+}
+.navigation-console .workspace .instrument:has(#map,#satSky) .screen :is(#map,#satSky),
+.navigation-console .workspace .instrument:has(#map,#satSky) .screen::after {
+  inset:var(--glass-top) var(--glass-side) var(--glass-bottom);
+  border-radius:var(--glass-radius);
+}
+.navigation-console .workspace .instrument:has(#map,#satSky) .screen :is(#map,#satSky) {
+  width:calc(100% - 2 * var(--glass-side));
+  height:calc(100% - var(--glass-top) - var(--glass-bottom));
+}
+.navigation-console .workspace .instrument:has(#map,#satSky) .screen::after {
+  background:linear-gradient(141deg,#b5e9ec19,transparent 27%,transparent 82%,#9fc7da17);
+}
+.navigation-console .tower-dial svg {
+  width:min(100%,8rem);
+  aspect-ratio:1;
+  padding:.36em;
+  box-sizing:border-box;
+  border:0;
+  border-radius:50%;
+  background:#121819 var(--navigation-hardware)
+    calc(100% * var(--dial-x) / (1536 - var(--dial-width)))
+    calc(100% * var(--dial-y) / (1024 - var(--dial-height))) /
+    calc(100% * 1536 / var(--dial-width)) calc(100% * 1024 / var(--dial-height)) no-repeat;
+  box-shadow:0 .17rem .23rem #000b;
+}
+
+/* The radar and chartplotter place flight instruments beside the chart. */
+.navigation-command-face {
+  --title-left:#07114e;
+  --title-right:#184984;
+  --command-metal:url(assets/rf95-materiais-fotograficos.png);
+  background:linear-gradient(156deg,#d0d8d3bd,#9ea7a5bd),var(--command-metal) 100% 0/400% 200% no-repeat;
+}
+.navigation-command-face>.tower-status-rail {
+  grid-template-columns:minmax(10rem,.85fr) minmax(0,1.45fr) minmax(11rem,1.05fr);
+  padding:.28rem;
+}
+.navigation-command-face>.tower-status-rail :is(.tower-badge,.tower-annunciator) {
+  padding:.43rem .67rem;
+}
+.navigation-command-face>.tower-status-rail .tower-annunciator {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.28rem .68rem;
+}
+.navigation-command-face>.tower-status-rail .tower-annunciator strong {
+  flex:1 0 100%;
+  color:var(--display-light);
+  font-family:Consolas,monospace;
+}
+.navigation-air.navigation-command-face>.tower-status-rail>.tower-annunciator { grid-column:auto; }
+.navigation-command-face>.tools {
+  background:#283239;
+  border:1px ridge #71828a;
+}
+.navigation-command-face>.tools>button {
+  flex:1 1 auto;
+  min-height:clamp(1.9rem,2.18vh,3.25rem);
+  font-weight:bold;
+}
+.navigation-console .photo-instrument { position:relative; }
+.navigation-console .photo-instrument svg .marine-tick {
+  stroke:#bac6b7;
+  stroke-width:.72;
+  stroke-linecap:round;
+}
+.navigation-console .photo-instrument svg .marine-tick.major { stroke:#f2e0b5; stroke-width:1.15; }
+.navigation-console .photo-instrument svg text {
+  fill:#f3ead3;
+  stroke:none;
+  font:700 6px Consolas,monospace;
+  dominant-baseline:central;
+}
+.navigation-console .photo-instrument .instrument-needle { filter:drop-shadow(.6px 1px .65px #000e); }
+.navigation-sea .marine-instrument .marine-instrument-reading output { color:#ffdf9f; }
+.navigation-air .flight-instrument .flight-instrument-reading output { color:#ffcc82; }
+.navigation-air .flight-instrument svg text { fill:#ede8d6; }
+.navigation-orbit .orbit-bridge .orbit-instrument svg {
+  width:min(100%,clamp(5.8rem,6vw,10rem));
+  border:0;
+  border-radius:50%;
+  background:#130f1e;
+  box-shadow:0 .18rem .29rem #090714,0 0 0 1px #aa96a666;
+}
+.navigation-orbit .orbit-instrument-reading {
+  min-width:0;
+  color:#f7e5cb;
+}
+.navigation-orbit .orbit-instrument-reading output {
+  display:block;
+  width:max-content;
+  max-width:100%;
+  color:#ffc982;
+  background:#16101e;
+}
+.orbit-pass-time {
+  display:block;
+  width:fit-content;
+  margin:.2rem 0;
+  padding:.2rem .4rem;
+  border:1px inset #7e7083;
+  background:#141021;
+  color:#ffd89f;
+  font:700 .93em Consolas,monospace;
+}
+.orbit-pass-keys,.orbit-choice-keys { display:flex; flex-wrap:wrap; gap:.22rem; align-items:center; }
+#workbench .orbit-pass-keys button {
+  padding:.3em .58em;
+  border:1px solid #998a9b;
+  background:#50435d;
+  color:#fff2db;
+  box-shadow:inset 0 1px #b8a4ba,0 2px 0 #171322;
+}
+#workbench .orbit-pass-keys button[aria-disabled=true] {
+  background:#302a39;
+  color:#c8b8cb;
+  cursor:default;
+}
+#workbench .orbit-pass-keys button:active { transform:translateY(1px); box-shadow:inset 0 2px 3px #120e1a; }
+.orbit-choice-keys>span { color:#f9e2b7; font-size:.8em; }
+.navigation-command-face .track-console-workspace {
+  grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  align-items:start;
+}
+.navigation-command-face .track-console-workspace>.rack {
+  align-content:start;
+  min-width:0;
+}
+.navigation-assembly {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:.4rem;
+}
+.navigation-assembly .navigation-map-well { grid-row:span 2; min-width:0; }
+.navigation-assembly .navigation-controls { grid-column:1/-1; }
+.navigation-assembly .navigation-map-well .screen { min-height:clamp(16rem,43vh,50rem); }
+.navigation-assembly .navigation-ledger { min-width:0; }
+.orbit-assembly {
+  display:grid;
+  grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);
+  gap:.45rem;
+  min-width:0;
+}
+.orbit-assembly>.navigation-controls { grid-column:1/-1; }
+.navigation-console :is(.navigation-controls,.orbit-station-rail) {
+  display:grid;
+  gap:.32rem;
+}
+.navigation-command-face .navigation-controls { grid-template-columns:1fr 1.26fr 1fr; }
+.navigation-orbit :is(.navigation-controls,.orbit-station-rail) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.navigation-console .control-bank {
+  min-width:0;
+  align-self:start;
+  padding:.18rem .27rem;
+  border:1px solid #7489888a;
+  background:#112229c7;
+  box-shadow:inset 0 1px #c6e0da48;
+}
+.navigation-air .control-bank { background:#222725c7; }
+.navigation-orbit .control-bank { background:#232e41e8; }
+.navigation-console .control-bank>b {
+  display:block;
+  padding:0 .18rem;
+  color:#c4f0e6;
+  font:700 clamp(.65rem,.56vw,.95rem)/1.1 Consolas,monospace;
+  text-transform:uppercase;
+}
+.navigation-orbit .control-bank>b { color:#ffd493; }
+.navigation-console .control-bank>.tools {
+  align-items:center;
+  padding:.15rem .08rem 0;
+  gap:.18rem;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.navigation-console .control-bank label { color:#eef3f6; }
+.navigation-console .control-bank button[data-action^="capture"],
+.navigation-console .control-bank button[data-action="acquire"] {
+  background:#830e20 linear-gradient(#ad353f,#670919);
+  color:#fff5dd;
+  text-shadow:0 1px #330409;
+}
+.navigation-console .control-bank button[aria-pressed=true]::before {
+  content:"";
+  display:inline-block;
+  width:.46em;
+  height:.46em;
+  margin-right:.4em;
+  border-radius:50%;
+  background:#b6ff87;
+  box-shadow:0 0 .35em #a5ed7f;
+  vertical-align:.14em;
+}
+.orbit-elevation { display:grid; gap:.18rem; padding:.2rem; color:#e9dcad; }
+.orbit-elevation meter { width:100%; }
+@media(max-width:830px) {
+  .orbit-assembly { grid-template-columns:minmax(0,1fr); }
+  .navigation-console:not(.navigation-air) :is(.navigation-controls,.orbit-station-rail),
+  .navigation-console.navigation-air .navigation-controls { grid-template-columns:minmax(0,1fr); }
+}
+.navigation-command-face .tower-gauge-bank {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.28rem;
+  padding:.26rem;
+}
+.navigation-command-face.navigation-sea .tower-gauge-bank {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.navigation-command-face .tower-gauge-bank .tower-dial {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  text-align:center;
+  padding:.35rem .4rem;
+}
+.navigation-command-face .tower-gauge-bank .tower-dial svg {
+  width:min(100%,clamp(3.5rem,6.1vw,8.4rem));
+}
+.navigation-command-face .track-console-workspace .sheet table {
+  color:#e4efec;
+  background:#142521;
+}
+.navigation-command-face .track-console-workspace .sheet tbody tr:nth-child(even) { background:#1f3532; }
+.navigation-command-face .track-console-workspace .sheet tbody tr[data-hit]:hover,
+.navigation-command-face .track-console-workspace .sheet tbody tr.selected { background:#153b79; }
+.navigation-command-face .navigation-controls>.tools {
+  gap:.28rem;
+  background:linear-gradient(#dfe3dbaf,#a0aaa0b3),var(--command-metal) 100% 0/400% 200% no-repeat;
+  border:2px ridge #bec9c0;
+}
+@media (max-width:1000px) {
+  .navigation-command-face .track-console-workspace { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:730px) {
+  .navigation-command-face>.tower-status-rail { grid-template-columns:minmax(0,1fr); }
+  .navigation-assembly { grid-template-columns:minmax(0,1fr); }
+  .navigation-assembly .navigation-map-well { grid-row:auto; }
+}
+
+@media(min-width:1280px) and (min-height:760px) {
+  .orbit-machine {
+    display:grid;
+    grid-template-columns:minmax(9.5rem,16%) minmax(0,1fr);
+    gap:.58rem;
+    align-items:start;
+  }
+  .navigation-orbit .orbit-station-rail {
+    grid-template-columns:minmax(0,1fr);
+    padding:.34rem;
+    background:#44566c;
+    border:2px ridge #9fabaf;
+  }
+  .orbit-station-rail .control-bank>.tools {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .orbit-station-rail .control-bank label {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:.24rem;
+  }
+  #workbench .orbit-station-rail .control-bank button {
+    padding:.48em .5em;
+    font-weight:700;
+  }
+  .navigation-command-face.navigation-air {
+    --assembly-art:url(assets/rf95-radar-circular-v5.png);
+    --map-well:6.1% 58.3% 21.5% 5.5%;
+    --gauge-well:8% 3.1% 68.5% 46.8%;
+    --ledger-well:39.3% 3.7% 23.5% 47.4%;
+    --control-well:84.3% 3.8% 3.5% 3.8%;
+  }
+  .navigation-command-face.navigation-sea {
+    --assembly-art:url(assets/rf95-mesa-carta-ais-v7.png);
+    --map-well:7.45% 36.35% 22.4% 5.15%;
+    --gauge-well:8.25% 1.9% 69.3% 66.45%;
+    --ledger-well:41.6% 4.35% 22.2% 68.4%;
+    --control-well:85.5% 3.3% 3.4%;
+  }
+  .navigation-command-face .navigation-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2 * (100dvh - 23rem)));
+    aspect-ratio:2;
+    margin-inline:auto;
+    background:#151a1e var(--assembly-art) center/100% 100% no-repeat;
+    box-shadow:0 .2rem .4rem #18222591;
+  }
+  .navigation-assembly>.navigation-map-well,
+  .navigation-assembly>.tower-gauge-bank,
+  .navigation-assembly>.navigation-ledger,
+  .navigation-assembly>.navigation-controls { position:absolute; }
+  .navigation-assembly>.navigation-map-well { inset:var(--map-well); }
+  .navigation-assembly>.tower-gauge-bank { inset:var(--gauge-well); }
+  .navigation-assembly>.navigation-ledger {
+    inset:var(--ledger-well);
+    overflow:auto;
+    scrollbar-color:#566e65 #132421;
+  }
+  .navigation-assembly>.navigation-controls { inset:var(--control-well); }
+  .navigation-air .navigation-assembly>.navigation-controls { bottom:2.8%; }
+  #workbench .navigation-console .control-bank :is(button,input,select) {
+    min-height:1.5em;
+    padding:.22em .46em;
+    font-size:clamp(.67rem,.59vw,.88rem);
+  }
+  #workbench .navigation-console .control-bank input { width:6.3em; }
+  #workbench .navigation-console .control-bank select { max-width:13em; }
+  .navigation-assembly .navigation-map-well>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    background:none;
+    border:0;
+    border-radius:7%;
+    overflow:hidden;
+    box-shadow:none;
+  }
+  .navigation-assembly .navigation-map-well>.instrument>header {
+    padding:.28em 1em;
+    color:#dcebe4;
+    background:#102320b5;
+    border:0;
+    font-size:clamp(.76rem,.58vw,1rem);
+  }
+  .view .navigation-command-face .navigation-assembly .navigation-map-well .instrument:has(#map)>.screen {
+    flex:1 1 auto;
+    min-height:0;
+    height:auto;
+    border:0;
+    border-radius:4%;
+    box-shadow:none;
+    background:none;
+  }
+  .navigation-assembly .navigation-map-well .screen::after { display:none; }
+  .navigation-air .navigation-assembly .navigation-map-well>.instrument {
+    position:relative;
+    border-radius:50%;
+  }
+  .navigation-air .navigation-assembly .navigation-map-well>.instrument>header {
+    position:absolute;
+    inset:auto 21% 7%;
+    justify-content:center;
+    gap:.8em;
+    z-index:1;
+    background:none;
+    pointer-events:none;
+  }
+  .navigation-air .navigation-map-well>.instrument>header small {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .view .navigation-air .navigation-assembly .navigation-map-well .instrument:has(#map)>.screen {
+    border-radius:50%;
+  }
+  .navigation-air .navigation-assembly .navigation-map-well>.instrument>header button {
+    pointer-events:auto;
+  }
+  .navigation-assembly>.tower-gauge-bank,
+  .navigation-assembly>.tower-gauge-bank .tower-dial {
+    margin:0;
+    padding:0;
+    gap:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .navigation-assembly>.tower-gauge-bank { grid-template-rows:minmax(0,1fr); }
+  .navigation-assembly>.tower-gauge-bank .tower-dial {
+    grid-template-rows:minmax(0,1fr) auto;
+    align-items:center;
+    align-self:stretch;
+    min-height:0;
+    width:69%;
+    justify-self:center;
+    font-size:clamp(.53rem,.51vw,.86rem);
+  }
+  .navigation-assembly>.tower-gauge-bank .tower-dial svg {
+    width:auto;
+    max-width:100%;
+    height:100%;
+    min-height:0;
+    padding:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+    border-radius:0;
+  }
+  .navigation-assembly>.tower-gauge-bank .tower-dial output {
+    margin:.12em 0 0;
+    padding:0;
+    border:0;
+    background:none;
+    font:700 clamp(.72rem,.77vw,1.24rem)/1.1 Consolas,monospace;
+    text-shadow:0 0 .45em #72c79f7a;
+  }
+  .navigation-assembly .navigation-ledger>.sheet {
+    border:0;
+    padding:.25rem .32rem;
+    margin:0;
+    color:#e6f5ef;
+    background:#0c1b1880;
+    box-shadow:none;
+  }
+  .navigation-assembly .navigation-ledger .display-bank {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.28rem;
+  }
+  .navigation-assembly .navigation-ledger .tools { background:none; border-color:#436257; }
+  .navigation-assembly .navigation-ledger .sheet table { color:#e1eee7; background:#132521d6; }
+  .navigation-assembly .navigation-ledger th { color:#e6f1f4; background:#203d52; }
+  .navigation-assembly .navigation-ledger tbody tr[data-hit]:hover,
+  .navigation-assembly .navigation-ledger tbody tr.selected { background:#173e75; }
+  .navigation-assembly .navigation-controls>.tools {
+    align-content:center;
+    height:100%;
+    gap:.33rem;
+    background:none;
+    border:0;
+    box-shadow:none;
+  }
+  .navigation-sea .navigation-assembly .navigation-map-well>.instrument,
+  .view .navigation-sea .navigation-assembly .navigation-map-well .instrument:has(#map)>.screen { border-radius:0; }
+  .navigation-sea .navigation-assembly .navigation-map-well>.instrument>header {
+    background:#e7d8ab9c;
+    border-bottom:1px solid #8c816755;
+    color:#263f44;
+  }
+  .navigation-assembly>.tower-gauge-bank .photo-instrument {
+    display:flex;
+    justify-content:center;
+    width:72%;
+    height:100%;
+    font-size:clamp(.47rem,.47vw,.87rem);
+  }
+  .navigation-assembly>.tower-gauge-bank .photo-instrument svg {
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+  }
+  .navigation-assembly .photo-instrument .instrument-reading {
+    position:absolute;
+    bottom:1%;
+    left:19%;
+    right:19%;
+    padding:.23em;
+    border:1px solid #9f795782;
+    border-radius:2px;
+    background:#0c1416ed;
+    color:#ebdcbb;
+    text-align:center;
+    line-height:1.06;
+  }
+  .navigation-air .navigation-assembly .photo-instrument .instrument-reading {
+    bottom:0;
+    left:13%;
+    right:13%;
+    border-color:#72937d90;
+    border-radius:0;
+    background:#071713ed;
+  }
+  .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument output {
+    color:#ffcc82;
+    text-shadow:none;
+  }
+  .navigation-sea .navigation-assembly>.tower-gauge-bank .marine-instrument output {
+    font-size:clamp(.69rem,.71vw,1.18rem);
+    color:#ffdf9f;
+    text-shadow:none;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger>.sheet,
+  .navigation-sea .navigation-assembly .navigation-ledger>.sheet>.inside {
+    color:#2b382f;
+    background:transparent;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet table {
+    color:#263b39;
+    background:#f9e8c395;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet th {
+    color:#263b39;
+    background:#dbcaa4;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet tbody tr:nth-child(even) { background:#f0e1bc; }
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet tbody tr:is(:hover,.selected) { background:#d0dfce; }
+  .navigation-sea .navigation-assembly .navigation-ledger .row-open { background:#eff2df; color:#243d38; }
+  .navigation-sea .navigation-assembly .navigation-ledger .selected .row-open {
+    background:#245747;
+    color:#f2ffe4;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger .hint { color:#384b43; }
+  .orbit-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.16 * (100dvh - 36rem)));
+    aspect-ratio:2.16;
+    margin-inline:auto;
+    background:#65788a url(assets/rf95-frente-sat-v6.png) center/100% 100% no-repeat;
+  }
+  .orbit-assembly>div { position:absolute; min-width:0; }
+  .orbit-sky-well { inset:11.4% 28.5% 25.8% 4.5%; }
+  .orbit-pass-well {
+    inset:17.7% 6.1% 32.9% 76.3%;
+    overflow:auto;
+    scrollbar-color:#8596a7 #101b2c;
+  }
+  .orbit-assembly>.navigation-controls { inset:80% 4.1% 6.9%; }
+  .view .orbit-assembly .orbit-sky-well>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .view .orbit-assembly .orbit-sky-well .instrument:has(#satSky)>.screen {
+    flex:1;
+    height:auto;
+    min-height:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .orbit-assembly .screen::after { display:none; }
+  .orbit-pass-well>.sheet {
+    margin:0 0 .3rem;
+    border:0;
+    background:#0f1a2d;
+    color:#d7e5f8;
+  }
+  .orbit-pass-well :is(.ledger,.reading,table) { background:#16253a; color:#e3f0ff; }
+  .orbit-pass-well .sheet th { background:#342b48; color:#fff1d8; }
+  .orbit-pass-well .sheet .note { color:#c5cbe4; }
+  .orbit-assembly>.navigation-controls>.tools {
+    height:100%;
+    align-content:center;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  #workbench .orbit-assembly>.navigation-controls .tools button {
+    min-height:1.65em;
+    padding:.26em .52em;
+  }
+}
+
+.navlab-assembly {
+  --navlab-bank:#252a2d;
+  --navlab-border:#697780;
+  --navlab-label:#f8d5a3;
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  gap:.4rem;
+}
+.ils-assembly {
+  --navlab-bank:#1c3045;
+  --navlab-border:#8296a6;
+  --navlab-label:#ffe0b5;
+}
+.navlab-rail {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  align-content:start;
+  gap:.36rem;
+}
+.navlab-rail .control-bank {
+  min-width:0;
+  padding:.22rem;
+  background:var(--navlab-bank);
+  border:1px solid var(--navlab-border);
+  color:#f0ece8;
+}
+.navlab-rail .control-bank>b {
+  display:block;
+  padding:.16rem .28rem;
+  color:var(--navlab-label);
+  font:700 clamp(.72rem,.63vw,1rem)/1.1 Consolas,monospace;
+  text-transform:uppercase;
+}
+.navlab-rail .control-bank>.tools {
+  gap:.24rem;
+  align-items:center;
+  padding:.2rem;
+  border:0;
+  background:none;
+  color:inherit;
+  box-shadow:none;
+}
+.navlab-rail :is(button,input,select) { font-size:.85rem; }
+.navlab-rail input[type=number] { max-width:9em; }
+.navlab-rail button {
+  min-height:1.73em;
+  padding:.3em .53em;
+  border:1px solid #1a2024;
+  background:#44545e;
+  color:#fff2da;
+  box-shadow:inset 0 1px #c0cfd27a,0 1px 2px #131617;
+  font-weight:700;
+}
+.navlab-rail button[data-action$="-demo"] { background:#345a4a; }
+.navlab-rail .instrument-choice-keys {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.24rem;
+}
+.navlab-rail .instrument-choice-keys>b { color:var(--navlab-label); }
+#workbench .navlab-rail .instrument-choice-keys button[aria-pressed="true"] {
+  color:#eafffd;
+  background:#245960;
+  box-shadow:inset 0 2px 4px #091319;
+}
+.navlab-rail button:active { transform:translateY(1px); box-shadow:inset 0 2px 4px #000a; }
+@media(max-width:980px) {
+  .navlab-assembly,.navlab-rail { grid-template-columns:minmax(0,1fr); }
+}
+@media(min-width:1280px) and (min-height:760px) {
+  .navlab-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2 * (100dvh - 16rem)));
+    aspect-ratio:2;
+    margin-inline:auto;
+    background:#27282a var(--navlab-art) center/100% 100% no-repeat;
+  }
+  .vor-assembly { --navlab-art:url(assets/rf95-frente-vor-v7.png); }
+  .ils-assembly { --navlab-art:url(assets/rf95-frente-ils-v7.png); }
+  .navlab-assembly>div { position:absolute; min-width:0; }
+  .vor-assembly .navlab-meter { inset:5.5% 59.3% 24.3% 5.8%; }
+  .vor-assembly .navlab-trace { inset:8.8% 4.9% 62.4% 45.9%; }
+  .vor-assembly .navlab-readings { inset:44.6% 4.9% 27.1% 45.9%; }
+  .vor-assembly .navlab-rail { inset:82.2% 5.2% 5% 5.2%; }
+  .ils-assembly .navlab-meter { inset:15.8% 35% 61.4% 5.8%; }
+  .ils-assembly .navlab-trace { inset:46.8% 35% 30.5% 5.8%; }
+  .ils-assembly .navlab-readings { inset:15.6% 6.1% 30.4% 69.5%; }
+  .ils-assembly .navlab-rail { inset:77% 5.3% 8.3% 5.2%; }
+  .view .navlab-assembly :is(.navlab-meter,.navlab-trace)>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    padding:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .view .navlab-assembly .instrument>.screen {
+    flex:1;
+    min-height:0;
+    height:auto;
+    border:0;
+    background:#091820;
+    box-shadow:none;
+  }
+  .vor-assembly .navlab-meter>.instrument { position:relative; overflow:hidden; border-radius:50%; }
+  .view .vor-assembly .navlab-meter .instrument>header {
+    position:absolute;
+    inset:8.5% 0 auto;
+    z-index:1;
+    justify-content:center;
+    color:#e0edd9;
+    background:none;
+    border:0;
+    box-shadow:none;
+    pointer-events:none;
+  }
+  .vor-assembly .navlab-meter .instrument>header small { display:none; }
+  .navlab-readings { overflow:auto; scrollbar-color:#7a8b91 #1d282b; }
+  .view .navlab-readings>.sheet {
+    margin:0;
+    padding:.11rem;
+    background:#ced6d4;
+    color:#1b282b;
+    border:0;
+    box-shadow:none;
+  }
+}
+
+.navigation-air .navigation-ledger .sheet :is(label,.hint) {color:#b8d9d4}
+.navigation-air .navigation-ledger .sheet input {color:#081b1b;background:#ecf6e5}
+.navigation-air .navigation-ledger .display-bank {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.navigation-air .navigation-ledger .display-bank>* {min-width:0}
+.navigation-air .navigation-ledger .tools label {flex:1}
+.navigation-air .navigation-ledger #trackFilter {width:min(75%,30em)}
+.navigation-air .navigation-ledger .sheet tbody tr.selected {color:#fff5af;background:#124977}
+.navigation-air .navigation-ledger .sheet tbody tr.selected td:first-child {box-shadow:inset .22em 0 #f6d754}
+.navigation-air .navigation-ledger .sheet table {font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+@media(min-width:1280px) and (min-height:760px){
+ .navigation-air .navigation-assembly>.navigation-controls {bottom:3.5%}
+ .navigation-air .navigation-assembly .control-bank>.tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.17rem}
+ .navigation-air .navigation-assembly .control-bank:nth-child(2)>.tools {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .navigation-air .navigation-assembly .control-bank:nth-child(2)>.tools button:last-child {grid-column:span 2}
+ #workbench .navigation-air .navigation-assembly .control-bank button {
+   font:700 clamp(.68rem,.56vw,.83rem)/1.15 Tahoma,sans-serif;
+   min-width:0;white-space:normal;min-height:2em;padding:.18em .16em;
+ }
+}
+@media (min-width:1280px) and (min-height:760px) and (max-width:1650px) {
+  .navigation-command-face.navigation-air>.tools {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.15rem;padding:.2rem}
+  #workbench .navigation-command-face.navigation-air>.tools button {min-width:0;white-space:normal;line-height:1.05;padding:.12rem;font-size:.8rem}
+  .navigation-air .navigation-assembly .display-bank>* {padding:.14rem}
+  .navigation-air .navigation-assembly .display-bank :is(small,span,b,strong) {font-size:.78rem}
+  .navigation-air .navigation-assembly .navigation-ledger .tools {padding:.14rem}
+  .navigation-air .navigation-assembly .navigation-ledger .sheet {padding:.1rem}
+  .navigation-air .navigation-assembly .navigation-ledger :is(td,th) {padding:.14rem .19rem}
+}
+@media (min-width:1280px) and (min-height:760px) and (max-height:880px) {
+  .navigation-command-face.navigation-air .navigation-assembly {width:min(100%,calc(2 * (100dvh - 27rem)))}
+  .navigation-air .navigation-assembly .navigation-controls {top:84%;bottom:1%}
+  #workbench .navigation-air .navigation-assembly .control-bank button {min-height:1.6em;font-size:.76rem;padding:.08em}
+  .navigation-air .navigation-assembly .control-bank {padding:.08rem}
+}
+@media(min-width:1280px) and (min-height:760px) {
+ .navigation-air .navigation-assembly .control-bank:nth-child(2)>.tools {grid-template-columns:repeat(6,minmax(0,1fr))}
+ .navigation-air .navigation-assembly .control-bank:nth-child(2)>.tools button:nth-child(n+3) {grid-column:span 2}
+ .navigation-air .navigation-assembly .control-bank>.tools {align-items:stretch}
+}
+
+.navigation-sea .navigation-map-well>.instrument>header small {color:#294b4e;font-weight:bold}
+.navigation-sea .navigation-ledger .sheet table {font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.navigation-sea .navigation-ledger .sheet td:first-child {overflow-wrap:anywhere}
+.navigation-sea .navigation-ledger .display-bank {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.navigation-sea .navigation-ledger .display-bank>* {min-width:0;padding:.22rem}
+.navigation-sea .navigation-ledger .sheet #trackFilter {width:min(70%,24em)}
+.navigation-sea .navigation-ledger .sheet .tools label {flex:1}
+@media(min-width:1280px) and (min-height:760px) {
+  .navigation-sea .navigation-assembly .navigation-controls .control-bank {
+    color:#fff1b4;background:#231e19cc;border:1px inset #ac895c;padding:.1rem .22rem;
+  }
+  .navigation-sea .navigation-assembly .navigation-controls .control-bank>b {color:#f8d399}
+  .navigation-sea .navigation-assembly .control-bank>.tools {
+    display:grid;grid-template-columns:1fr 1fr;gap:.16em;align-items:stretch;
+  }
+  .navigation-sea .navigation-assembly .control-bank:nth-child(2)>.tools {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .navigation-sea .navigation-assembly .control-bank:nth-child(2)>.tools button:nth-child(n+3){grid-column:span 2}
+  .navigation-sea .navigation-assembly .control-bank:last-child button:last-child:nth-child(odd){grid-column:1/-1}
+  #workbench .navigation-sea .navigation-assembly .control-bank button {
+    font:700 clamp(.69rem,.56vw,.87rem)/1.12 Tahoma,sans-serif;
+    min-width:0;white-space:normal;min-height:2em;padding:.15em;
+  }
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet th {font-weight:bold}
+  .navigation-sea .navigation-assembly .navigation-ledger .sheet tr.selected td:first-child {box-shadow:inset .25em 0 #845117}
+  .navigation-sea .navigation-ledger .sheet .tools {padding:.18em}
+}
+@media(min-width:1280px) and (min-height:760px) and (max-height:900px){
+  .navigation-command-face.navigation-sea .navigation-assembly {width:min(100%,calc(2 * (100dvh - 27rem)))}
+  .navigation-sea .navigation-assembly>.navigation-controls {top:84%;bottom:1%}
+  #workbench .navigation-sea .navigation-assembly .control-bank button {min-height:1.6em;font-size:.75rem;padding:.08em}
+}
+
+.navigation-orbit .orbit-transport {display:grid;gap:.3rem;padding:.35rem;background:#192b42;color:#ecf4ff;border:2px groove #8596a7}
+.navigation-orbit .orbit-transport h3 {font:700 .94em Consolas,monospace;color:#ffda8a;margin:0}
+.navigation-orbit .orbit-jump {display:grid;grid-template-columns:repeat(3,1fr);gap:.12rem}
+.navigation-orbit .orbit-transport .tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.18rem}
+.navigation-orbit .orbit-transport label {color:#e0efff;display:block}
+.navigation-orbit .orbit-transport input {width:100%;accent-color:#ffbd58}
+.navigation-orbit .orbit-transport output {background:#05121b;color:#72f5da;font: bold 1em Consolas,monospace;padding:.35em;border:2px inset #576671;overflow-wrap:anywhere}
+#workbench .navigation-orbit .orbit-transport button {min-width:0;padding:.38em .18em;font-weight:bold}
+#workbench .orbit-pass-well .sheet :is(p,small,.note) {color:#d0e0f1}
+#workbench .orbit-pass-well tr.selected td {color:#fff;background:#0b469d}
+@media(min-width:1280px) and (min-height:760px){
+ #workbench .navigation-orbit .orbit-machine {grid-template-columns:minmax(0,19%) minmax(0,1fr)}
+ #workbench .orbit-assembly {width:100%;height:54vh;aspect-ratio:auto}
+ #workbench .orbit-assembly>.navigation-controls {inset:80% 4.1% auto;grid-template-columns:1.14fr 1fr}
+ #workbench .orbit-assembly>.navigation-controls .tools button {padding:.27em .35em;font-size:clamp(11px,.73vw,29px)}
+ #workbench .orbit-pass-well {font-size:clamp(11px,.72vw,29px)}
+ #workbench .orbit-station-rail .control-bank button {padding:.32em .4em}
+}
+#workbench .orbit-transport .orbit-jump button {color:#111e2e;background-color:#ccc9b8}
+#workbench .orbit-transport .tools label {color:#142031}
+#workbench #orbitValues {grid-template-columns:1fr}
+#workbench #orbitValues>* {white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#workbench .orbit-pass-well .sheet .note,#workbench .orbit-pass-well .sheet p {color:#dbeaff}
+#workbench .orbit-pass-well .sheet th {word-break:normal;overflow-wrap:normal}
+@media(min-width:1280px) and (max-height:960px){
+ #workbench .navigation-orbit .orbit-station-rail {gap:2px;padding:2px}
+ #workbench .orbit-station-rail :is(.control-bank,.tools,.orbit-transport) {padding:2px;margin:0;gap:2px}
+ #workbench .orbit-station-rail :is(button,label,h3,output,select,input) {font-size:11px;min-height:0}
+ #workbench .orbit-station-rail .control-bank button,#workbench .orbit-transport button {padding:2px}
+}
+@media(min-width:1280px) and (min-height:760px){
+ #workbench .orbit-pass-well {display:grid;grid-template-rows:48% 52%;overflow:hidden}
+ #workbench .orbit-pass-well>.sheet {min-height:0;overflow:auto;margin:0;padding:0}
+ #workbench .orbit-pass-well :is(td,th) {padding:.12em;font-size:.93em}
+}
+@media(min-width:1280px) and (max-height:960px){
+ #workbench .orbit-machine {display:grid;grid-template-columns:30% minmax(0,1fr);gap:3px}
+ #workbench .orbit-machine .orbit-station-rail {display:grid;grid-template-columns:1fr 1fr;align-content:start;align-items:start}
+ #workbench .orbit-station-rail .control-bank>.tools {display:grid;grid-template-columns:1fr}
+ #workbench .orbit-station-rail label {display:flex;justify-content:space-between;flex-wrap:wrap}
+ #workbench .orbit-transport {grid-column:1/-1}
+ #workbench .orbit-transport .tools {grid-template-columns:repeat(4,1fr)}
+ #workbench .orbit-transport input[type=range] {width:55%}
+ #workbench .orbit-machine .navigation-controls {display:grid;grid-template-columns:1fr 1fr;padding:0;gap:1px;position:static}
+ #workbench .orbit-machine .navigation-controls :is(button,b,.tools,.control-bank,.orbit-choice-keys) {font-size:11px;padding:1px;margin:0;min-height:0;gap:2px}
+ #workbench .orbit-machine .orbit-assembly {display:grid;grid-template-columns:63% 37%;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 470px);background:#425164;border:2px ridge #a4abb6;aspect-ratio:auto}
+ #workbench .orbit-assembly>.navigation-controls {grid-column:1/-1}
+ #workbench .orbit-assembly :is(.orbit-sky-well,.orbit-pass-well) {position:static;min-height:0;overflow:auto}
+ #workbench .orbit-assembly .orbit-sky-well>.instrument {display:flex;flex-direction:column;height:100%;min-height:0;margin:0}
+ #workbench .orbit-assembly .orbit-sky-well .instrument>.screen {flex:1;min-height:0;height:auto}
+ #workbench .orbit-assembly .orbit-pass-well {display:block;background:#0e1b31}
+ #workbench .orbit-assembly .orbit-pass-well>.sheet {overflow:visible}
+}
+@media(min-width:1280px) and (max-height:960px){
+ #workbench .orbit-station-rail .control-bank label {display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:0;align-items:center}
+ #workbench .orbit-station-rail .control-bank :is(input,select) {min-width:0;width:100%;padding:1px;height:19px}
+ #workbench .orbit-station-rail .control-bank label:has(select) {display:block}
+ #workbench .orbit-transport .tools {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+ #workbench .orbit-transport .tools label {display:block}
+ #workbench .orbit-transport .tools button {white-space:normal;line-height:1}
+ #workbench .orbit-transport h3 {display:none}
+ #workbench .orbit-transport input[type=range] {margin:0;height:14px}
+ #workbench .orbit-machine .orbit-pass-well>.sheet {background:#16253a;color:white}
+ #workbench .orbit-machine .orbit-pass-well .sheet p {color:#c5e2ff}
+ #workbench .orbit-machine .orbit-pass-well {display:grid;grid-template-rows:50% 50%;overflow:hidden}
+ #workbench .orbit-machine .orbit-pass-well>.sheet {min-height:0;overflow:auto;margin:0;padding:0}
+}
+@media(min-width:1280px) and (max-height:960px){
+ #workbench .orbit-machine .orbit-pass-well {grid-template-rows:41% 59%}
+ #workbench .orbit-machine .orbit-pass-well .sheet>header {font-size:10px;padding:1px;line-height:1}
+ #workbench .orbit-machine .orbit-pass-well :is(td,th) {font-size:10px;line-height:1.15;padding:1px;white-space:nowrap}
+ #workbench .orbit-machine .orbit-pass-well th {background:#26344f;color:#fff4d0}
+ #workbench .orbit-machine .orbit-pass-well td {background:#132638;color:white}
+ #workbench .orbit-machine .orbit-pass-well tr.selected td {background:#164a92}
+ #workbench .orbit-machine .orbit-assembly {height:calc(100vh - 486px)}
+}
+
+@media(min-width:1280px) and (min-height:760px) and (max-height:1100px){
+ #workbench .navigation-sea .navigation-ledger .sheet {padding:0;font-size:11px}
+ #workbench .navigation-sea .navigation-ledger .sheet :is(th,td,.row-open) {padding:2px;line-height:1.1;font-size:11px}
+ #workbench .navigation-sea .navigation-ledger .sheet :is(.inside,.tools,.display-bank) {padding:0;gap:1px;margin:1px 0}
+ #workbench .navigation-sea .navigation-ledger .display-bank>* {padding:1px;font-size:10px;line-height:1.05}
+ #workbench .navigation-sea .navigation-ledger .tools label {display:flex;align-items:center;gap:4px;white-space:nowrap}
+ #workbench .navigation-sea .navigation-ledger #trackFilter {min-width:0;flex:1}
+ #workbench .navigation-sea .navigation-ledger .tools :is(input,button,label) {font-size:11px;padding:1px;min-height:20px}
+}
+@media(min-width:1280px) and (min-height:760px) and (max-height:1100px){
+ #workbench .navigation-sea .navigation-ledger .sheet table {table-layout:auto;width:100%}
+ #workbench .navigation-sea .navigation-ledger .sheet :is(td,th) {width:auto;word-break:normal;overflow-wrap:normal}
+ #workbench .navigation-sea .navigation-ledger .sheet td:first-child {width:46%}
+ #workbench .navigation-sea .navigation-ledger .sheet .row-open {padding:1px 0;overflow-wrap:anywhere}
+ #workbench .navigation-sea .navigation-ledger .display-bank>* {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px}
+ #workbench .navigation-sea .navigation-ledger .display-bank>* :first-child {width:100%}
+}
+@media(min-width:1280px) and (min-height:760px) and (max-height:850px){
+ #workbench .navigation-sea .navigation-ledger .sheet :is(th,td) {padding:1px 0;letter-spacing:-.25px}
+ #workbench .navigation-sea .navigation-ledger .sheet .row-open {letter-spacing:-.45px}
+ #workbench .navigation-sea .navigation-ledger .sheet td:first-child {width:48%}
+}
+@media(min-width:1280px) and (min-height:760px) and (max-height:850px){
+ #workbench .navigation-sea .navigation-ledger .sheet>header {padding-block:1px;line-height:1.05}
+ #workbench .navigation-sea .navigation-ledger .sheet th {line-height:1}
+ #workbench .navigation-sea .navigation-ledger .sheet .row-open {padding:0}
+}
+
+/* Torre 95: registro e perfil junto ao tubo, com espaço para a trilha selecionada. */
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1) {
+ #workbench .navigation-command-face.navigation-air {
+  display:grid;grid-template-columns: minmax(0,4.3fr) minmax(0,1fr);
+  align-items:start;gap:.32rem;padding:.25rem;
+  background:#22292c var(--command-metal) 0 0/400% 200%;
+ }
+ #workbench .navigation-air>:is(.tower-status-rail,.tools) {grid-column:1/-1}
+ #workbench .navigation-air>.navigation-assembly {grid-column:1;width:100%;min-width:0;margin:0}
+ #workbench .navigation-air>.track-console-workspace {
+   grid-column:2;display:flex;flex-direction:column-reverse;gap:.36rem;
+   width:100%;min-width:0;margin:0;align-items:stretch;
+ }
+ #workbench .navigation-air>.track-console-workspace>.rack {width:100%;display:block}
+ #workbench .navigation-air .track-console-workspace .sheet {margin:0;padding:.26rem;background:#152622;color:#e6eae2}
+ #workbench .navigation-air .track-console-workspace .sheet>header {background:#102d7e;color:white;padding:.36rem}
+ #workbench .navigation-air .track-console-workspace .display-bank {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ #workbench .navigation-air .track-console-workspace .display-bank>* {font-size:.77rem;padding:.25rem;overflow-wrap:anywhere}
+ #workbench .navigation-air .track-console-workspace .instrument .screen {height:18vh;min-height:0}
+ #workbench .navigation-air .track-console-workspace .sheet .inside {font-size:.8rem}
+ #workbench .navigation-air .navigation-ledger table :is(th,td) {font-size:clamp(12px,.63vw,26px);padding:.10em .4em}
+ #workbench .navigation-air .navigation-ledger tr.selected td {background:#113e8a;color:white}
+ #workbench .navigation-air .navigation-ledger tr[data-hit]:hover td {background:#28554b}
+ #workbench .navigation-air .navigation-ledger .sheet>header {background:#10317a;color:#fff}
+ #workbench .navigation-air .navigation-assembly .control-bank button {
+   --key:0%;--down:33.333%;background:#191e20 url(assets/rf95-teclas-fotograficas.png) var(--key) 0/400% 200% no-repeat;
+   color:white;text-shadow:0 1px 2px #000;border:1px solid #111;font-size:clamp(11px,.53vw,23px);
+   transition:translate 95ms ease-out;
+ }
+ #workbench .navigation-air .navigation-assembly .control-bank button[data-action=capture-air] {--key:66.6667%;--down:100%;background-position-y:100%}
+ #workbench .navigation-air .navigation-assembly .control-bank button:is([aria-pressed=true],.active) {--key:66.6667%;--down:100%;color:#bcffdb}
+ #workbench .navigation-air .navigation-assembly .control-bank button:enabled:active {background-position-x:var(--down);translate:0 2px;transition-duration:25ms}
+ #workbench .navigation-air .navigation-assembly .control-bank button:disabled {color:#a0a9a3}
+}
+
+#workbench .navigation-air .track-console-workspace .sheet .hint {color:#d1e7d7;line-height:1.4}
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1) {
+ #workbench .navigation-air .tower-annunciator strong {font:700 .97rem Consolas,monospace;color:#afff7f}
+ #workbench .navigation-air .navigation-ledger .sheet .hint {color:#cce4d3;margin-block:.12rem}
+ #workbench .navigation-air .navigation-assembly .control-bank button:focus-visible {outline:2px solid #ffce75;outline-offset:-3px}
+ #workbench .navigation-air .navigation-assembly .control-bank b {color:#fcdf98}
+}
+@media(prefers-reduced-motion:reduce) {
+ #workbench .navigation-air .navigation-assembly .control-bank button:enabled:active {translate:none;transition:none}
+}
+
+/* Ponte AIS: diário de bordo à esquerda, carta e bússolas sobre a madeira. */
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1) {
+ #workbench .navigation-command-face.navigation-sea {
+  display:grid;grid-template-columns:minmax(0,19fr) minmax(0,81fr);
+  grid-template-areas:"modes beacon" "log chart";align-items:start;
+  gap:.32rem;padding:.28rem;background:#272019 var(--command-metal) 33.333% 0/400% 200%;
+ }
+ #workbench .navigation-sea>.tower-status-rail {grid-area:beacon;align-self:stretch;margin:0}
+ #workbench .navigation-sea>.tools {grid-area:modes;align-self:stretch;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#241f19}
+ #workbench .navigation-sea>.tools>button {white-space:normal;min-width:0;font-size:.78rem;padding:.12rem}
+ #workbench .navigation-sea>.navigation-assembly {grid-area:chart;width:100%;margin:0}
+ #workbench .navigation-sea>.track-console-workspace {
+  grid-area:log;display:grid;grid-template-columns:100%;gap:.27rem;
+  width:100%;margin:0;min-width:0;align-self:stretch;align-content:start;
+  background:#30261e;border:3px ridge #a18155;padding:.2rem;
+ }
+ #workbench .navigation-sea .track-console-workspace>.rack {width:100%;display:block}
+ #workbench .navigation-sea .track-console-workspace .sheet {
+   margin:0;padding:.24rem;color:#342510;background:#edd7a7 url(assets/rf95-diario-papel-v1.png) center/100% 100%;
+ }
+ #workbench .navigation-sea .track-console-workspace .sheet>header {background:#164449;color:#fff3d3;padding:.34rem;font:700 .95rem Georgia,serif}
+ #workbench .navigation-sea .track-console-workspace .display-bank {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ #workbench .navigation-sea .track-console-workspace .display-bank>* {background:transparent;color:#2c322e;box-shadow:none;border:0;border-bottom:1px solid #805f3f70;font-size:.77rem;padding:.26rem;overflow-wrap:anywhere}
+ #workbench .navigation-sea .track-console-workspace .display-bank>* * {color:#163f48;text-shadow:none}
+ #workbench .navigation-sea .track-console-workspace .hint {color:#452e16;margin:.4em}
+ #workbench .navigation-sea .track-console-workspace .instrument .screen {height:21vh;min-height:0}
+ #workbench .navigation-sea .navigation-ledger .sheet tr.selected td {background:#13434a;color:#fff6d3}
+ #workbench .navigation-sea .navigation-assembly .control-bank button {
+  --cap:0%;--press:33.333%;--row:100%;
+  font-size:clamp(11px,.52vw,23px);min-height:1.86em;
+  color:#fff0cd;text-shadow:0 1px 2px #100700;border:1px solid #190f09;
+  background:#432916 url(assets/rf95-teclas-fotograficas.png) var(--cap) var(--row)/400% 200% no-repeat;
+  box-shadow:0 2px 3px #0009;
+ }
+ #workbench .navigation-sea .navigation-assembly .control-bank button[data-action=capture-sea] {--cap:66.667%;--press:100%}
+ #workbench .navigation-sea .navigation-assembly .control-bank button:is(.active,[aria-pressed=true]) {--row:0%;--cap:66.667%;--press:100%;color:#cbffef}
+ #workbench .navigation-sea .navigation-assembly .control-bank button:enabled:active {background-position-x:var(--press);box-shadow:inset 0 2px 4px #0009}
+ #workbench .navigation-sea .navigation-assembly .control-bank button:focus-visible {outline:2px solid #ffdf86;outline-offset:-3px}
+ #workbench .navigation-sea .navigation-assembly .control-bank button:disabled {color:#b6a795}
+ @media(prefers-reduced-motion:no-preference) {
+  #workbench .navigation-sea .navigation-assembly .control-bank button {transition:translate 120ms ease-out}
+  #workbench .navigation-sea .navigation-assembly .control-bank button:enabled:active {translate:0 2px;transition-duration:30ms}
+ }
+}
+
+#workbench .ais-chart-keys {display:flex;gap:.28rem;padding:.32rem;flex-wrap:wrap;background:#2a2119;border:2px ridge #a68458}
+#workbench .ais-chart-keys button {flex:1 0 auto;font:bold .8rem Tahoma,sans-serif;min-height:2.5em;color:#fff4d6;background:#352619 url(assets/rf95-teclas-fotograficas.png) 0 100%/400% 200%}
+#workbench .ais-chart-keys button[aria-pressed=true] {background-position:66.667% 0;color:#baffd6}
+#workbench .ais-chart-keys button:active {background-position-x:33.333%}
+#workbench .ais-chart-keys button[aria-pressed=true]:active {background-position-x:100%}
+#workbench .navigation-sea .ais-chart-keys .hint {color:#ffedbd}
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1) {
+ #workbench .navigation-sea .navigation-ledger .sheet :is(td,th,.row-open) {padding:.08em .14em;font-size:.74rem;line-height:1.1}
+ #workbench .navigation-sea .navigation-ledger .sheet :is(.inside,.display-bank,.hint) {margin:0;padding:.08em}
+ #workbench .navigation-sea .navigation-ledger .sheet .hint {font-size:.73rem}
+}
+#workbench .sky-mode95 {
+ display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem;
+ background:#181c2c;padding:.24rem;border:2px ridge #868891;
+}
+#workbench .sky-mode95>output {
+ grid-column:1/-1;color:#fbd383;background:#0b1019;text-align:center;
+ font:bold clamp(15px,1.1vw,48px) Consolas,monospace;letter-spacing:.12em;
+ border:2px inset #7b858d;padding:.17em;
+}
+#workbench .orbital-mask95 {background:#273448;border:2px ridge #8c9aaa;color:#eedcac;padding:.24rem}
+#workbench .orbital-mask95 h3 {font-size:.8rem;margin:0 0 .22rem}
+#workbench .orbital-mask95 .tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.18rem;background:none;padding:0;margin:0}
+#workbench .orbital-mask95 .tools label {display:grid;grid-template-columns:1fr 46%;align-items:center;color:white;font-size:clamp(11px,.62vw,24px);gap:.04em}
+#workbench .orbital-mask95 input {width:100%;min-width:0;color:#9ef8df;background:#0c1b25;border:2px inset #8a99ad;font:bold clamp(11px,.7vw,28px) Consolas}
+#workbench .orbital-mask95 .tools button {grid-column:1/-1}
+#workbench #maskNote95 {display:block;font-size:clamp(11px,.6vw,25px);line-height:1.2;margin-top:.3em}
+#workbench .navigation-orbit .orbit-machine :is(.navigation-controls,.orbit-station-rail) button {
+ --x:0%;--depress:33.333%;--y:0%;
+ background:#1c2234 url(assets/rf95-teclas-fotograficas.png) var(--x) var(--y)/400% 200% no-repeat;
+ color:#e8efff;border:1px solid #0d1017;text-shadow:0 1px 1px #000;
+ box-shadow:0 2px 2px #0009;font-weight:bold;min-height:1.8em;
+}
+#workbench .navigation-orbit .orbit-machine :is(.navigation-controls,.orbit-station-rail) button[aria-pressed=true] {--x:66.667%;--depress:100%;color:#b6ffde}
+#workbench .navigation-orbit .orbit-machine button[data-action=acquire] {--x:66.667%;--depress:100%;--y:100%}
+#workbench .navigation-orbit .orbit-machine button[data-action=sat-passes] {--y:100%;color:#ffe4ae}
+#workbench .navigation-orbit .orbit-machine :is(.navigation-controls,.orbit-station-rail) button:enabled:active {background-position-x:var(--depress);translate:0 1px;box-shadow:inset 0 1px 3px #0007}
+#workbench .navigation-orbit .orbit-machine :is(.navigation-controls,.orbit-station-rail) button:disabled {color:#93959e}
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .navigation-orbit>.tools {display:flex;gap:.25rem;background:#2b3447}
+ #workbench .navigation-orbit>.tools button {flex:auto;font-weight:700}
+ #workbench .navigation-orbit .orbit-station-rail {align-content:start;gap:.28rem}
+ #workbench .navigation-orbit .navigation-controls .tools>button {flex:1 0 auto;font-size:.75rem}
+ #workbench .navigation-orbit .orbit-bridge {background:#1b2031}
+ #workbench .navigation-orbit .orbit-bridge .tower-badge {color:#c6e2ff}
+}
+@media(min-width:1280px) and (max-height:960px) {
+ #workbench .orbit-machine .orbit-station-rail {grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ #workbench .orbit-station-rail .sky-mode95 {padding:1px;gap:1px}
+ #workbench .orbit-station-rail .sky-mode95 button {padding:1px;min-width:0;font-size:10px}
+ #workbench .orbit-station-rail .orbital-mask95 {grid-column:1/-1;padding:1px}
+ #workbench .orbit-station-rail .orbital-mask95 .tools {grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+ #workbench .orbit-station-rail .orbital-mask95 .tools label {display:grid;grid-template-columns:minmax(0,1fr) 50%;font:10px/1 Tahoma}
+ #workbench .orbit-station-rail .orbital-mask95 input {padding:0;min-height:17px;appearance:textfield}
+ #workbench .orbit-station-rail .orbital-mask95 h3 {margin:0;font-size:10px}
+ #workbench .orbit-station-rail .orbital-mask95 .tools button {min-height:17px;padding:0}
+ #workbench .orbit-station-rail #maskNote95 {margin:0;font-size:10px}
+ #workbench .orbit-assembly .navigation-controls button {min-height:16px}
+}
+@media(min-width:1800px) and (min-height:960px) {
+ #workbench .navigation-orbit .orbit-assembly .navigation-controls button {min-height:1.5em;padding:.21em}
+ #workbench .navigation-orbit .orbit-machine .orbit-station-rail {gap:.18rem}
+}
+@media(min-width:1280px) and (max-height:960px) {
+ #workbench .navigation-orbit .orbit-machine .orbit-station-rail {height:auto;min-width:0;box-sizing:border-box;width:100%}
+ #workbench .orbit-station-rail>* {min-width:0;max-width:100%;box-sizing:border-box}
+ #workbench .orbit-station-rail .control-bank label {white-space:normal;overflow-wrap:anywhere}
+ #workbench .navigation-orbit>.tools {padding:1px;margin:0}
+ #workbench .navigation-orbit>.tools button {min-height:19px;padding:2px}
+ #workbench .navigation-orbit>.orbit-bridge {padding:2px;gap:2px}
+ #workbench .navigation-orbit>.orbit-bridge>.tower-badge {padding:2px}
+ #workbench .navigation-orbit>.orbit-bridge>.photo-instrument {padding:1px}
+}
+
+#workbench .radar-panel95 {background:#1f282a url(assets/rf95-clima-hardware.png) 33.333% 0/400% 200%;border:2px ridge #656961;color:#f4ecdd;padding:.34em;font:bold clamp(11px,.67vw,28px) Tahoma}
+.radar-panel95>div {display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:.25em}
+.radar-panel95>div:first-child {grid-template-columns:repeat(3,1fr);margin-bottom:.5em}
+.radar-panel95>div>div {display:grid;justify-items:center;gap:.5em}
+#workbench .radar-panel95 button[data-radar95] {position:relative;display:block;aspect-ratio:1;width:clamp(46px,6.6vh,154px);padding:0;background:#141414;border-radius:50%;touch-action:none;cursor:grab;border:0;box-shadow:0 .18em .32em #000}
+.radar-panel95 .rotary-scale95 {position:absolute;display:block;width:120%;height:120%;inset:-10%;stroke:#e1ddc8;pointer-events:none}
+.radar-panel95 i {display:block;position:absolute;inset:0;background:url(assets/rf95-pecas-radio-v3.png) 94.7% 92.55%/603.33% 452.5%;border-radius:50%;transform:rotate(var(--angle));pointer-events:none}
+.radar-panel95 output {color:#baf879;font:bold 1.06em Consolas;text-align:center;width:90%;background:#060d08;border:2px inset #888}
+#workbench .radar-panel95 [data-action] {background:#181b20 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;padding:.4em 0;min-width:0;font:bold .91em Tahoma;color:#fff}
+#workbench .radar-panel95 [aria-pressed=true] {background-position-x:66.667%;color:#adffbf}
+#workbench .radar-panel95 [data-action]:active {translate:0 2px;filter:brightness(.75)}
+@media(prefers-reduced-motion:no-preference){.radar-panel95 i {transition:transform 175ms cubic-bezier(.18,.71,.2,1)}.radar-panel95 .is-turning i {transition-duration:40ms}}
+
+.divider95,.globe-keys95 {display:grid;gap:.25em;padding:.32em;font:bold clamp(11px,.68vw,28px) Consolas}
+.divider95 {border:2px ridge #a78550;background:#422616 var(--command-metal) 33.33% 0/400% 200%}
+.globe-keys95 {border:2px inset #767584;background:#17152c;color:#efdaff}
+.divider95>div,.globe-keys95>div {display:flex;gap:.18em}
+#workbench :is(.divider95,.globe-keys95) button {flex:1;min-width:0;font:inherit;padding:.32em .12em;color:#fff6db;background:#2a231e url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%}
+#workbench :is(.divider95,.globe-keys95) button[aria-pressed=true] {background-position-x:66.667%;color:#b8ffdb}
+#workbench :is(.divider95,.globe-keys95) button:active {translate:0 2px;filter:brightness(.7)}
+#dividerRead95 {background:#051913;color:#ffdc98;text-align:center;padding:.28em;border:2px inset #96825d;font-size:1.12em}
+.navigation-sea:has([data-action=divider95][aria-pressed=true]) #map {cursor:crosshair}
+
+@media(min-width:1500px){
+ .navigation-air .navigation-assembly .flight-instrument .flight-instrument-reading{
+   display:flex;align-items:center;justify-content:space-evenly;gap:.3em;
+   left:1%;right:1%;padding:.15em;white-space:nowrap;font:700 clamp(10px,.5vw,24px) Consolas;
+ }
+ .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument .flight-instrument-reading output{
+   font:700 clamp(12px,.66vw,31px) Consolas;width:auto;
+ }
+ .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument svg{height:95%;align-self:flex-start}
+}
+
+.roseDeck95{display:grid;grid-template-columns:1fr 1fr;gap:.35em;padding:.4em;background:#352116 var(--command-metal) 33.33% 0/400% 200%;border:2px ridge #a78550;font:700 clamp(11px,.69vw,30px) Consolas;color:#f7dfaf;text-align:center}
+.roseDeck95>button,.roseDeck95>small{grid-column:span 2}
+.roseDeck95>div{display:grid;justify-items:center;gap:.27em}
+#workbench .roseDeck95 button{font:inherit;color:#ffedcd;background:#121b1b url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;padding:.25em}
+#workbench .roseDeck95 button[aria-pressed=true]{background-position-x:66.667%;color:#a9ffe3}
+#workbench .roseDeck95 button:active{translate:0 2px;filter:brightness(.78)}
+#workbench .roseDeck95 button[data-rose95]{width:clamp(42px,8.2vh,185px);aspect-ratio:1;border-radius:50%;padding:0;touch-action:none;cursor:grab;border:.15em ridge #d9ae64;background:#15100b;box-shadow:0 .22em .38em #100a05}
+.roseDeck95 i{display:block;width:100%;height:100%;pointer-events:none;background:url(assets/rf95-pecas-radio-v3.png) 94.7% 92.55%/603.33% 452.5%;border-radius:50%;transform:rotate(var(--rose))}
+.roseDeck95 output{color:#ffd67c;background:#0d1613;width:84%;border:2px inset #866544}
+@media(prefers-reduced-motion:no-preference){.roseDeck95 i{transition:transform .16s ease-out}.roseDeck95 .is-turning i{transition-duration:35ms}}
+
+@media(min-width:1280px) and (min-height:760px){
+ .navigation-sea .navigation-assembly>.tower-gauge-bank,
+ .navigation-sea .navigation-assembly>.tower-gauge-bank .marine-instrument {overflow:visible}
+ .navigation-sea .navigation-assembly .marine-instrument .marine-instrument-reading{
+   inset:118% -19% auto;display:flex;align-items:baseline;justify-content:center;gap:.5em;
+   white-space:nowrap;border:none;background:none;padding:0;color:#fff1c5;
+   font:bold clamp(10px,.55vw,27px)/1 Consolas;text-shadow:0 1px 2px black,0 0 3px #210d00;
+ }
+ .navigation-sea .navigation-assembly>.tower-gauge-bank .marine-instrument .marine-instrument-reading output{
+   font:inherit;margin:0;color:#ffdf83;text-shadow:inherit;
+ }
+}
+
+#workbench .navigation-sea .shipSelector20{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4em;padding:.12em .4em;text-align:center}
+.shipSelector20 :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#workbench .shipSelector20 button{background:#1d160e url(assets/rf95-key17.png) center/100% 100%;color:#ffdc90;border:none;min-width:2.3em;height:100%;font:bold clamp(12px,.86vw,34px) Consolas}
+#workbench .shipSelector20 small{color:#95ffcb;font-family:Consolas,monospace}
+#workbench .navigation-sea .marine-course svg text{font-size:6.4px;paint-order:stroke;stroke:#130d06;stroke-width:1.5px;fill:#ffebae}
+#workbench .navigation-sea .navigation-ledger .dial-display{background:#162e28;color:#ffe1a4;border:2px groove #98794f}
+#workbench .navigation-sea .navigation-ledger .dial-display strong{color:#b7ffdf;font-family:Consolas,monospace}
+#workbench .navigation-sea .navigation-ledger .sheet :is(td,th){font-family:Georgia,serif;border-bottom:1px solid #60483665}
+#workbench .navigation-sea .navigation-ledger button[data-action=filter-track]{background:#201813 url(assets/rf95-key17.png) center/100% 100%;color:#ffe5a3;border:none;padding-inline:.75em}
+
+#workbench .navigation-sea .marine-course .marine-needle image{filter:sepia(1) saturate(8) hue-rotate(-43deg) drop-shadow(.45px .6px .6px #180600)}
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1){
+ #workbench .navigation-sea .track-console-workspace:has(#trackReadings) .instrument .screen{height:13vh}
+ #workbench .navigation-sea .track-console-workspace:has(#trackReadings) .display-bank>*{padding:.13rem}
+ #workbench .navigation-sea .track-console-workspace:has(#trackReadings) .dial-display{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em}
+ #workbench .navigation-sea .track-console-workspace:has(#trackReadings) .dial-display span{width:100%}
+}
+
+#workbench .flightSelector21{display:flex;flex-wrap:wrap;gap:.35vw;align-items:stretch;background:#16181a;padding:.18vw;border:2px groove #716c61;color:#f8e0aa;font:bold clamp(11px,.65vw,29px) Consolas,monospace}
+#workbench .flightSelector21>div{flex:auto;display:flex;align-items:center;gap:.16vw;padding:.25vw;border:1px inset #737373;background:#292c2c}
+#workbench .flightSelector21 b{padding-inline:.32em}
+#workbench .flightSelector21 output{padding:.38em .5em;background:#061109;color:#acff86;border:2px inset #58564d}
+#workbench .flightSelector21 button{flex:auto;background:#101214 url(assets/rf95-key17.png) center/100% 100% no-repeat;color:#ffebbf;padding:.48em .56em;border:0;font:inherit;white-space:nowrap}
+#workbench .flightSelector21 button[aria-pressed=true]{box-shadow:inset 0 0 .45em #71ef73;color:#acff8c}
+#workbench .flightSelector21 button:disabled{opacity:.55}
+@media(min-width:1800px) and (min-aspect-ratio:8/5) and (max-aspect-ratio:2/1){
+ #workbench .navigation-air>.flightSelector21{grid-area:4/1;align-self:start}
+ #workbench .navigation-air>.track-console-workspace{grid-row:3/5}
+ #workbench .navigation-air .track-console-workspace .instrument .screen{height:14vh}
+ #workbench .navigation-air .track-console-workspace .display-bank>*{padding:.15rem}
+ #workbench .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument .flight-instrument-reading{top:103%;bottom:auto;background:none;border:none;box-shadow:none;text-shadow:0 1px 3px #000}
+ #workbench .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument .flight-instrument-reading output{border:none;background:none;box-shadow:none}
+ #workbench .navigation-air .navigation-assembly>.tower-gauge-bank,#workbench .navigation-air .navigation-assembly>.tower-gauge-bank .flight-instrument{overflow:visible}
+}
+
+#workbench .navigation-air>.tools{background:#191c1d url(assets/rf95-materiais-fotograficos.png) 0 0/400% 200%;padding:.24vw;gap:.2vw}
+#workbench .navigation-air>.tools button[data-action=air-console]{background:#1c2021 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200% no-repeat;color:#fff3d7;text-shadow:0 1px 2px black;border:none;padding:.35em .4em}
+#workbench .navigation-air>.tools button[data-action=air-console][aria-pressed=true]{background-position:66.667% 0;color:#aaffce}
+#workbench .navigation-air>.tools button[data-action=air-console]:active{background-position:33.333% 0}
+
+#workbench .navigation-orbit>.tools button[data-action=sat-schedule-tab],#workbench #orbitShelf23 button{background:#111827 url(assets/rf95-key17.png) center/100% 100% no-repeat;border:none;color:#d5eaff;padding:.45em .65em}
+#workbench .navigation-orbit>.tools button[aria-pressed=true],#workbench #orbitShelf23 button[aria-pressed=true]{color:#84ffdf;box-shadow:inset 0 0 .55em #49b6bf}
+#workbench .orbitSelector23{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.1vw;align-items:stretch}
+#workbench .orbitSelector23 input{width:100%;min-width:0;background:#050e19;color:#acf0ff;border:2px inset #6e7e89;font:bold clamp(11px,.67vw,27px) Consolas,monospace;padding:.12em .24em}
+#workbench .orbitSelector23 input::placeholder{color:#a2cada}
+#workbench #orbitShelf23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1vw;width:100%;font:700 clamp(11px,.6vw,24px) Consolas,monospace}
+#workbench #orbitShelf23 output{grid-column:1/-1;color:#ffd984}
+#workbench #orbitShelf23 button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;min-width:0}
+#workbench .navigation-orbit .orbit-bridge .tower-annunciator{min-width:0;overflow-wrap:anywhere}
+
+.orbitSpeed23{display:flex;gap:2px}
+#workbench .orbit-bridge .orbit-transport button{background:#16212d url(assets/rf95-key17.png) center/100% 100%;color:#ffe3ab;font:inherit;flex:auto;padding:.25em .42em;border:none}
+#workbench .orbitSpeed23 button[aria-pressed=true]{color:#9fffe8;box-shadow:inset 0 0 .55em #59c6dd}
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .navigation-orbit>.orbit-bridge{grid-template-columns:1fr .8fr .8fr 1.2fr;gap:.2vw;padding:.24vw;align-items:stretch}
+ #workbench .navigation-orbit>.orbit-bridge:has(.orbit-transport){grid-template-columns:1fr .83fr .83fr 1.28fr 1.8fr}
+ #workbench .orbit-bridge .orbit-instrument{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em}
+ #workbench .orbit-bridge .orbit-instrument svg{width:9vh;height:9vh;flex:none}
+ #workbench .orbit-bridge .orbit-instrument-reading{display:flex;gap:.4em;font:bold .62vw Consolas;align-items:center}
+ #workbench .orbit-bridge .orbit-instrument-reading output{font:inherit;margin:0}
+ #workbench .orbit-bridge .tower-annunciator{font:.58vw Consolas;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:.16em;padding:.25vw}
+ #workbench .orbit-bridge .tower-annunciator :is(strong,small,#orbitShelf23){grid-column:1/-1;line-height:1.1}
+ #workbench .orbit-bridge .tower-annunciator #orbitShelf23 button{padding:.25em .45em;min-height:0}
+ #workbench .orbit-bridge .orbit-transport{font: .61vw Consolas;gap:.1vw;padding:.18vw;grid-template-columns:1fr 1fr;align-content:center;min-width:0}
+ #workbench .orbit-bridge .orbit-transport :is(h3,.tools,output){grid-column:1/-1;margin:0;padding:.08em;min-width:0}
+ #workbench .orbit-bridge .orbit-transport h3{grid-column:1}
+ #workbench .orbit-bridge .orbit-transport label{display:flex;align-items:center;gap:.4vw;grid-column:1/-1;white-space:nowrap;font-size:inherit}
+ #workbench .orbit-bridge .orbit-transport input{min-width:0;height:1em;margin:0}
+ #workbench .orbit-bridge .orbit-transport .tools{grid-template-columns:1fr 1.25fr 1fr 1fr;gap:.12vw}
+ #workbench .orbit-bridge .orbit-transport .orbitSpeed23{display:grid;grid-template-columns:1fr 1fr}
+ #workbench .navigation-orbit .orbit-assembly{height:51vh}
+}
+
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .navigation-orbit .orbit-station-rail{gap:.11vw;padding:.16vw}
+ #workbench .navigation-orbit .orbit-station-rail :is(.tools,.control-bank,.orbital-mask95){margin:0;padding:.1vw;gap:.09vw}
+ #workbench .navigation-orbit .orbit-station-rail input[type=number]{background:#071626;color:#c7f9ff;font:bold clamp(11px,.69vw,28px) Consolas,monospace;padding:.04em .16em;min-height:1.33em;border:1px inset #8292a5}
+ #workbench .navigation-orbit .orbit-station-rail button{padding-block:.13em;min-height:1.55em}
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport .tools{background:#0e1522;border:0;box-shadow:none}
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport button{font-size:clamp(11px,.6vw,24px);white-space:normal}
+}
+
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport .orbit-jump{grid-column:2;grid-row:1}
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport h3{align-self:center}
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport .tools{align-items:stretch}
+ #workbench .navigation-orbit .orbit-bridge .orbit-transport{background:#151b24 url(assets/rf95-materiais-fotograficos.png) 0 0/400% 200%;box-shadow:inset 0 0 .22vw #000}
+}

@@ -1,0 +1,2271 @@
+/* Clima e Sensores — bancadas de laboratório com visor e comandos separados. */
+.environment-console {
+  --lab-metal:url(assets/rf95-clima-hardware.png);
+  --lab-keys:url(assets/rf95-teclas-fotograficas.png);
+  --lab-ink:#24251f;
+  --lab-frame:#b6af9d;
+  --lab-plate:#d7ceba;
+  --lab-dark:#182021;
+  --lab-title-from:#091847;
+  --lab-title-to:#21477a;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  gap:clamp(.36rem,.53vw,.8rem);
+  padding:clamp(.4rem,.7vw,1.1rem);
+  border:2px ridge #ded6c3;
+  background:linear-gradient(150deg,#d3cbb9b3,#aaa496cc),var(--lab-metal) 0 0/400% 200% no-repeat,var(--lab-frame);
+  box-shadow:inset 0 1px #f8f2e0,0 3px 5px #27272272;
+  color:var(--lab-ink);
+}
+.environment-console.environment-sensors {
+  --lab-plate:#d3d6c7;
+  --lab-frame:#a6ae9f;
+  --lab-dark:#181f19;
+  --lab-title-from:#142c23;
+  --lab-title-to:#355747;
+}
+.environment-console .weather-faceplate {
+  margin:0;
+  padding-inline:clamp(.8rem,1.2vw,1.65rem);
+  border:2px inset #8b9896;
+  border-radius:.22rem;
+  background:linear-gradient(90deg,var(--lab-title-from),var(--lab-title-to));
+  color:#eef2ed;
+}
+.environment-console .weather-faceplate b { color:#f5ead1; }
+.environment-console .environment-controls>.tools,.environment-console>.tools {
+  align-items:center;
+  min-width:0;
+  gap:.31rem;
+  padding:.42rem;
+  border:1px ridge #ddd7c7;
+  background:linear-gradient(#eeeadb88,#968d7b44),var(--lab-plate);
+}
+.environment-console.environment-sensors :is(.sensor-console,.sensors-desk),
+.environment-console.environment-weather :is(.weather-image-console,.weather-desk) {
+  margin:0;
+  padding:clamp(.36rem,.51vw,.76rem);
+  border:2px ridge #bdbbad;
+  border-radius:.24rem;
+  background:linear-gradient(144deg,#e0e1d4b0,#a4aaa4a0),var(--lab-metal) 0 0/400% 200% no-repeat,var(--lab-frame);
+}
+.environment-sensors .sensors-desk :is(.tower-badge,.tower-annunciator),
+.environment-weather .weather-desk :is(.tower-badge,.tower-annunciator) {
+  background:linear-gradient(128deg,#353e3e96,var(--lab-dark) 85%),var(--lab-metal) 33.333% 0/400% 200% no-repeat;
+  border:2px ridge #818b85;
+  color:#e8ead9;
+}
+.environment-console .tower-annunciator strong { color:#fbefd0; }
+.environment-console .tower-dial output { font:700 clamp(.95rem,.7vw,1.4rem) Consolas,monospace; }
+
+.environment-console :is(.weather-image-console,.sensor-console)>.workspace {
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  gap:clamp(.45rem,.65vw,1rem);
+  min-height:0;
+  margin:0;
+}
+.environment-console .workspace>.rack { gap:clamp(.4rem,.58vw,.85rem); }
+.environment-console .workspace>.rack>.sheet { flex:none; }
+.weather-image-console .workspace>.rack>.instrument {
+  flex:none;
+  min-height:0;
+  min-width:0;
+}
+.environment-weather .weather-image-console .workspace>.rack>.instrument {
+  min-height:0;
+}
+.environment-weather .weather-image-console .workspace>.rack:first-child>.instrument .screen {
+  height:clamp(14rem,39.5vh,60rem);
+  min-height:0;
+  flex:none;
+}
+.environment-weather .weather-image-console .workspace>.rack:last-child>.instrument .screen {
+  height:clamp(9rem,18vh,29rem);
+  min-height:0;
+  flex:none;
+}
+.environment-weather .weather-image-console .workspace .instrument:has(#weatherStationMap) .screen {
+  height:clamp(6.5rem,11vh,17rem);
+}
+.environment-weather .weather-image-console .panel-image {
+  background:#080f12;
+}
+.environment-weather .weather-image-console .panel-image::after {
+  opacity:.1;
+}
+.environment-console .workspace :is(.sheet,.instrument) {
+  border-color:#858b81;
+  box-shadow:inset 0 0 0 1px #ddded28a,0 2px 4px #1e272970;
+}
+#workbench .environment-console .workspace :is(.sheet,.instrument)>header {
+  background:linear-gradient(90deg,var(--lab-title-from),var(--lab-title-to));
+  color:#f7f2e0;
+  box-shadow:inset 0 1px #edf0df3d;
+}
+.environment-weather .weather-image-console .weather-adjust {
+  gap:.38rem;
+}
+.environment-weather :is(#weatherReadings,.weather-adjust) {
+  min-width:0;
+}
+.environment-weather .weather-adjust .weather-rotary-slot {
+  padding:.48rem .28rem;
+  gap:.36rem;
+  background:linear-gradient(#e8e0cb9e,#ada691a8),var(--lab-metal) 0 0/400% 200% no-repeat;
+}
+.environment-weather .weather-rotary-scale {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(100%,clamp(5.55rem,6.2vw,10rem));
+  min-height:calc(clamp(3.4rem,4vw,7rem) + 1.2rem);
+}
+.environment-weather .weather-rotary-scale::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  width:calc(clamp(3.4rem,4vw,7rem) + 1rem);
+  aspect-ratio:1;
+  transform:translateX(-50%);
+  border-radius:50%;
+  clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,50% 53%,28% 100%,0 100%);
+  background:repeating-conic-gradient(from -130deg,#393633 0 1.8deg,transparent 1.8deg 13deg);
+  mask:radial-gradient(circle,transparent 61%,#000 62% 68%,transparent 69%);
+  pointer-events:none;
+}
+.environment-weather .weather-rotary-limits {
+  position:absolute;
+  inset:auto 0 -.05rem;
+  display:flex;
+  justify-content:space-between;
+  color:#322c24;
+  font:700 clamp(.59rem,.49vw,.81rem)/1 Consolas,monospace;
+  pointer-events:none;
+}
+#workbench .environment-weather [data-weather-rotary] > span::after {
+  content:"";
+  position:absolute;
+  inset:7% auto auto 46%;
+  width:8%;
+  height:24%;
+  border-radius:2px;
+  background:#ffe4ac;
+  box-shadow:0 0 2px #25140c;
+}
+
+#workbench .environment-console :is(.tools,.tower-badge) button:not([data-weather-rotary]) {
+  --cap:0%;
+  --depressed:33.333%;
+  --key-sheen:linear-gradient(#f3e7cbe2,#a99c7ccb);
+  border:1px solid #685d4e;
+  border-radius:.21rem;
+  background:var(--key-sheen),var(--lab-keys) var(--cap) 0/400% 200% no-repeat;
+  background-blend-mode:screen,normal;
+  box-shadow:inset 0 1px #fff9,0 2px 2px #31291b66;
+  color:#211b14;
+  text-shadow:0 1px #fcefd06b;
+  white-space:normal;
+}
+#workbench .environment-console :is(.tools,.tower-badge) button:not([data-weather-rotary]):is(.active,[aria-pressed=true]) {
+  --cap:66.667%;
+  --depressed:100%;
+  --key-sheen:linear-gradient(#264577b9,#10255194);
+  color:#fff3dd;
+  text-shadow:0 1px #0c1b37;
+}
+#workbench .environment-console :is(.tools,.tower-badge) button:not([data-weather-rotary]):enabled:active {
+  background-position:0 0,var(--depressed) 0;
+  box-shadow:inset 0 2px 4px #1e160d99;
+  transform:translateY(1px);
+}
+
+.environment-sensors .sensor-rack {
+  min-height:0;
+}
+.sensor-command-deck {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr);
+  gap:.35rem;
+}
+.sensor-command-bank {
+  min-width:0;
+  padding:.3rem;
+  border:2px ridge #c0c1ad;
+  background:linear-gradient(#d7d8c6,#acb2a3);
+  box-shadow:inset 0 0 0 1px #e6e3d155;
+}
+.sensor-command-bank h3 {
+  padding:.19rem .45rem;
+  background:#292f29;
+  border:1px inset #949d90;
+  color:#f1e8d2;
+  font-size:.82rem;
+}
+.environment-console .sensor-command-bank .tools {
+  min-width:0;
+  gap:.32rem;
+  align-items:center;
+  margin-top:.26rem;
+  border:0;
+  box-shadow:none;
+  background:none;
+}
+.theme-sensors .environment-sensors .sensor-console .sensor-rack {
+  grid-auto-rows:clamp(10rem,24vh,35rem);
+}
+#workbench .environment-sensors .sensor-rack .sensor-trace>header {
+  border-left:.29rem solid var(--sensor-trace);
+}
+.environment-sensors .sensor-trace .display-bank {
+  padding:.24rem .27rem 0;
+}
+.environment-sensors .sensor-trace .display-bank>:first-child {
+  border-left:2px solid var(--sensor-trace);
+}
+.environment-sensors .sensor-table {
+  min-width:0;
+  max-height:clamp(12rem,35vh,47rem);
+  overflow:auto;
+  border:1px inset #9a9f90;
+}
+.environment-sensors .sensor-table th {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:#cdd4c6;
+  box-shadow:0 1px #859184;
+}
+.environment-sensors .sensor-table tbody tr:nth-child(even) { background:#dfe4d8; }
+.environment-sensors .sensor-record-switch {
+  display:flex;
+  align-items:center;
+  gap:.42rem;
+  padding:.26rem .44rem;
+  border:1px inset #a79e88;
+  border-radius:.17rem;
+  background:#d4cdb9;
+  color:#292a22;
+}
+.environment-sensors #sensorAutoLog {
+  appearance:none;
+  position:relative;
+  flex:0 0 auto;
+  width:2.3rem;
+  height:1.15rem;
+  margin:0;
+  padding:0;
+  border:1px ridge #756d5f;
+  border-radius:.17rem;
+  background:linear-gradient(#161914,#383b33);
+  box-shadow:inset 0 1px 3px #121510;
+}
+.environment-sensors #sensorAutoLog::after {
+  content:'';
+  position:absolute;
+  top:.09rem;
+  left:.11rem;
+  width:1.06rem;
+  height:.83rem;
+  border-radius:.14rem;
+  background:linear-gradient(#eae5d2,#969386 48%,#58554c 54%,#a6a195);
+  box-shadow:0 1px 2px #111;
+}
+.environment-sensors #sensorAutoLog:checked {
+  background:radial-gradient(circle at .53rem 50%,#d8ffa5 0 .11rem,#3eae64 .13rem,#193823 .31rem,#152519 .45rem);
+}
+.environment-sensors #sensorAutoLog:checked::after {
+  translate:.95rem 0;
+}
+.environment-console :is(button,input,select):focus-visible {
+  outline:2px solid #315aea;
+  outline-offset:2px;
+}
+
+@media(max-width:1060px) {
+  .environment-console :is(.weather-image-console,.sensor-console)>.workspace {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .sensor-command-deck { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:560px) {
+  .environment-console .weather-faceplate { grid-template-columns:minmax(0,1fr); }
+  .environment-weather .weather-adjust .weather-rotary-slot { padding-inline:.12rem; }
+  .environment-weather .weather-rotary-limits { font-size:.51rem; }
+  .environment-weather .weather-rotary-scale::before { width:100%; }
+}
+
+/* Generated enclosures surround the live image, traces and gauges. */
+.environment-console {
+  --environment-hardware:url(assets/rf95-clima-sensores-v3.png);
+  --screen-x:3;
+  --screen-y:50;
+  --screen-width:615;
+  --screen-height:418;
+  --screen-inset-x:7%;
+  --screen-inset-top:13.4%;
+  --screen-inset-bottom:14.2%;
+  --gauge-x:620;
+  --gauge-y:47;
+  --gauge-width:557;
+  --gauge-height:427;
+}
+.environment-console.environment-sensors {
+  --screen-y:546;
+  --screen-height:441;
+  --screen-inset-top:15.6%;
+  --screen-inset-bottom:16.3%;
+  --gauge-y:542;
+  --gauge-height:445;
+}
+.environment-weather .weather-image-console .screen:is(.panel-image,:has(#weatherTrace)),
+.environment-sensors .sensor-console .sensor-rack .screen {
+  border:0;
+  background:#101815 var(--environment-hardware)
+    calc(100% * var(--screen-x) / (1536 - var(--screen-width)))
+    calc(100% * var(--screen-y) / (1024 - var(--screen-height))) /
+    calc(100% * 1536 / var(--screen-width)) calc(100% * 1024 / var(--screen-height)) no-repeat;
+  box-shadow:0 .15rem .24rem #1119;
+}
+.environment-console .screen > .environment-raster,
+.environment-console .screen > :is(#weatherTrace,canvas[data-sensor]) {
+  inset:var(--screen-inset-top) var(--screen-inset-x) var(--screen-inset-bottom);
+  width:calc(100% - 2 * var(--screen-inset-x));
+  height:calc(100% - var(--screen-inset-top) - var(--screen-inset-bottom));
+  border-radius:3px;
+}
+.environment-console .screen > .environment-raster {
+  display:block;
+  overflow:hidden;
+  padding:0;
+  background:#101817;
+}
+.environment-weather .screen:is(.panel-image,:has(#weatherTrace))::after,
+.environment-sensors .sensor-console .sensor-rack .screen::after {
+  inset:var(--screen-inset-top) var(--screen-inset-x) var(--screen-inset-bottom);
+  background:linear-gradient(146deg,#c9e5e919,transparent 30%);
+  border-radius:3px;
+  mix-blend-mode:normal;
+}
+.environment-console :is(.weather-desk,.sensors-desk) .tower-dial svg {
+  box-sizing:border-box;
+  max-height:none;
+  height:clamp(3.6rem,6.2vh,8.65rem);
+  padding:clamp(.44rem,.75vw,1.1rem) clamp(.4rem,.85vw,1rem) clamp(.5rem,.84vw,1.2rem);
+  border:0;
+  background:#251f17 var(--environment-hardware)
+    calc(100% * var(--gauge-x) / (1536 - var(--gauge-width)))
+    calc(100% * var(--gauge-y) / (1024 - var(--gauge-height))) /
+    calc(100% * 1536 / var(--gauge-width)) calc(100% * 1024 / var(--gauge-height)) no-repeat;
+  box-shadow:0 .16rem .24rem #101212aa;
+}
+.environment-weather .weather-image-console .weather-adjust [data-weather-rotary] span {
+  background:#161818 var(--environment-hardware) 100% 9.2% /
+    calc(100% * 1536 / 356) calc(100% * 1024 / 414) no-repeat;
+}
+#workbench .environment-weather [data-weather-rotary] > span::after { content:none; }
+.environment-sensors #sensorAutoLog {
+  width:1.34rem;
+  height:1.75rem;
+  border:0;
+  background:#171815 var(--environment-hardware) 100% 96.7% /
+    calc(100% * 1536 / 348) calc(100% * 1024 / 480) no-repeat;
+  filter:grayscale(1) brightness(.72);
+  box-shadow:0 1px 2px #141514;
+}
+.environment-sensors #sensorAutoLog:checked {
+  background:#171815 var(--environment-hardware) 100% 96.7% /
+    calc(100% * 1536 / 348) calc(100% * 1024 / 480) no-repeat;
+  filter:none;
+}
+.environment-sensors #sensorAutoLog:active { transform:translateY(1px); }
+.environment-sensors #sensorAutoLog::after { content:none; }
+
+/* Instruments above the display, operator controls across the lower front. */
+.environment-console {
+  --front-metal:url(assets/rf95-materiais-fotograficos.png);
+  --lab-title-from:#070f54;
+  --lab-title-to:#164a93;
+  background:linear-gradient(118deg,#cbd0c8a8,#a0a69cad),var(--front-metal) 100% 0/400% 200% no-repeat,#c1c5be;
+  border:2px ridge #e3e9df;
+}
+.environment-console.environment-sensors {
+  --lab-title-from:#071753;
+  --lab-title-to:#124d73;
+}
+.environment-console>.tools {
+  background:#242c30;
+  box-shadow:inset 0 0 0 1px #adb7b33b,0 2px 3px #0d11144f;
+  border-color:#79868b;
+}
+#workbench .environment-console>.tools>button {
+  flex:1 1 auto;
+  min-height:clamp(1.85rem,2.18vh,3.3rem);
+  font-weight:bold;
+}
+.environment-console .weather-faceplate { box-shadow:inset 0 1px #a9c9e059,0 2px 3px #19263285; }
+.weather-assembly {
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:.35rem;
+  min-width:0;
+}
+.weather-media-well { grid-row:span 2; }
+.weather-assembly .weather-media-well .screen {
+  height:clamp(14rem,35vh,54rem);
+}
+.weather-assembly .weather-histogram-well .screen {
+  height:clamp(8rem,19vh,26rem);
+}
+.weather-histogram-well {
+  display:flex;
+  flex-direction:column;
+  gap:.2rem;
+}
+.weather-palette-legend {
+  padding:.14rem .55rem .17rem;
+  background:#141c24 url(assets/rf95-clima-paleta-chapa-v1.png) center/100% 100% no-repeat;
+  color:#e9f1fb;
+  font:700 clamp(.64rem,.52vw,.94rem)/1.05 Consolas,monospace;
+}
+.weather-colorbar {
+  height:.48em;
+  margin:.19em .04em .1em;
+  background:var(--weather-palette);
+  box-shadow:0 0 0 1px #807b70;
+}
+.weather-palette-scale { display:flex; justify-content:space-between; }
+.weather-palette-keys { min-width:0; }
+.weather-palette-keys .control-bank>.tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.weather-command-rail {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.36rem;
+  margin-bottom:.35rem;
+}
+.weather-command-rail .control-bank {
+  flex:1 0 max-content;
+  padding:.24rem .35rem;
+  border:2px inset #c0bca7;
+  background:#333937;
+  color:#f0ecd9;
+}
+.weather-command-rail .control-bank>b {
+  display:block;
+  padding:0 .16rem .12rem;
+  color:#f9ce8c;
+  font:700 .76rem Consolas,monospace;
+  text-transform:uppercase;
+}
+.weather-command-rail .control-bank>.tools {
+  gap:.22rem;
+  padding:.1rem;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+#workbench .weather-command-rail .tools>button {
+  min-height:1.6em;
+  padding:.24em .48em;
+  font-size:.83rem;
+}
+.weather-front-controls {
+  display:grid;
+  grid-column:1/-1;
+  grid-template-columns:minmax(0,1fr);
+  gap:.4rem;
+  min-width:0;
+}
+.weather-front-controls>.sheet,
+.environment-console .sensor-command-bank {
+  border:2px ridge #c7ccc5;
+  background:linear-gradient(#e4e6dd96,#afb2a8a0),var(--front-metal) 100% 0/400% 200% no-repeat,#c4c5b8;
+}
+.weather-front-controls>.sheet>header {
+  color:#edf4f9;
+  background:linear-gradient(90deg,var(--lab-title-from),var(--lab-title-to));
+  box-shadow:inset 0 1px #cfe0f65b;
+}
+.weather-front-adjust {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.45rem;
+  align-items:start;
+}
+.environment-weather .weather-front-adjust .weather-rotary-slot {
+  background:linear-gradient(#e8e3d3bf,#a49c8db2),var(--front-metal) 100% 0/400% 200% no-repeat;
+}
+.environment-weather .weather-front-adjust [data-weather-rotary] span {
+  background:#161818 var(--environment-hardware) 100% 9.2% /
+    calc(100% * 1536 / 356) calc(100% * 1024 / 414) no-repeat;
+}
+.environment-weather .weather-front-adjust {
+  --front-rotary:clamp(3.4rem,3.2vw,5.55rem);
+}
+.environment-weather .weather-front-adjust [data-weather-rotary] { width:var(--front-rotary); }
+.environment-weather .weather-front-adjust .weather-rotary-scale { min-height:calc(var(--front-rotary) + 1.05rem); }
+.environment-weather .weather-front-adjust .weather-rotary-scale::before { width:calc(var(--front-rotary) + .85rem); }
+.sensor-assembly {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  gap:.45rem;
+}
+.sensor-assembly>.sensor-command-deck { grid-column:1/-1; }
+#workbench .sensor-channel-keys .tools>button {
+  background:#222c29;
+  border-color:#151f1d;
+  color:var(--channel-color);
+  font-family:Consolas,monospace;
+  font-weight:bold;
+  text-shadow:none;
+  box-shadow:inset 0 1px #a1b3a57c,0 1px 2px #241a15;
+}
+#workbench .sensor-channel-keys .tools>button[aria-pressed=true] {
+  background:var(--channel-color);
+  color:#151c18;
+}
+.environment-sensors .sensor-command-deck {
+  padding:.35rem;
+  border:2px inset #aeb6aa;
+  background:#262f2c;
+}
+#workbench .environment-console :is(.tools,.tower-badge) button:is(.active,[aria-pressed=true]) {
+  border-color:#1f3575;
+  --key-sheen:linear-gradient(#3159a8a9,#080f62d1);
+}
+
+@media(max-width:1120px) {
+  .weather-assembly,
+  .weather-front-controls,
+  .sensor-assembly { grid-template-columns:minmax(0,1fr); }
+  .weather-media-well { grid-row:auto; }
+}
+
+.bulletin-assembly {
+  --bulletin-bank:#243e43;
+  --bulletin-edge:#6e9596;
+  --bulletin-accent:#ccf5e8;
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:.4rem;
+}
+.fax-assembly {
+  --bulletin-bank:#3d3029;
+  --bulletin-edge:#9c826f;
+  --bulletin-accent:#ffe0a1;
+}
+.horus-assembly {
+  --bulletin-bank:#293027;
+  --bulletin-edge:#8b9b75;
+  --bulletin-accent:#cde6a6;
+  --bulletin-art:url(assets/rf95-frente-horus-v7.png);
+}
+.same-assembly {
+  --bulletin-bank:#452b21;
+  --bulletin-edge:#aa7950;
+  --bulletin-accent:#ffdc9a;
+  --bulletin-art:url(assets/rf95-frente-same-v7.png);
+}
+.emwin-assembly {
+  --bulletin-bank:#403a36;
+  --bulletin-edge:#9b8a82;
+  --bulletin-accent:#f8ddb1;
+  --bulletin-art:url(assets/rf95-frente-emwin-v7.png);
+}
+.horus-assembly .bulletin-rail { grid-template-columns:1fr 1.8fr .95fr; }
+.same-assembly .bulletin-rail { grid-template-columns:1.05fr 1.1fr 1fr; }
+.emwin-assembly .bulletin-rail { grid-template-columns:1.18fr 1.28fr .77fr; }
+.same-assembly .same-channel {
+  padding:.28rem .4rem;
+  border:1px solid #98694b;
+  background:#271810;
+  color:#ffead0;
+  font-weight:700;
+}
+.same-assembly .same-channel:has(input:checked) { background:#74431f; border-color:#ffc779; }
+.view .same-assembly .bulletin-content .control-bank>.tools {
+  background:#321f13;
+  border-color:#8d6748;
+  padding:.4rem;
+  gap:.25rem;
+}
+.bulletin-content,.bulletin-readings { min-width:0; }
+.field-assembly {
+  --field-bank:#263e33;
+  --field-edge:#6f8b78;
+  --field-label:#d7f2c7;
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:.37rem;
+}
+.aprs-assembly {
+  --field-bank:#273239;
+  --field-edge:#7b8a90;
+  --field-label:#ffdbab;
+}
+.weather-station-pair {
+  --field-bank:#263c47;
+  --field-edge:#99aebb;
+  --field-label:#daf3ff;
+}
+.weather-image-pair {
+  --field-bank:#332927;
+  --field-edge:#988176;
+  --field-label:#ffdb9d;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.orbit-schedule-assembly {
+  --field-bank:#1e344c;
+  --field-edge:#8cabc5;
+  --field-label:#deefff;
+}
+.orbit-correction-assembly {
+  --field-bank:#273b34;
+  --field-edge:#9baea1;
+  --field-label:#e3f4c4;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.cubesat-assembly {
+  --field-bank:#362934;
+  --field-edge:#9e8394;
+  --field-label:#f4dbad;
+}
+.composite-assembly {
+  --field-bank:#2b3936;
+  --field-edge:#94aca4;
+  --field-label:#e1eed5;
+}
+.sensor-log-assembly {
+  --field-bank:#40342d;
+  --field-edge:#a8957f;
+  --field-label:#fbdca8;
+}
+.lora-assembly {
+  --field-bank:#3b2b21;
+  --field-edge:#a0805b;
+  --field-label:#ffdb8e;
+}
+.lora-assembly .field-rail { grid-template-columns:1fr 1.02fr 1.1fr; }
+.lora-assembly .field-rail>div {
+  min-width:0;
+  display:grid;
+  gap:.21rem;
+  align-content:start;
+}
+.lora-assembly .field-rail [hidden] { display:none; }
+.pan154-assembly {
+  --field-bank:#172635;
+  --field-edge:#597180;
+  --field-label:#f1c782;
+}
+.pan154-assembly .field-rail { grid-template-columns:1fr 1.68fr 1.12fr; align-items:start; }
+.pan154-assembly #pan154ChannelKeys {
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.pan154-assembly #pan154ChannelKeys>b { grid-column:1/-1; }
+.input-lab-assembly,.rf-meter-assembly {
+  --field-bank:#252522;
+  --field-edge:#807361;
+  --field-label:#ffcf80;
+  grid-template-columns:minmax(0,1fr);
+}
+.audio-quality-assembly,.channel-lab-assembly {
+  --field-bank:#20282b;
+  --field-edge:#7d858c;
+  --field-label:#f1c893;
+  grid-template-columns:1fr 1fr;
+}
+.coverage-assembly,.compat-assembly {
+  --field-bank:#343127;
+  --field-edge:#888068;
+  --field-label:#ffe3b4;
+  grid-template-columns:minmax(0,1fr);
+}
+.coverage-assembly .field-rail { grid-template-columns:.85fr 1.42fr; align-items:start; }
+.coverage-assembly .display-bank,
+.compat-assembly .display-bank { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.coverage-assembly .dial-display:nth-child(1) strong,.compat-assembly .dial-display:nth-child(4) strong { color:#ffcf83; }
+.coverage-assembly .dial-display:nth-child(2) strong,.compat-assembly .dial-display:nth-child(1) strong { color:#97dcf2; }
+.coverage-assembly .dial-display:nth-child(n+3) strong,.compat-assembly .dial-display:nth-child(2) strong { color:#aeeaa8; }
+.compat-assembly .dial-display:nth-child(3) strong { color:#ff9b87; }
+.compat-assembly {
+  --field-bank:#28282d;
+  --field-edge:#7d6b71;
+  --field-label:#ffddb0;
+}
+.compat-assembly .field-rail { grid-template-columns:.74fr 1.9fr; align-items:start; }
+.compat-assembly #compatDecoderKeys { flex:1 0 100%; }
+.compat-assembly #compatExpected,.compat-assembly #compatCaseFilter { max-width:100%; }
+.gps-lab-assembly,.pss-lab-assembly {
+  --field-bank:#233632;
+  --field-edge:#7a9390;
+  --field-label:#d1f8d3;
+}
+.flex-lab-assembly,.pager-lab-assembly {
+  --field-bank:#312926;
+  --field-edge:#926e5d;
+  --field-label:#ffdea6;
+}
+.frame-study-assembly,.route-lab-assembly {
+  --field-bank:#282a2d;
+  --field-edge:#829491;
+  --field-label:#ffe0a1;
+}
+.frame-study-assembly { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.frame-study-assembly .field-rail,.frame-study-results { grid-column:1/-1; }
+.frame-study-assembly .field-rail { grid-template-columns:1.35fr 1fr; align-items:start; }
+.frame-study-assembly #frameStudySummary .display-bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.frame-study-assembly #frameStudySummary .dial-display:nth-child(3)>strong { color:#ffbc9d; }
+.frame-study-assembly label { display:grid; gap:.15rem; min-width:0; }
+.frame-study-assembly textarea {
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  background:#12231f;
+  border:1px solid #5b6d65;
+  color:#dbf6de;
+  font:clamp(.78rem,.62vw,1.16rem)/1.35 Consolas,monospace;
+}
+.frame-study-assembly .sheet { margin:0; }
+.frame-study-results tr[data-match=true]>td:last-child { color:#a6ebb2; }
+.frame-study-results tr[data-match=false]>td:last-child { color:#ff9e83; }
+.route-lab-assembly { grid-template-columns:minmax(0,1fr); }
+.route-lab-assembly .field-rail { grid-template-columns:.95fr 2fr .91fr; align-items:start; }
+.route-lab-assembly .field-rail>div { display:grid; gap:.28rem; min-width:0; }
+.route-lab-assembly .display-bank { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.route-diagnostics-well { overflow:auto; min-height:0; min-width:0; }
+.route-progress { display:flex; align-items:center; gap:.5rem; padding:.21rem; font-family:Consolas,monospace; }
+.route-progress progress { flex:1; min-width:0; accent-color:#9beaca; }
+.workshop-assembly {
+  --field-bank:#263436;
+  --field-edge:#8a9b98;
+  --field-label:#ffd894;
+  grid-template-columns:.86fr 1.14fr;
+}
+.workshop-assembly .field-rail { grid-column:1/-1; grid-template-columns:1.2fr 1fr; align-items:start; }
+.workshop-editor,.workshop-trace,.workshop-printout {
+  min-height:0;
+  min-width:0;
+  display:grid;
+  border:1px solid #5a7169;
+  color:#d1efdc;
+  background:#11231e;
+}
+.workshop-editor { grid-template-rows:auto minmax(0,1fr); }
+.workshop-editor>label,.workshop-trace>b {
+  padding:.24em .46em;
+  font:700 clamp(.73rem,.6vw,1.18rem)/1.2 Consolas,monospace;
+  background:#2b4a40;
+}
+.workshop-editor>textarea,.workshop-printout>pre {
+  box-sizing:border-box;
+  width:100%;
+  min-height:0;
+  border:0;
+  padding:.42em .57em;
+  margin:0;
+  font:clamp(.85rem,.78vw,1.4rem)/1.35 Consolas,monospace;
+}
+.workshop-editor>textarea { background:#f3e6bc; color:#2b2924; resize:none; }
+.workshop-printout { background:#f3e6bc; color:#2b2924; grid-column:1/-1; }
+.workshop-trace { min-height:0; min-width:0; display:grid; grid-template-rows:auto minmax(0,1fr); }
+.workshop-trace canvas { width:100%; height:100%; min-height:0; background:#0b2024; }
+.workshop-printout>pre { color:inherit; white-space:pre-wrap; overflow:auto; }
+.workshop-readouts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.workshop-assembly[data-state=accepted] [data-workshop-received],
+.workshop-assembly[data-state=accepted] [data-workshop-calculated] { color:#a7efaf; }
+.workshop-assembly[data-state=rejected] [data-workshop-received],
+.workshop-assembly[data-state=rejected] [data-workshop-calculated] { color:#ffab8a; }
+.view .workshop-assembly .control-bank .tools>button:not(:disabled) {
+  background:#242222 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200% no-repeat;
+  color:#f9e5c7;
+  text-shadow:0 1px 2px #000;
+}
+.view .workshop-assembly .control-bank .tools>button:not(:disabled):active { background-position-x:33.333%; }
+.flex-lab-assembly { grid-template-columns:minmax(0,1fr); }
+.flex-lab-assembly .field-rail { grid-template-columns:1.2fr 1fr; align-items:start; }
+.pager-lab-assembly .field-rail { grid-template-columns:.94fr 1.34fr .72fr; align-items:start; }
+:is(.flex-lab-assembly,.pager-lab-assembly) .display-bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pager-editor textarea {
+  flex:1;
+  width:100%;
+  min-height:7rem;
+  min-width:0;
+  resize:none;
+  padding:.6em;
+  border:1px solid #40625b;
+  background:#101f1c;
+  color:#bcf5da;
+  font:clamp(.9rem,.93vw,1.75rem)/1.48 Consolas,monospace;
+}
+.pss-lab-assembly { --field-bank:#202d3d; --field-edge:#7699b4; --field-label:#ffe1a1; }
+.gps-lab-assembly .field-rail,.pss-lab-assembly .field-rail { grid-template-columns:1fr 2fr; align-items:start; }
+.gps-lab-assembly #gpsPrnKeys { display:grid; width:100%; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.22rem; }
+.gps-lab-assembly #gpsPrnKeys>b { grid-column:1/-1; }
+.pss-lab-assembly .field-rail .display-bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pss-lab-assembly .dial-display:nth-child(2)>strong { color:#ffe19a; }
+.pss-lab-assembly .dial-display:nth-child(3)>strong { color:#a2ebff; }
+.compat-assembly .compat-table-well,.coverage-assembly #coverageRows {
+  overflow:auto;
+  scrollbar-color:#a18d84 #242225;
+  min-height:0;
+  min-width:0;
+}
+:is(.compat-table-well,.coverage-assembly #coverageRows) table th { position:sticky; top:0; z-index:1; }
+.view :is(.compat-table-well,.coverage-assembly #coverageRows) .sheet { margin:0; }
+.audio-quality-assembly { --field-bank:#3a2c26; --field-edge:#9d755e; }
+.audio-quality-assembly .field-rail { grid-template-columns:1fr 1.05fr 1.16fr; align-items:start; }
+.audio-quality-metrics .display-bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.channel-lab-assembly .field-rail { grid-template-columns:1.03fr 1fr .87fr 1.2fr; align-items:start; }
+.channel-lab-assembly .field-rail input[type=number] { width:5em; }
+.channel-lab-assembly #channelModeKeys { flex:1 0 100%; }
+.channel-lab-assembly .channel-vector>canvas { min-height:0; flex:1; }
+.channel-lab-assembly #channelVectorState {
+  color:#b4edb6;
+  font:.82rem Consolas,monospace;
+  padding:.16rem .27rem;
+  background:#0c1714;
+  text-align:center;
+}
+.channel-lab-assembly #channelMeasurements .display-bank { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.channel-lab-assembly #channelMeasurements .hint { margin:0; padding:.16rem .25rem; color:#b8caca; }
+.audio-quality-metrics .dial-display:nth-child(-n+2)>strong,
+.channel-lab-assembly #channelMeasurements .dial-display:nth-child(3)>strong { color:#9aeee3; }
+.audio-quality-metrics .dial-display:nth-child(n+3)>strong,
+.channel-lab-assembly #channelMeasurements .dial-display:nth-child(4)>strong { color:#ffc581; }
+.input-lab-assembly .field-rail { grid-template-columns:1.05fr 1.35fr .65fr; align-items:start; }
+.input-lab-assembly .instrument-choice-keys { flex:1 0 100%; padding:.17rem 0; }
+.input-lab-assembly #inputLabFixedField[hidden] { display:none; }
+.rf-meter-assembly .field-rail { grid-template-columns:1.08fr 1fr 1fr; align-items:start; }
+.rf-meter-assembly .field-rail>div:first-child { display:grid; gap:.27rem; min-width:0; }
+.rf-meter-gauges {
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:.36rem;
+  padding:.26rem;
+  background:#161717;
+  border:0;
+}
+.rf-meter-gauges>.tower-dial {
+  grid-column:span 3;
+  min-width:0;
+  flex-direction:column;
+  text-align:center;
+  font-size:clamp(.76rem,.7vw,1.3rem);
+}
+.rf-meter-gauges>.tower-dial:nth-child(-n+3) { grid-column:span 4; }
+.view .rf-meter-gauges>.rf-photo-meter svg {
+  width:min(100%,calc(clamp(2.6rem,7.8vh,10rem) * 2.3478));
+  height:auto;
+  max-height:none;
+  aspect-ratio:2.3478;
+  border-radius:.25rem;
+  background:#252e40 url(assets/rf95-mostradores-medidor-rf-v1.png) right bottom/200% 200% no-repeat;
+  box-shadow:0 .13em .24em #080808;
+  --rf-ticks:#f5e7d0;
+}
+.view .rf-meter-gauges>.rf-photo-meter:nth-child(-n+3) svg {
+  width:min(100%,calc(clamp(3.1rem,9.4vh,12rem) * 2.3478));
+}
+.view .rf-meter-gauges>[data-face=forward] svg { background-position:left top; --rf-ticks:#31251b; }
+.view .rf-meter-gauges>[data-face=reflected] svg { background-position:right top; }
+.view .rf-meter-gauges>[data-face=swr] svg { background-position:left bottom; --rf-ticks:#192a1e; }
+.rf-photo-meter svg line { stroke:var(--rf-ticks); stroke-width:1; }
+.rf-photo-meter svg .major { stroke-width:1.7; }
+.view .rf-photo-meter svg text {
+  fill:var(--rf-ticks);
+  dominant-baseline:central;
+  font:700 9px Tahoma,sans-serif;
+}
+.rf-meter-needle { filter:drop-shadow(.9px 1px .9px #0c0706ac); }
+.rf-meter-gauges>.tower-dial output { color:#ffdf93; }
+.rf-meter-recorder {
+  display:grid;
+  grid-template-columns:minmax(9rem,1fr) minmax(0,5fr);
+  gap:.5rem;
+  align-items:center;
+  padding:.45rem;
+  background:#292625;
+  border:2px ridge #8e816b;
+}
+.rf-meter-recorder>.control-bank { align-self:stretch; background:#322a25; color:#f7d9a2; }
+.rf-meter-recorder>.control-bank .tools { margin-top:.3rem; }
+#workbench .rf-meter-recorder button[aria-pressed=true] { background:#70451d; color:#fff1cb; }
+.view .rf-meter-recorder .instrument .screen {
+  background:#201007;
+  border:1px inset #a78e70;
+  border-radius:.34rem;
+  height:clamp(6rem,10vh,11rem);
+  min-height:0;
+  flex:none;
+  --screen-inset-top:0px;
+  --screen-inset-bottom:0px;
+  --screen-inset-x:0px;
+}
+.rf-meter-recorder .screen::after { display:none; }
+@media(min-width:1280px) and (min-height:760px) {
+  .view .field-assembly.rf-meter-assembly,.view .rf-meter-recorder {
+    width:min(100%,calc(2.16 * (100dvh - 34rem)));
+    margin-inline:auto;
+  }
+}
+@media(max-width:830px) {
+  .rf-meter-recorder { grid-template-columns:minmax(0,1fr); }
+}
+.input-lab-levels { display:grid; gap:.22rem; }
+.input-lab-level {
+  display:grid;
+  grid-template-columns:minmax(8em,.85fr) minmax(5em,2.4fr) minmax(6em,.75fr);
+  gap:.45rem;
+  align-items:center;
+  padding:.18rem .25rem;
+  font-family:Consolas,monospace;
+}
+.input-lab-level meter { width:100%; height:.85em; }
+.input-lab-level meter::-webkit-meter-bar { background:#263533; border:1px solid #536a60; }
+.input-lab-level meter::-webkit-meter-optimum-value { background:#65d6d0; }
+.input-lab-level:nth-child(2) meter::-webkit-meter-optimum-value { background:#f6b15d; }
+.input-lab-level output { color:#e8f4e7; text-align:right; }
+.ble-assembly {
+  --field-bank:#142d2c;
+  --field-edge:#6c8d82;
+  --field-label:#f5d896;
+}
+.ble-assembly .field-rail { grid-template-columns:1fr 2.35fr 1.1fr; align-items:stretch; }
+.ble-assembly .field-rail>div { min-width:0; display:grid; align-content:start; gap:.25rem; }
+.ble-assembly #bleChannelKeys {
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:.2rem;
+}
+.ble-assembly #bleChannelKeys>b { grid-column:1/-1; }
+.view :is(.lora-assembly,.pan154-assembly,.ble-assembly,.input-lab-assembly,.rf-meter-assembly,.audio-quality-assembly,.channel-lab-assembly,.coverage-assembly,.compat-assembly,.gps-lab-assembly,.pss-lab-assembly,.flex-lab-assembly,.pager-lab-assembly,.frame-study-assembly,.route-lab-assembly) .control-bank button {
+  --cap-x:0%;
+  --cap-down:33.333%;
+  background:#242222 url(assets/rf95-teclas-fotograficas.png) var(--cap-x) 0/400% 200% no-repeat;
+  border:1px solid #18110e;
+  color:#f9e5c7;
+  text-shadow:0 1px 2px #000;
+  box-shadow:0 2px 2px #000a;
+}
+.view :is(.lora-assembly,.pan154-assembly,.ble-assembly,.input-lab-assembly,.rf-meter-assembly,.audio-quality-assembly,.channel-lab-assembly,.coverage-assembly,.compat-assembly,.gps-lab-assembly,.pss-lab-assembly,.flex-lab-assembly,.pager-lab-assembly,.frame-study-assembly,.route-lab-assembly) .control-bank button[aria-pressed=true] {
+  --cap-x:66.667%;
+  --cap-down:100%;
+  color:#c9fbe4;
+}
+.view :is(.lora-assembly,.pan154-assembly,.ble-assembly,.input-lab-assembly,.rf-meter-assembly,.audio-quality-assembly,.channel-lab-assembly,.coverage-assembly,.compat-assembly,.gps-lab-assembly,.pss-lab-assembly,.flex-lab-assembly,.pager-lab-assembly,.frame-study-assembly,.route-lab-assembly) .control-bank button:active { background-position-x:var(--cap-down); }
+.view .ble-assembly #bleChannelKeys button:is([data-value="bleChannel:37"],[data-value="bleChannel:38"],[data-value="bleChannel:39"]):not(:focus-visible) {
+  outline:1px solid #c19355;
+  outline-offset:-2px;
+}
+.ble-indicators { grid-column:1/-1; min-width:0; }
+.ble-indicators>.display-bank { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.4rem; }
+.ble-indicators .dial-display { min-width:0; background:#121b18; border:1px solid #84704d; }
+.ble-indicators .dial-display:nth-child(1)>strong { color:#a7eb9f; }
+.ble-indicators .dial-display:nth-child(2)>strong { color:#ffa582; }
+.ble-indicators .dial-display:nth-child(3)>strong { color:#f7d481; }
+.ble-indicators .dial-display:nth-child(4)>strong { color:#a4dcea; }
+.sensor-log-assembly .field-rail { grid-template-columns:1.02fr .93fr 1.18fr; }
+.sensor-log-assembly .field-rail>div {
+  display:grid;
+  min-width:0;
+  align-content:start;
+  gap:.23rem;
+}
+.sensor-history-channels {
+  flex:1 0 100%;
+  display:flex;
+  gap:.22rem;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-color:#a8957f #2c241f;
+}
+.sensor-history-channels button { flex:none; }
+.view .sensor-log-assembly .control-bank button {
+  --cap-x:0%;
+  --cap-down:33.333%;
+  background:#252729 url(assets/rf95-teclas-fotograficas.png) var(--cap-x) 0/400% 200% no-repeat;
+  border:1px solid #171415;
+  color:#ffebce;
+  text-shadow:0 1px 2px #000;
+  box-shadow:0 2px 2px #0009;
+}
+.view .sensor-log-assembly .control-bank button[aria-pressed=true] {
+  --cap-x:66.667%;
+  --cap-down:100%;
+  color:#d0fce4;
+}
+.view .sensor-log-assembly .control-bank button:enabled:active { background-position-x:var(--cap-down); }
+.sensor-log-assembly .field-plot { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:.18rem; }
+.sensor-log-assembly .field-plot .control-bank { margin:0; }
+.sensor-log-assembly .field-plot button[aria-disabled=true] { opacity:.52; }
+#sensorHistoryPoint { padding:.18em .45em; color:#f6d593; background:#101b16; font-family:Consolas,monospace; }
+.sensor-log-assembly :is(#sensorPresenceStatus,.sensor-history-limit) {
+  display:block;
+  margin-block:.2rem;
+  padding:.28em .48em;
+  white-space:normal;
+  color:#d3f0c9;
+}
+.sensor-log-assembly #sensorPresenceStatus:empty { display:none; }
+.sensor-log-assembly .sensor-history-limit:is([data-limit=above],[data-limit=below]),
+.sensor-log-assembly #sensorPresenceStatus:is([data-presence=late],[data-presence=absent]) {
+  background:#3a1b13;
+  color:#ffd28c;
+}
+.cubesat-assembly .field-rail { grid-template-columns:1.12fr 1.12fr .97fr; }
+.composite-assembly .field-rail { grid-template-columns:1.02fr .96fr 1.11fr; }
+:is(.composite-assembly,.cubesat-assembly) .field-rail>div {
+  display:grid;
+  gap:.18rem;
+  min-width:0;
+  align-content:start;
+}
+.instrument-choice-keys {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.17rem;
+  max-width:100%;
+  padding:.14rem;
+  border:1px inset #687f75;
+  background:#141e1cc7;
+}
+.instrument-choice-keys>b { color:#e9d3a6; font:.73em Consolas,monospace; }
+.composite-assembly .field-rail input[type=range] { width:clamp(4rem,5vw,9rem); }
+.orbit-schedule-assembly .field-rail { grid-template-columns:1.15fr 1.19fr 1fr; }
+.orbit-correction-assembly .field-rail { grid-template-columns:1.05fr 1.06fr 1.05fr; }
+.orbit-agenda-keys { display:grid; gap:.24rem; min-width:0; }
+.orbit-schedule-assembly .orbit-catalog-sats {
+  flex:1 0 100%;
+  min-width:0;
+  display:flex;
+  gap:.23rem;
+  overflow-x:auto;
+  padding:.12rem;
+  scrollbar-color:#8dadca #1f2e3c;
+}
+.orbit-catalog-sats button { flex:none; }
+.orbit-correction-assembly .weather-pair-readings {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);
+}
+.orbit-correction-assembly .weather-pair-readings .display-bank {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.orbit-correction-assembly #dopplerLabStatus { white-space:normal; }
+.weather-station-pair .field-rail { grid-template-columns:1.12fr 1fr 1.15fr; }
+.weather-station-pair .field-rail>div {
+  min-width:0;
+  display:grid;
+  gap:.2rem;
+}
+.weather-image-pair .field-rail { grid-template-columns:1.2fr .95fr 1.06fr; }
+.view .weather-image-pair .instrument>header small {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.view :is(.weather-image-pair,.weather-station-pair,.orbit-schedule-assembly,.orbit-correction-assembly,.cubesat-assembly,.composite-assembly) .field-rail .control-bank button {
+  --cap-x:0%;
+  --cap-down:33.333%;
+  background:#252729 url(assets/rf95-teclas-fotograficas.png) var(--cap-x) 0/400% 200% no-repeat;
+  border:1px solid #151718;
+  color:#fdf6e4;
+  text-shadow:0 1px 2px #000;
+  box-shadow:0 2px 2px #000a;
+}
+.view :is(.weather-image-pair,.weather-station-pair,.orbit-schedule-assembly,.orbit-correction-assembly,.cubesat-assembly,.composite-assembly) .field-rail button[aria-pressed=true] {
+  --cap-x:66.667%;
+  --cap-down:100%;
+  color:#cafce8;
+}
+.view :is(.weather-image-pair,.weather-station-pair,.orbit-schedule-assembly,.orbit-correction-assembly,.cubesat-assembly,.composite-assembly) .field-rail button:enabled:active { background-position-x:var(--cap-down); }
+.weather-image-pair .field-rail button:disabled { opacity:.52; }
+.weather-pair-readings {
+  display:flex;
+  gap:.44rem;
+  align-items:center;
+  min-width:0;
+  padding:.12rem .2rem;
+}
+.weather-image-pair .weather-pair-readings { grid-column:1/-1; }
+.weather-pair-readings .display-bank { padding:.09rem; }
+.weather-pair-readings .dial-display { min-width:0; }
+.weather-pair-legend {
+  display:flex;
+  gap:.5rem;
+  color:#ffd198;
+  font:.84em Consolas,monospace;
+}
+.weather-pair-legend b:last-child { color:#89d7ff; }
+.field-plot,.field-wind,.field-readings { min-width:0; }
+.surface-assembly .field-plot { grid-row:span 2; }
+.field-rail {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1.3fr 1fr .85fr;
+  align-content:start;
+  gap:.26rem;
+}
+.aprs-assembly .field-rail { grid-template-columns:1fr 1.3fr 1fr; }
+.field-assembly .control-bank {
+  min-width:0;
+  padding:.2rem;
+  background:var(--field-bank);
+  border:1px solid var(--field-edge);
+  color:#f1f6e8;
+}
+.field-assembly .control-bank>b {
+  display:block;
+  padding:.16rem .25rem;
+  color:var(--field-label);
+  border-bottom:1px solid var(--field-edge);
+  font:700 clamp(.7rem,.64vw,.97rem)/1.1 Consolas,monospace;
+  text-transform:uppercase;
+}
+.view .field-assembly .control-bank>.tools {
+  gap:.23rem;
+  align-items:center;
+  padding:.18rem;
+  border:0;
+  background:none;
+  color:inherit;
+  box-shadow:none;
+}
+.field-assembly .control-bank button {
+  font-size:.84rem;
+  min-height:1.72em;
+  padding:.29em .49em;
+  border:1px solid #192e30;
+  background:#51615c;
+  color:#fff3dc;
+  box-shadow:inset 0 1px #adbfb58a,0 .1em .15em #121b16b5;
+  font-weight:700;
+}
+.field-rail .control-bank button {
+  border-top-color:#b3c3b8;
+  border-left-color:#95a49c;
+  border-bottom-width:3px;
+  border-radius:3px;
+}
+.field-assembly .control-bank button[aria-pressed=true] { background:#1b5272; color:#fff9dc; }
+.field-assembly .control-bank button:active { transform:translateY(1px); box-shadow:inset 0 2px 4px #000a; }
+.field-assembly .control-bank button:focus-visible { outline:2px solid #ffdf7c; outline-offset:1px; }
+.field-rail label { font-size:clamp(.74rem,.56vw,1rem); }
+.field-rail input[type=number] { width:6em; }
+.sonde-assembly {
+  --field-bank:#1f3043;
+  --field-edge:#768ea0;
+  --field-label:#b6e8ff;
+}
+.sonde-assembly .field-rail { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.sonde-assembly .field-rail input[type=range] { width:clamp(4.2rem,6vw,8rem); }
+.view .sonde-assembly .field-plot .control-bank>.tools {
+  flex-wrap:nowrap;
+  overflow-x:auto;
+}
+.sonde-assembly .field-plot .control-bank button { flex:none; }
+.view .sonde-assembly .control-bank button {
+  --cap-x:0%;
+  --cap-down:33.333%;
+  background:#262a2e url(assets/rf95-teclas-fotograficas.png) var(--cap-x) 0/400% 200% no-repeat;
+  border:1px solid #101315;
+  color:#fafbff;
+  text-shadow:0 1px 2px #000;
+  box-shadow:0 2px 2px #000b;
+}
+.view .sonde-assembly .control-bank button[aria-pressed=true] {
+  --cap-x:66.667%;
+  --cap-down:100%;
+  color:#c4fff2;
+}
+.view .sonde-assembly .control-bank button:active {
+  background-position-x:var(--cap-down);
+  box-shadow:inset 0 2px 4px #000a;
+}
+@media(max-width:980px) {
+  .field-assembly,.field-assembly .field-rail { grid-template-columns:minmax(0,1fr); }
+  .ble-assembly #bleChannelKeys { grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr)); }
+  .surface-assembly .field-plot { grid-row:auto; }
+  .orbit-correction-assembly .weather-pair-readings { grid-template-columns:minmax(0,1fr); }
+  .orbit-correction-assembly .weather-pair-readings .display-bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(min-width:1280px) and (min-height:760px) {
+  .field-assembly:not(.sonde-assembly) {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.15 * (100dvh - 18rem)));
+    aspect-ratio:2.15;
+    margin-inline:auto;
+    background:#2a302a var(--field-art) center/100% 100% no-repeat;
+  }
+  .surface-assembly { --field-art:url(assets/rf95-frente-surface-v7.png); }
+  .aprs-assembly { --field-art:url(assets/rf95-frente-aprs-v7.png); }
+  .field-assembly:not(.sonde-assembly)>div { position:absolute; }
+  .view .field-rail .control-bank>.tools { gap:clamp(.23rem,.24vw,.55rem); }
+  .field-rail .control-bank button { font-size:clamp(.8rem,.62vw,1.32rem); padding:.45em .61em; }
+  .surface-assembly .field-plot { inset:10.5% 37.2% 34% 5.1%; }
+  .surface-assembly .field-wind { inset:10.5% 5.3% 61.4% 67.1%; }
+  .surface-assembly .field-readings { inset:46.7% 5.3% 34% 67.1%; }
+  .surface-assembly .field-rail { inset:75.9% 4.8% 6.8% 4.8%; }
+  .aprs-assembly .field-plot { inset:11.1% 32.7% 32.1% 5.4%; }
+  .aprs-assembly .field-readings { inset:11.6% 5.1% 32% 73.9%; }
+  .aprs-assembly .field-rail { inset:77.4% 4.7% 6.7% 4.4%; }
+  .weather-image-pair { --field-art:url(assets/rf95-frente-comparador-imagem-v7.png); }
+  .weather-station-pair { --field-art:url(assets/rf95-frente-comparador-estacao-v7.png); }
+  .weather-image-pair .field-plot { inset:13.7% 54.2% 41.3% 6.1%; }
+  .weather-image-pair .field-wind { inset:13.7% 6.1% 41.3% 54.2%; }
+  .weather-image-pair .field-rail { inset:71% 4.25% 9%; }
+  .weather-station-pair .field-plot { inset:10.3% 44.9% 40.4% 5.05%; }
+  .weather-station-pair .field-wind { inset:10.3% 5% 40.4% 59%; }
+  .weather-station-pair .field-rail { inset:68.3% 4.6% 7.2%; }
+  .orbit-schedule-assembly { --field-art:url(assets/rf95-frente-planejador-orbital-v7.png); }
+  .orbit-correction-assembly { --field-art:url(assets/rf95-frente-correcao-doppler-v7.png); }
+  .orbit-schedule-assembly .field-plot { inset:12% 40.2% 36.5% 5.45%; }
+  .orbit-schedule-assembly .field-readings { inset:12% 5.4% 36.5% 63.7%; }
+  .orbit-schedule-assembly .field-rail { inset:68.3% 4.6% 8.5%; }
+  .orbit-schedule-assembly .field-readings .instrument-table-scroll { max-height:clamp(8rem,24vh,31rem); }
+  .orbit-correction-assembly .field-plot { inset:13.2% 54.6% 37.5% 6.8%; }
+  .orbit-correction-assembly .field-wind { inset:13.2% 6.8% 37.5% 54.9%; }
+  .orbit-correction-assembly .field-rail { inset:73.9% 4.4% 6.3%; }
+  .cubesat-assembly { --field-art:url(assets/rf95-frente-cubesat-v7.png); }
+  .composite-assembly { --field-art:url(assets/rf95-frente-cvbs-v7.png); }
+  .sensor-log-assembly { --field-art:url(assets/rf95-frente-historico-sensores-v7.png); }
+  .lora-assembly { --field-art:url(assets/rf95-frente-lora-v7.png); }
+  .workshop-assembly { --field-art:url(assets/rf95-frente-oficina-bpsk-v2.png); }
+  .workshop-assembly .workshop-editor { inset:15.8% 64.25% 24.75% 8%; }
+  .workshop-assembly .workshop-trace { inset:9.8% 8.45% 60.7% 47.9%; border-radius:4%; overflow:hidden; }
+  .workshop-assembly .workshop-printout { inset:56.6% 9.45% 22.3% 48.5%; }
+  .workshop-assembly .field-rail { inset:83.9% 3.7% 3.3%; }
+  .workshop-assembly .workshop-editor,.workshop-assembly .workshop-printout {
+    color:#2d251b;
+    background:transparent;
+    border:0;
+  }
+  .workshop-assembly .workshop-editor>label {
+    color:#3d3427;
+    background:transparent;
+    padding:.65em .4em .42em;
+  }
+  .workshop-assembly .workshop-editor>textarea { background:#f3e6bc38; }
+  .workshop-assembly .workshop-printout>pre { background:transparent; }
+  .view .workshop-assembly .field-rail .control-bank button {
+    min-height:clamp(1.55rem,1.7vw,3.5rem);
+    font-size:clamp(.78rem,.64vw,1.26rem);
+  }
+  .frame-study-assembly { --field-art:url(assets/rf95-frente-quadros-v1.png); }
+  .route-lab-assembly { --field-art:url(assets/rf95-frente-saidas-iq-v1.png); }
+  .frame-study-assembly .frame-study-input { inset:12.5% 53.4% 45.85% 6.8%; }
+  .frame-study-assembly .frame-study-definition { inset:12.5% 6.6% 45.85% 52.4%; }
+  .frame-study-assembly .frame-study-results { inset:77.6% 6.6% 10.65% 6.8%; }
+  .frame-study-assembly .field-rail { inset:62.7% 6.8% 27%; }
+  .frame-study-assembly :is(.frame-study-input,.frame-study-definition)>.sheet {
+    height:100%;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .frame-study-assembly :is(.frame-study-input,.frame-study-definition) .inside {
+    display:flex;
+    min-height:0;
+    flex:1;
+    flex-direction:column;
+    gap:.26rem;
+  }
+  .frame-study-assembly :is(.frame-study-input,.frame-study-definition) label {
+    grid-template-rows:auto minmax(0,1fr);
+    min-height:0;
+    flex:1;
+  }
+  .frame-study-assembly .frame-study-input label:first-child { flex:none; }
+  .frame-study-assembly .frame-study-definition label:first-child { flex:1.45; }
+  .frame-study-assembly textarea { min-height:0; height:100%; resize:none; }
+  .route-lab-assembly .field-readings { inset:16.2% 6.2% 59.4%; }
+  .route-lab-assembly .field-rail { inset:51.5% 5.45% 24%; }
+  .route-lab-assembly .route-diagnostics-well { inset:77% 5.45% 5.25%; }
+  .view .route-diagnostics-well>.sheet { margin:0; }
+  .view :is(.frame-study-assembly,.route-lab-assembly) .sheet,
+  .view :is(.frame-study-assembly,.route-lab-assembly) .sheet>.inside {
+    background:#10201e;
+    color:#e0f1e5;
+    border-color:#53706a;
+  }
+  .view :is(.frame-study-assembly,.route-lab-assembly) .sheet :is(.hint,.readout,th,td) {
+    background:#ffffff08;
+    border-color:#94b9ad32;
+    color:inherit;
+    overflow-wrap:anywhere;
+  }
+  .view .frame-study-results tr[data-match=true]>td:last-child { color:#a6ebb2; }
+  .view .frame-study-results tr[data-match=false]>td:last-child { color:#ff9e83; }
+  .frame-study-assembly :is(.frame-study-input,.frame-study-definition,.frame-study-results) { overflow:auto; }
+  .frame-study-assembly textarea { resize:vertical; }
+  .view :is(.frame-study-assembly,.route-lab-assembly) .field-rail .control-bank>.tools { gap:.24rem; padding:.14rem; }
+  .view :is(.frame-study-assembly,.route-lab-assembly) .field-rail .control-bank button {
+    min-height:clamp(1.3rem,1.34vw,2.7rem);
+    font-size:clamp(.74rem,.59vw,1.2rem);
+  }
+  .flex-lab-assembly { --field-art:url(assets/rf95-frente-flex-v1.png); }
+  .pager-lab-assembly { --field-art:url(assets/rf95-frente-pocsag-v1.png); }
+  .flex-lab-assembly .field-readings { inset:16% 7.2% 45.8%; }
+  .flex-lab-assembly .field-rail { inset:73% 6% 6%; }
+  .view .flex-lab-assembly .field-rail .dial-display strong { font-size:clamp(1.02rem,1.38vw,2.65rem); }
+  .pager-lab-assembly .field-plot { inset:16% 42.4% 42.6% 5.55%; }
+  .pager-lab-assembly .field-readings { inset:16% 5.55% 42.6% 64.1%; }
+  .pager-lab-assembly .field-rail { inset:75% 5.5% 7%; }
+  .pager-lab-assembly .pager-editor textarea { min-height:0; }
+  .view .flex-lab-assembly .field-readings>.sheet,
+  .view .flex-lab-assembly .field-readings>.sheet>.inside { background:#211a12; color:#ffe2b6; }
+  .view .pager-lab-assembly .field-readings>.sheet,
+  .view .pager-lab-assembly .field-readings>.sheet>.inside { background:#11221d; color:#d9f3df; }
+  .view :is(.flex-lab-assembly,.pager-lab-assembly) .field-readings :is(.readout,.hint) {
+    background:transparent;
+    color:inherit;
+    overflow-wrap:anywhere;
+  }
+  .view :is(.flex-lab-assembly,.pager-lab-assembly) .field-readings table { color:inherit; background:transparent; }
+  .view :is(.flex-lab-assembly,.pager-lab-assembly) .field-readings table :is(th,td) {
+    color:inherit;
+    background:#ffffff09;
+    border-color:#af9b793b;
+    overflow-wrap:anywhere;
+  }
+  .view :is(.flex-lab-assembly,.pager-lab-assembly) .field-readings td {
+    padding:.32em .45em;
+    font:clamp(.78rem,.8vw,1.35rem)/1.3 Consolas,monospace;
+  }
+  .view .flex-lab-assembly .field-readings td:last-child { color:#ffd288; }
+  .view .pager-lab-assembly .field-readings td:last-child { color:#b8f5c6; }
+  .view .flex-lab-assembly .field-rail .control-bank>.tools { display:grid; grid-template-columns:1fr 1fr; }
+  .view :is(.flex-lab-assembly,.pager-lab-assembly) .field-rail .control-bank button {
+    min-height:clamp(1.65rem,1.8vw,3.5rem);
+    font-size:clamp(.77rem,.63vw,1.3rem);
+  }
+  .gps-lab-assembly { --field-art:url(assets/rf95-frente-correlacao-gps-v1.png); }
+  .pss-lab-assembly { --field-art:url(assets/rf95-frente-pss-v1.png); }
+  .gps-lab-assembly .field-plot { inset:13.8% 34% 45.5% 4.8%; }
+  .gps-lab-assembly .field-readings { inset:14.15% 4.6% 45.4% 71%; }
+  .gps-lab-assembly .field-rail { inset:68.2% 4.3% 7%; }
+  .pss-lab-assembly .field-plot { inset:15.3% 42% 44.4% 6.2%; }
+  .pss-lab-assembly .field-readings { inset:15.3% 5.6% 44.4% 65.4%; }
+  .pss-lab-assembly .field-rail { inset:71% 4.65% 6.4%; }
+  .view .pss-lab-assembly .field-rail .dial-display strong { font-size:clamp(1.15rem,1.62vw,2.8rem); }
+  .view .pss-lab-assembly .field-rail .control-bank button { min-height:clamp(1.65rem,1.8vw,3.6rem); }
+  .view :is(.gps-lab-assembly,.pss-lab-assembly) .field-readings>.sheet,
+  .view :is(.gps-lab-assembly,.pss-lab-assembly) .field-readings>.sheet>.inside { background:#14241f; color:#e2f6e9; }
+  :is(.gps-lab-assembly,.pss-lab-assembly) .field-readings :is(.hint,.readout) {
+    color:#e2f6e9;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .view :is(.gps-lab-assembly,.pss-lab-assembly) .field-rail .control-bank>.tools { gap:.23rem; padding:.15rem; }
+  .view :is(.gps-lab-assembly,.pss-lab-assembly) .field-rail .control-bank button {
+    padding:.28em .54em;
+    font-size:clamp(.8rem,.65vw,1.25rem);
+    min-height:clamp(1.3rem,1.25vw,2.7rem);
+  }
+  .coverage-assembly { --field-art:url(assets/rf95-frente-inventario-v1.png); }
+  .coverage-assembly .field-readings { inset:15.9% 5.3% 51.8%; }
+  .coverage-assembly .field-rail { inset:63.5% 5.15% 23.3%; }
+  .coverage-assembly #coverageRows { inset:77.7% 5.15% 4%; }
+  .view .coverage-assembly .field-readings>.sheet,
+  .view .coverage-assembly .field-readings>.sheet>.inside { background:#171914; color:#edf1d9; }
+  .view .coverage-assembly .dial-display strong { font-size:clamp(1.15rem,1.65vw,3.5rem); }
+  .view .coverage-assembly .field-rail .control-bank button { min-height:clamp(1.9rem,1.95vw,4rem); }
+  .compat-assembly { --field-art:url(assets/rf95-frente-compatibilidade-v1.png); }
+  .compat-assembly #compatSummary { inset:0; pointer-events:none; }
+  .compat-assembly #compatSummary .display-bank { display:block; }
+  .view .compat-assembly #compatSummary .dial-display {
+    position:absolute;
+    top:14.1%;
+    height:11.9%;
+    width:16%;
+    justify-content:center;
+    padding:.2em .3em;
+    text-align:center;
+    border:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .compat-assembly #compatSummary .dial-display:nth-child(1) { left:8.9%; }
+  .compat-assembly #compatSummary .dial-display:nth-child(2) { left:32%; }
+  .compat-assembly #compatSummary .dial-display:nth-child(3) { left:55%; }
+  .compat-assembly #compatSummary .dial-display:nth-child(4) { left:77.9%; }
+  .compat-assembly #compatSummary .dial-display strong { font-size:clamp(1rem,1.9vw,3.5rem); }
+  .compat-assembly #compatSummary .dial-display small:empty { display:none; }
+  .compat-assembly .field-rail { inset:34% 4.75% 50%; }
+  .compat-assembly .compat-table-well { inset:55% 4.75% 5%; }
+  .view .compat-assembly .field-rail .control-bank>.tools { gap:.2rem; padding:.16rem; }
+  .view .compat-assembly .field-rail .control-bank button { font-size:clamp(.74rem,.56vw,1.15rem); padding:.26em .48em; }
+  .input-lab-assembly { --field-art:url(assets/rf95-frente-entrada-rf-v1.png); }
+  .audio-quality-assembly { --field-art:url(assets/rf95-frente-sinad-v1.png); }
+  .audio-quality-assembly .field-plot { inset:16.5% 52.9% 46.5% 5.75%; }
+  .audio-quality-assembly .field-wind { inset:16.5% 5.75% 46.5% 52.9%; }
+  .audio-quality-assembly .field-rail { inset:70% 4.9% 5.4%; }
+  .channel-lab-assembly { --field-art:url(assets/rf95-frente-canal-vetorial-v1.png); }
+  .channel-lab-assembly .field-plot { inset:15.5% 69% 41.5% 8%; overflow:hidden; border-radius:6%; }
+  .channel-lab-assembly .field-wind {
+    inset:14% 5.4% 40% 39.7%;
+    display:grid;
+    grid-template-rows:minmax(0,1fr) auto;
+    gap:.2rem;
+  }
+  .channel-lab-assembly .field-rail { inset:72% 3.5% 5.2%; }
+  .view :is(.audio-quality-assembly,.channel-lab-assembly) .field-rail .control-bank>.tools { gap:.22rem; padding:.14rem; }
+  .view :is(.audio-quality-assembly,.channel-lab-assembly) .field-rail .control-bank button {
+    padding:.26em .48em;
+    font-size:clamp(.74rem,.61vw,1.22rem);
+  }
+  .view .audio-quality-assembly .field-rail .control-bank button { min-height:clamp(1.5rem,1.42vw,3.1rem); }
+  .view.workbench-95[data-panel=bench] :is(.audio-quality-assembly,.channel-lab-assembly,.gps-lab-assembly,.pss-lab-assembly)
+    .instrument:not(.visor-destacado)>.screen:has(>canvas:only-child) {
+    --plot-top:0%;
+    --plot-bottom:0%;
+    --plot-side:0%;
+    background:#0b2024;
+    box-shadow:none;
+  }
+  .rf-meter-assembly { --field-art:url(assets/rf95-frente-medidores-rf-v1.png); }
+  .input-lab-assembly .field-readings { inset:23.8% 5.4% 53.5%; }
+  .input-lab-assembly .field-rail { inset:65% 4.6% 6%; }
+  .rf-meter-assembly .rf-meter-gauge-well { inset:13.5% 6.2% 40.4%; }
+  .rf-meter-assembly .rf-meter-gauges { height:100%; background:transparent; }
+  .rf-meter-assembly .field-rail { inset:70.4% 4.55% 6%; }
+  .view :is(.input-lab-assembly,.rf-meter-assembly) .field-rail .control-bank>.tools { gap:.24rem; padding:.16rem; }
+  .view :is(.input-lab-assembly,.rf-meter-assembly) .field-rail .control-bank button {
+    padding:.32em .52em;
+    font-size:clamp(.78rem,.63vw,1.26rem);
+  }
+  .view .input-lab-assembly .field-rail .control-bank button { min-height:clamp(1.65rem,1.45vw,3.15rem); }
+  .view .input-lab-assembly .field-readings>.sheet,
+  .view .input-lab-assembly .field-readings>.sheet>.inside { background:#17201e; color:#e0f4eb; }
+  .view .input-lab-assembly .display-bank { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .ble-assembly { --field-art:url(assets/rf95-frente-monitor-ble-v1.png); }
+  .ble-assembly .field-plot { inset:15% 39.4% 51.8% 5.8%; }
+  .ble-assembly .field-readings { inset:15% 5.45% 51.8% 66%; }
+  .ble-assembly .ble-indicators { inset:50.8% 5.45% auto 5.8%; }
+  .ble-assembly .field-rail { inset:63% 3.7% 5.2%; }
+  .view .ble-assembly .field-rail .control-bank>.tools { gap:.19rem; padding:.14rem; }
+  .view .ble-assembly .field-rail .control-bank button {
+    padding:.27em .38em;
+    font-size:clamp(.74rem,.59vw,1.22rem);
+  }
+  .ble-assembly #bleChannelKeys button[data-value="bleChannel:37"],
+  .ble-assembly #bleChannelKeys button[data-value="bleChannel:39"] { grid-column:span 3; }
+  .ble-assembly #bleChannelKeys button[data-value="bleChannel:38"] { grid-column:span 2; }
+  .view .ble-assembly .ble-indicators .dial-display {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:.24em;
+    padding:.2em .45em;
+  }
+  .view .ble-assembly .ble-indicators .dial-display>strong { font-size:clamp(.9rem,.84vw,1.5rem); }
+  .view .ble-assembly .field-readings>.sheet,
+  .view .ble-assembly .field-readings>.sheet>.inside { background:#112223; color:#e4f8f0; }
+  .ble-assembly .field-readings :is(.hint,.readout,.terminal-readout) {
+    color:#e4f8f0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .pan154-assembly { --field-art:url(assets/rf95-frente-analisador-154-v1.png); }
+  .pan154-assembly .field-plot { inset:12.35% 38.5% 41.2% 5.4%; }
+  .pan154-assembly .field-readings { inset:12.35% 5.65% 41.2% 66.5%; }
+  .pan154-assembly .field-rail { inset:72% 4% 4.5%; align-items:stretch; }
+  .view .pan154-assembly .field-rail .control-bank>.tools { gap:.22rem; padding:.14rem; }
+  .view .pan154-assembly .field-rail .control-bank button {
+    padding:.43em .55em;
+    font-size:clamp(.78rem,.63vw,1.26rem);
+    min-height:clamp(1.15rem,1.28vw,2.6rem);
+  }
+  .view .pan154-assembly .field-readings>.sheet,
+  .view .pan154-assembly .field-readings>.sheet>.inside { background:#0e1a23; color:#e1f3fa; }
+  .pan154-assembly .field-readings :is(.hint,.readout,.terminal-readout) {
+    color:#e1f3fa;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .lora-assembly .field-plot { inset:8.7% 39.3% 41.1% 4.95%; }
+  .lora-assembly .field-readings { inset:8.7% 4.9% 41.1% 65.1%; }
+  .lora-assembly .field-rail { inset:67.6% 4.2% 8%; }
+  .view .lora-assembly .field-rail .control-bank>.tools { gap:.2rem; padding:.12rem; }
+  .lora-assembly .field-rail .control-bank button { padding:.28em .52em; font-size:clamp(.74rem,.55vw,1.14rem); }
+  .view .lora-assembly .field-readings>.sheet,
+  .view .lora-assembly .field-readings>.sheet>.inside { background:#1d1813; color:#f2dec2; }
+  .lora-assembly .field-readings :is(.hint,.readout,.terminal-readout) { color:#fae6c6; white-space:normal; overflow-wrap:anywhere; }
+  .sensor-log-assembly .field-plot { inset:12.3% 36.2% 45.2% 6.4%; }
+  .sensor-log-assembly .field-readings { inset:12.3% 6.35% 45.2% 68.3%; }
+  .sensor-log-assembly .field-rail { inset:65.9% 3.55% 6.3%; align-content:stretch; }
+  .sensor-log-assembly .field-rail>div {
+    grid-template-rows: .92fr 1.08fr;
+    min-height:0;
+    gap:.57rem;
+  }
+  .view .sensor-log-assembly .field-rail .control-bank>.tools { gap:.22rem; padding:.15rem; }
+  .sensor-log-assembly .field-rail .control-bank button { padding:.33em .54em; font-size:clamp(.76rem,.61vw,1.27rem); }
+  .view .sensor-log-assembly .field-readings>.sheet,
+  .view .sensor-log-assembly .field-readings>.sheet>.inside { background:#151d1b; color:#e6eedc; }
+  .sensor-log-assembly .field-readings :is(.hint,.readout) { color:#e7edde; white-space:normal; overflow-wrap:anywhere; }
+  .cubesat-assembly .field-plot { inset:10.5% 44.5% 42% 5.55%; }
+  .cubesat-assembly .field-readings { inset:10.5% 5.55% 42% 61.8%; }
+  .cubesat-assembly .field-rail { inset:66.9% 4.7% 8.6%; }
+  .composite-assembly .field-plot { inset:9.3% 43.1% 41.7% 8%; }
+  .composite-assembly .field-readings { inset:17.5% 7.6% 48.1% 67.45%; }
+  .composite-assembly .field-rail { inset:68.35% 3.5% 6%; }
+  .view :is(.composite-assembly,.cubesat-assembly) .field-rail .control-bank>.tools { gap:.2rem; padding:.12rem; }
+  :is(.composite-assembly,.cubesat-assembly) .field-rail .control-bank button { padding:.24em .49em; font-size:clamp(.71rem,.51vw,1.07rem); }
+  .view :is(.cubesat-assembly,.composite-assembly) .field-readings>.sheet {
+    background:#111f20;
+    color:#e0efde;
+  }
+  .view :is(.cubesat-assembly,.composite-assembly) .field-readings>.sheet>.inside {
+    background:#111f20;
+    color:#e0efde;
+  }
+  :is(.cubesat-assembly,.composite-assembly) .field-readings :is(.hint,.readout) {
+    color:#e2efdf;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .cubesat-assembly .weather-pair-readings .display-bank {
+    width:100%;
+    grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));
+  }
+  :is(.cubesat-assembly,.composite-assembly) .field-readings :is(th,td) {
+    color:#e2efdf;
+    background:#1c2c2b;
+  }
+  .weather-station-pair .field-rail>div {
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    min-height:0;
+  }
+  .weather-station-pair .field-rail .control-bank {
+    overflow:auto;
+    scrollbar-color:#91b0bb #273940;
+  }
+  .view .field-assembly :is(.field-plot,.field-wind)>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    padding:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .view .field-assembly .instrument>.screen {
+    flex:1;
+    min-height:0;
+    height:auto;
+    border:0;
+    background:#0b2024;
+    box-shadow:none;
+  }
+  .view .field-assembly .field-readings>.sheet {
+    margin:0;
+    padding:.1rem;
+    background:#d2d9d4;
+    color:#1c2924;
+    border:0;
+    box-shadow:none;
+  }
+  .field-readings { overflow:auto; scrollbar-color:#75857a #1d2926; }
+  .surface-assembly .field-readings .display-bank { gap:.17rem; padding:.13rem; }
+  .aprs-assembly #aprsFocused .display-bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(min-width:2560px) and (min-height:1400px) {
+  .view .lora-assembly:has(#loraImplicit[hidden]) .field-rail .control-bank button {
+    font-size:clamp(1rem,.71vw,1.14rem);
+    padding:.34em .56em;
+  }
+}
+@media(min-width:1280px) and (min-height:900px) {
+  .sonde-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.04 * (100dvh - 13.4rem)));
+    aspect-ratio:2.04;
+    margin-inline:auto;
+    background:#25374b url(assets/rf95-frente-sonde-v7.png) center/100% 100% no-repeat;
+  }
+  .sonde-assembly>div { position:absolute; }
+  .sonde-assembly .field-plot { inset:9.1% 44.1% 37.7% 4.35%; }
+  .sonde-assembly .field-plot { display:flex; flex-direction:column; }
+  .view .sonde-assembly .field-plot>.instrument { flex:1; height:auto; }
+  .sonde-assembly .field-wind { inset:9.1% 4.35% 61.7% 59.5%; }
+  .sonde-assembly .field-readings { inset:44.5% 4.35% 37.7% 59.5%; }
+  .sonde-assembly .field-rail {
+    inset:68.4% 4.6% 7.5%;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .sonde-assembly .field-rail>.control-bank:nth-child(-n+2) { grid-column:span 2; }
+  .view .sonde-assembly .field-rail .control-bank>.tools { gap:.24rem; padding:.15rem; }
+  .sonde-assembly .field-rail .control-bank button { font-size:clamp(.74rem,.53vw,1.08rem); padding:.34em .55em; }
+  .view .sonde-assembly .sonde-instrument { border:0; background:none; box-shadow:none; padding:0; margin:0; }
+  .sonde-assembly .sonde-fascia {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.2rem .8rem;
+    padding:.22rem .55rem;
+    background:none;
+  }
+  .sonde-assembly .sonde-altitude { grid-column:1/-1; margin:0; padding:0; }
+  .sonde-assembly .sonde-altitude output { font-size:clamp(.96rem,1.1vw,2.2rem); }
+  .sonde-assembly .sonde-scale { margin:0; }
+}
+.bulletin-rail {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:.31rem;
+}
+.fax-assembly .bulletin-rail { grid-template-columns:1fr 1.32fr 1fr; }
+.bulletin-rail .control-bank {
+  min-width:0;
+  padding:.2rem;
+  background:var(--bulletin-bank);
+  border:1px solid var(--bulletin-edge);
+  color:#f6f0df;
+}
+.bulletin-rail .control-bank>b {
+  display:block;
+  padding:.15rem .25rem;
+  color:var(--bulletin-accent);
+  border-bottom:1px solid var(--bulletin-edge);
+  font:700 clamp(.69rem,.59vw,.93rem)/1.1 Consolas,monospace;
+  text-transform:uppercase;
+}
+.view .bulletin-rail .control-bank>.tools {
+  gap:.2rem;
+  align-items:center;
+  padding:.17rem;
+  border:0;
+  background:none;
+  color:inherit;
+  box-shadow:none;
+}
+.bulletin-rail :is(button,input,select) { font-size:.82rem; }
+.bulletin-rail input[type=number] { max-width:6.9em; }
+.bulletin-rail input[type=range] { max-width:9em; }
+.bulletin-rail button {
+  min-height:1.67em;
+  padding:.28em .45em;
+  border:1px solid #1f232a;
+  background:#4b585a;
+  color:#fff3dd;
+  box-shadow:inset 0 1px #a8c0c184,0 .1em .15em #151818;
+  font-weight:700;
+}
+.bulletin-rail button:active { transform:translateY(1px); box-shadow:inset 0 2px 4px #0009; }
+.view :is(.horus-assembly,.same-assembly,.emwin-assembly) .control-bank button {
+  --cap-x:0%;
+  --cap-down:33.333%;
+  background:#292d30 url(assets/rf95-teclas-fotograficas.png) var(--cap-x) 0/400% 200% no-repeat;
+  border:1px solid #121417;
+  color:#fff4df;
+  text-shadow:0 1px 2px #000;
+  box-shadow:0 2px 2px #000b;
+}
+.view :is(.horus-assembly,.same-assembly,.emwin-assembly) .control-bank button[aria-pressed=true] {
+  --cap-x:66.667%;
+  --cap-down:100%;
+  color:#c9fff1;
+}
+.view :is(.horus-assembly,.same-assembly,.emwin-assembly) .control-bank button:enabled:active {
+  background-position-x:var(--cap-down);
+  box-shadow:inset 0 2px 4px #000a;
+}
+.emwin-assembly .control-bank button:disabled { opacity:.57; }
+.emwin-assembly #emwinText {
+  background:#170e0a;
+  color:#ffe0a4;
+  font:600 clamp(.91rem,.67vw,1.34rem)/1.52 Consolas,monospace;
+  border:0;
+  padding:.38rem .52rem;
+  margin:0;
+  max-height:none;
+  overflow:visible;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.view .emwin-assembly .bulletin-readings .readout {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.navtex-printed {
+  margin:0;
+  padding:.36rem .45rem;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#34291a;
+  background:#fff0d699;
+  font:700 clamp(.94rem,.85vw,1.38rem)/1.55 Consolas,monospace;
+}
+@media(max-width:980px) {
+  .bulletin-assembly,.bulletin-assembly .bulletin-rail { grid-template-columns:minmax(0,1fr); }
+}
+@media(min-width:1280px) and (min-height:760px) {
+  .bulletin-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.12 * (100dvh - 15rem)));
+    aspect-ratio:2.12;
+    margin-inline:auto;
+    background:#343431 var(--bulletin-art) center/100% 100% no-repeat;
+  }
+  .navtex-assembly { --bulletin-art:url(assets/rf95-frente-navtex-v7.png); }
+  .fax-assembly { --bulletin-art:url(assets/rf95-frente-fax-v7.png); }
+  .bulletin-assembly>div { position:absolute; }
+  .navtex-assembly .bulletin-content { inset:23% 34.3% 31.3% 6.6%; }
+  .navtex-assembly .bulletin-readings { inset:15.6% 6.3% 31.6% 70.2%; }
+  .navtex-assembly .bulletin-rail { inset:78.2% 6.3% 10% 6.3%; }
+  .fax-assembly .bulletin-content { inset:12.6% 35.9% 29.6% 7.7%; }
+  .fax-assembly .bulletin-readings { inset:6.5% 6.5% 26% 71%; }
+  .fax-assembly .bulletin-rail { inset:77% 6.3% 5% 5.1%; }
+  .horus-assembly .bulletin-content { inset:12.5% 39.6% 36.7% 5.9%; }
+  .horus-assembly .bulletin-readings { inset:12.5% 6% 36.7% 66.1%; }
+  .horus-assembly .bulletin-rail { inset:73% 6% 8% 6%; }
+  .same-assembly .bulletin-content { inset:12.8% 36.7% 39.7% 5.65%; }
+  .same-assembly .bulletin-readings { inset:12.8% 6.1% 39.7% 69.1%; }
+  .same-assembly .bulletin-rail { inset:69.4% 5.8% 10.3%; }
+  .emwin-assembly .bulletin-content { inset:14.4% 36.1% 37.6% 6.35%; }
+  .emwin-assembly .bulletin-readings { inset:14.4% 6.5% 37.6% 69%; }
+  .emwin-assembly .bulletin-rail { inset:72% 6.3% 10%; }
+  :is(.same-assembly,.emwin-assembly) .bulletin-content { overflow:auto; scrollbar-color:#b57b49 #2f1a0e; }
+  .view :is(.same-assembly,.horus-assembly,.emwin-assembly) .bulletin-rail .control-bank>.tools {
+    gap:clamp(.22rem,.32vw,.6rem);
+  }
+  :is(.horus-assembly,.same-assembly,.emwin-assembly) .bulletin-rail button {
+    font-size:clamp(.84rem,.64vw,1.33rem);
+    min-height:2.5em;
+    padding:.47em .68em;
+  }
+  .bulletin-readings,.navtex-assembly .bulletin-content { overflow:auto; scrollbar-color:#8b8880 #2c3536; }
+  .view .bulletin-assembly :is(.bulletin-content,.bulletin-readings)>.sheet {
+    margin:0;
+    padding:.13rem;
+    border:0;
+    box-shadow:none;
+    background:#d2d9d4;
+    color:#233331;
+  }
+  .view .navtex-assembly .bulletin-content>.sheet { background:#e8dabfbc; color:#463220; }
+  .view .horus-assembly .bulletin-readings>.sheet { background:#101f18; color:#d6eebd; }
+  .view :is(.same-assembly,.emwin-assembly) :is(.bulletin-content,.bulletin-readings)>.sheet {
+    background:#24170d;
+    color:#ffe5b3;
+  }
+  .same-assembly :is(th,td) { background:#302012; color:#ffe5b3; }
+  .same-assembly .terminal-readout { background:#130f0a; color:#f6ca82; }
+  .view .emwin-assembly .bulletin-content>.sheet { min-height:100%; background:#170e0a; }
+  .view :is(.same-assembly,.horus-assembly,.emwin-assembly) .bulletin-readings :is(.hint,.readout),
+  .view .emwin-assembly .bulletin-content .hint { color:#f6deb1; }
+  .view :is(.fax-assembly,.horus-assembly) .bulletin-content>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    border:0;
+    padding:0;
+    background:none;
+    box-shadow:none;
+  }
+  .view :is(.fax-assembly,.horus-assembly) .bulletin-content .instrument>.screen {
+    flex:1;
+    min-height:0;
+    height:auto;
+    border:0;
+    background:#091719;
+    box-shadow:none;
+  }
+  .fax-assembly .panel-image :is(img,canvas) {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+}
+@media(max-width:760px) {
+  .weather-front-adjust { grid-template-columns:minmax(0,1fr); }
+}
+
+@media(min-width:1280px) and (min-height:720px) {
+  .weather-machine {
+    display:grid;
+    grid-template-columns:minmax(8rem,12.5%) minmax(0,1fr) minmax(8rem,12.5%);
+    align-items:start;
+    gap:.43rem;
+  }
+  .weather-command-rail {
+    display:grid;
+    align-content:start;
+    margin:0;
+    padding:.25rem;
+    border:2px ridge #c9c6b3;
+    background:#b6b3a2;
+  }
+  .weather-command-rail .control-bank>.tools { display:grid; grid-template-columns:minmax(0,1fr); }
+  .weather-command-rail .weather-palette-keys .control-bank>.tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #workbench .weather-command-rail .weather-palette-keys button {
+    min-width:0;
+    padding:.32em .2em;
+    overflow-wrap:anywhere;
+  }
+  #workbench .weather-command-rail .tools>button { padding:.46em .38em; font-weight:bold; }
+  .weather-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.16 * (100dvh - 34rem)));
+    aspect-ratio:2.16;
+    margin-inline:auto;
+    background:#b6b4a9 url(assets/rf95-receptor-clima-v5.png) center/100% 100% no-repeat;
+  }
+  .weather-assembly>div { position:absolute; min-width:0; }
+  .weather-media-well { inset:11.4% 43.6% 31.3% 4.8%; }
+  .weather-histogram-well { inset:11.4% 4.7% 56.5% 60.2%; }
+  .weather-info-well { inset:50.6% 4.7% 31.4% 60.1%; overflow:auto; }
+  .weather-assembly>.weather-front-controls { inset:75.7% 3.6% 6.3% 3.6%; }
+  .weather-assembly :is(.weather-media-well,.weather-histogram-well)>.instrument {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .weather-assembly .weather-histogram-well>.instrument { flex:1; height:auto; }
+  .weather-assembly .instrument>header {
+    background:#0b2554;
+    border:0;
+    color:#e1edff;
+    font-size:clamp(.72rem,.62vw,1.13rem);
+  }
+  .environment-weather .weather-image-console .weather-assembly .instrument>.screen {
+    flex:1;
+    min-height:0;
+    height:auto;
+    border:0;
+    border-radius:2px;
+    background:#0b171a;
+    box-shadow:none;
+    --screen-inset-top:0px;
+    --screen-inset-bottom:0px;
+    --screen-inset-x:0px;
+  }
+  .weather-assembly .instrument>.screen::after { display:none; }
+  .weather-info-well>.sheet {
+    height:100%;
+    min-height:max-content;
+    color:#eff7f2;
+    background:none;
+    border:0;
+  }
+  .weather-info-well #weatherReadings .display-bank {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.18rem;
+    padding:0;
+  }
+  .weather-assembly .weather-front-controls>.sheet {
+    margin:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+    min-height:0;
+  }
+  .weather-assembly .weather-front-controls>.sheet>header {
+    color:#1e303c;
+    background:transparent;
+    box-shadow:none;
+    border:0;
+  }
+  .environment-weather .weather-assembly .weather-front-adjust {
+    --front-rotary:clamp(1.85rem,3.8vh,4.75rem);
+  }
+  .weather-assembly .weather-adjust { border:0; background:none; }
+  .environment-weather .weather-assembly .weather-rotary-slot {
+    background:none;
+    border:0;
+    box-shadow:none;
+    padding-block:.18rem;
+  }
+}
+@media(min-width:1160px) and (min-height:660px){
+  .environment-console.environment-sensors>.sensor-assembly {
+    display:block;
+    position:relative;
+    width:min(100%,calc(2.16 * (100dvh - 33.8rem)));
+    aspect-ratio:2.16;
+    margin-inline:auto;
+    padding:0;
+    border:0;
+    background:#d6c7aa url(assets/rf95-frente-sensors-v6.png) center/100% 100% no-repeat;
+  }
+  .sensor-assembly>div { position:absolute; min-width:0; }
+  .sensor-trace-well { inset:9.4% 40.9% 28.5% 5%; }
+  .sensor-ledger-well { inset:9.1% 5% 29.4% 66.6%; overflow:auto; }
+  .sensor-assembly>.sensor-command-deck { inset:78.5% 4.4% 6.7%; }
+  .theme-sensors .environment-sensors .sensor-assembly .sensor-rack {
+    height:100%;
+    min-height:0;
+    grid-auto-rows:45%;
+    gap:10%;
+    overflow:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#758672 #142317;
+    scroll-snap-type:y mandatory;
+  }
+  .environment-sensors .sensor-assembly .sensor-trace {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    min-height:0;
+    border:0;
+    padding:0;
+    gap:0;
+    background:none;
+    box-shadow:none;
+    scroll-snap-align:start;
+  }
+  .sensor-assembly .sensor-rack .instrument::before,
+  .sensor-assembly .sensor-rack .instrument::after { content:none; }
+  #workbench .environment-sensors .sensor-assembly .sensor-trace>header { margin:0; }
+  .environment-sensors .sensor-assembly .sensor-trace>.screen {
+    min-height:0;
+    height:auto;
+    border:0;
+    background:none;
+    box-shadow:none;
+    --screen-inset-top:0px;
+    --screen-inset-bottom:0px;
+    --screen-inset-x:0px;
+  }
+  .sensor-assembly .sensor-trace>.screen::after { display:none; }
+  .sensor-assembly .sensor-trace .display-bank { padding:.08rem; gap:.14rem; }
+  .sensor-assembly .sensor-ledger-well>.sheet { border:0; background:transparent; }
+  .sensor-assembly .sensor-ledger-well .sensor-table { overflow:auto; }
+  .environment-sensors .sensor-assembly>.sensor-command-deck,
+  .environment-sensors .sensor-assembly .sensor-command-bank {
+    padding:.12rem;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .environment-sensors .sensor-assembly .sensor-command-bank .tools { margin-top:.08rem; gap:.18rem; }
+  #workbench .sensor-assembly .sensor-command-bank .tools>button {
+    min-height:1.55em;
+    padding:.3em .48em;
+  }
+  .sensor-assembly>.sensor-command-deck { grid-template-columns:1.45fr .88fr 1.3fr; }
+}
+.environment-sensors .sensors-desk .sensor-photo-meter svg {
+  width:auto;
+  max-width:100%;
+  height:clamp(3.4rem,6.2vh,8.65rem);
+  aspect-ratio:2.5;
+  max-height:none;
+  padding:0;
+  overflow:hidden;
+  border:3px ridge #a59478;
+  border-radius:.31rem;
+  background:#1a1914;
+  box-shadow:0 .15rem .32rem #130f0b;
+}
+.environment-sensors .sensor-photo-meter svg line { stroke:#382b20; stroke-width:.85; }
+.environment-sensors .sensor-photo-meter svg .major { stroke-width:1.65; }
+.environment-sensors .sensor-photo-meter svg text {
+  fill:#342519;
+  font:700 7.5px Tahoma,sans-serif;
+  dominant-baseline:central;
+}
+.environment-sensors .sensor-photo-meter svg .meter-unit { font-size:8.5px; }
+.environment-sensors .sensor-meter-needle { filter:drop-shadow(.6px 1px .8px #311e1477); }
+.sensor-record-keys { display:flex; flex-wrap:wrap; gap:.2rem; }
+.sensor-record-keys button[aria-disabled=true] { opacity:.66; cursor:default; }
+.sensors-desk .sensor-desk-record {
+  color:#ffe3ad;
+  font:700 .88em Consolas,monospace;
+}
+.sensor-ledger-well .sensor-table th { overflow-wrap:normal; word-break:normal; }
+.sensor-ledger-well .sensor-table table { min-width:27em; }
+.environment-weather .weather-desk .weather-photometer {
+  background:#18242d url(assets/rf95-materiais-fotograficos.png) 33.333% 0/400% 200%;
+  color:#e8eff0;
+  border-color:#27353e;
+}
+.environment-weather .weather-photometer output {
+  color:#ffe6a3;
+  letter-spacing:.025em;
+}
+.environment-weather .weather-desk .weather-photometer svg {
+  width:auto;
+  max-width:100%;
+  height:clamp(3.5rem,6.6vh,8.8rem);
+  aspect-ratio:2.3556;
+  padding:0;
+  border:0;
+  border-radius:.35rem;
+  background:#0c141c url(assets/rf95-fotometros-clima-v1.png) left center/200% 100% no-repeat;
+}
+.environment-weather .weather-desk [data-photometer=band] svg { background-position:right center; }
+.environment-weather .weather-photometer svg line { stroke:#aac1ce; stroke-width:1; }
+.environment-weather .weather-photometer svg .major { stroke:#f5ead4; stroke-width:1.65; }
+.environment-weather .weather-photometer svg text {
+  dominant-baseline:central;
+  fill:#fbefd9;
+  font:700 9px Tahoma,sans-serif;
+}
+.environment-weather .weather-needle { filter:drop-shadow(.8px 1px 1px #000e); }
+.weather-band-keys { display:flex; flex-wrap:wrap; align-items:center; gap:.21rem; }
+.environment-weather .weather-desk .weather-band-keys button {
+  width:auto;
+  padding:.28em .55em;
+  font-variant-numeric:tabular-nums;
+}
+.environment-weather .weather-desk .weather-band-keys button[aria-pressed=true] {
+  background:#174b68;
+  border-color:#8ab7c7;
+  color:#f5fcff;
+  box-shadow:inset 0 1px 4px #041c2c;
+}
+.environment-weather .weather-desk .weather-band-keys button:disabled { opacity:.7; }
+.environment-weather .weather-assembly .weather-media-well .screen.panel-image::after {
+  display:block;
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(assets/rf95-vidro-clima-v1.png) center/100% 100% no-repeat;
+  opacity:.15;
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+@media(min-width:1280px) and (min-height:760px) {
+  .environment-weather .weather-assembly .weather-front-adjust {
+    --front-rotary:clamp(1.65rem,3.1vh,4.05rem);
+  }
+  .environment-weather .weather-assembly .weather-rotary-slot {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    align-items:center;
+    gap:.05rem .22rem;
+  }
+  .environment-weather .weather-assembly .weather-rotary-slot>span { grid-column:1/-1; }
+  .environment-weather .weather-assembly .weather-rotary-slot>output { margin:0 .12rem 0 0; }
+}
+
+.environment-sensors .sensor-ledger-well .sensor-table table {min-width:0;width:100%;table-layout:auto}
+.environment-sensors .sensor-ledger-well .sensor-table :is(td,th) {padding:.3em .18em;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.environment-sensors .sensor-ledger-well .sensor-table th {position:sticky;top:0;background:#d6d3c6;color:#161915}
+.environment-sensors .sensor-ledger-well .sensor-table td:first-child {text-align:left}
+@media(min-width:1160px) and (min-height:660px) {
+  #workbench .environment-console.environment-sensors>.sensor-assembly {width:100%;height:clamp(380px,58vh,1400px);aspect-ratio:auto;container-type:inline-size}
+  #workbench .sensor-assembly .sensor-ledger-well .sensor-table {font-size:clamp(11px,.74cqw,30px)}
+  #workbench .sensor-assembly .sensor-table :is(td,th,table) {font-size:inherit}
+  #workbench .sensor-assembly>.sensor-command-deck {inset:78.5% 4.6% auto;grid-template-columns:1.52fr .91fr 1.34fr;gap:.65cqw}
+  #workbench .sensor-assembly .sensor-command-bank :is(button,label,span,h3) {font-size:clamp(11px,.72cqw,28px);line-height:1.08;min-height:0}
+  #workbench .sensor-assembly .sensor-command-bank .tools>button {font-size:clamp(11px,.74cqw,28px);padding:.18em .44em;min-height:0;height:auto}
+  #workbench .sensor-assembly .sensor-command-bank h3 {color:#ffedbd;background:#263031;letter-spacing:.06em;padding:.18em .45em}
+  #workbench .sensor-assembly .sensor-channel-keys button {border-bottom:3px solid var(--channel-color)}
+  #workbench .sensor-assembly .sensor-command-bank .tools {gap:.16cqw;margin:.12cqw 0}
+  #workbench .sensor-assembly .sensor-command-bank .tools button:active {transform:translateY(1px);border-style:inset}
+}
+@media(min-width:1160px) and (min-height:660px) and (max-height:1020px) {
+ #workbench .environment-console.environment-sensors>.sensor-assembly {margin-top:122px;height:clamp(340px,46vh,465px);background-size:100% 127%;background-position:top;overflow:visible}
+ #workbench .sensor-assembly>.sensor-command-deck {inset:-120px 0 auto;padding:4px;background:#c5b696;border:3px ridge #eee0bc}
+ #workbench .sensor-assembly .sensor-trace-well {top:12%;bottom:9%}
+ #workbench .sensor-assembly .sensor-ledger-well {top:11.6%;bottom:10%}
+}
+
+.environment-weather .weather-empty {display:grid;place-items:center;color:#bbcfd1;padding:1rem;text-align:center}
+.environment-weather .weather-assembly .sheet p {color:#d6edf0}
+@media(min-width:1800px) and (min-height:1050px) {
+ .environment-weather .weather-assembly .weather-rotary-slot {--front-rotary:4.3vh;grid-template-columns:1fr 1.35fr 1fr;grid-template-rows:auto}
+ .environment-weather .weather-assembly .weather-rotary-slot>span {grid-column:1;align-self:center}
+ .environment-weather .weather-assembly .weather-rotary-slot>output {justify-self:center;font-size:clamp(14px,.85vw,34px)}
+ .environment-weather .weather-machine .control-bank button {min-height:2.85vh}
+}
+@media(min-width:1280px) and (min-height:720px) and (max-height:850px){
+ #workbench .weather-machine {grid-template-columns:16% minmax(0,1fr) 16%}
+ #workbench .weather-assembly {width:100%;height:calc(100vh - 449px);aspect-ratio:auto}
+ #workbench .weather-command-rail {padding:1px;gap:1px}
+ #workbench .weather-command-rail .control-bank {padding:1px;margin:0}
+ #workbench .weather-command-rail .tools {margin:0;gap:1px}
+ #workbench .weather-command-rail .tools>button,#workbench .weather-command-rail h3 {min-height:0;padding:2px;font-size:11px;line-height:1.1;margin:0}
+ #workbench .weather-front-controls h3 {display:none}
+ #workbench .weather-assembly .weather-rotary-slot {--front-rotary:23px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto}
+ #workbench .weather-assembly .weather-rotary-slot>span {grid-column:1;font-size:11px}
+ #workbench .environment-weather>.tools button {padding-inline:2px;font-size:11px}
+}
+@media(min-width:1280px) and (min-height:720px) and (max-height:850px){
+ #workbench .weather-front-controls>.sheet>header {display:none}
+ #workbench .weather-front-controls :is(.sheet,.weather-front-adjust,.weather-adjust,.weather-rotary-slot) {padding:0;margin:0;min-height:0}
+ #workbench .weather-front-controls .weather-rotary-slot {grid-template-columns:1.25fr 1fr auto}
+ #workbench .weather-assembly .weather-histogram-well .instrument>header {font-size:10px;line-height:1;padding:1px;white-space:nowrap}
+ #workbench .weather-assembly .weather-histogram-well .instrument>header small {font-size:9px}
+ #workbench .weather-info-well .sheet>header {display:none}
+ #workbench .weather-info-well :is(.sheet,.display-bank,.display-bank>*) {padding:0;margin:0}
+}
+
+@media(min-width:1160px) and (min-height:660px) and (max-height:759px){
+ #workbench .environment-console.environment-sensors>.sensor-assembly {margin-top:128px;height:265px}
+ #workbench .sensor-assembly>.sensor-command-deck {top:-126px}
+ #workbench .sensor-assembly .sensor-command-bank .tools>button {padding:2px}
+}
+
+@media(min-width:1160px) and (min-height:660px) and (max-height:759px){
+ #workbench .sensor-assembly .sensor-ledger-well .sensor-table th {white-space:nowrap}
+ #workbench .sensor-assembly .sensor-ledger-well .sensor-table :is(td,th) {padding-inline:1px}
+}#workbench .recorder95 {
+ display:flex;justify-content:space-evenly;align-items:center;gap:4px;padding:.22rem;
+ background:#e5d7b9 url(assets/rf95-materiais-fotograficos.png) 100% 0/400% 200%;
+ border:3px ridge #f4e6ca;box-shadow:inset 0 0 .24rem #31261588;
+}
+#workbench .recorder95>div {display:grid;justify-items:center;align-content:center;gap:.27rem;flex:1;min-width:0}
+#workbench .recorder95 b {color:#fff1ca;text-shadow:0 1px 3px black;background:#312d26;padding:.2em .4em;font:700 clamp(11px,.7vw,29px) Tahoma;text-transform:uppercase;letter-spacing:.04em}
+#workbench .recorder95 output {font:bold clamp(11px,.74vw,30px) Consolas;color:#ffe390;background:#151a17;border:2px inset #cab994;padding:.16em .48em}
+#workbench .recorder95 [data-recorder] {
+ width:clamp(62px,6.6vw,255px);aspect-ratio:1;height:auto;min-height:0;border:0;border-radius:50%;padding:0;touch-action:none;cursor:grab;
+ background:transparent;box-shadow:none;display:grid;place-items:center;
+}
+#workbench .recorder95 [data-recorder] span {
+ display:block;width:88%;aspect-ratio:1;border-radius:50%;
+ background:#151515 url(assets/rf95-pecas-radio-v3.png) 94.7% 92.77% /603.333% 452.5%;
+ transform:rotate(var(--shaft));transition:transform 150ms cubic-bezier(.2,.65,.25,1);
+ box-shadow:0 0 0 .15em #504638,0 0 0 .26em #a39c90;
+}
+#workbench .recorder95 [data-recorder] span::after {content:'';display:block;position:absolute;top:6%;left:48%;width:4%;height:23%;background:ivory;box-shadow:1px 1px 2px #111}
+#workbench .recorder95 [data-recorder]:active {cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+ #workbench .recorder95 [data-recorder]:active {scale:.975}
+ #workbench .recorder95 [data-recorder].is-turning span {transition-duration:46ms}
+}
+#workbench .recorder95 [data-recorder]:focus-visible {outline:3px solid #143c8a}
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .environment-sensors {display:grid;grid-template-columns:12% minmax(0,1fr);gap:.28rem}
+ #workbench .environment-sensors>* {grid-column:1/-1}
+ #workbench .environment-sensors>.recorder95 {grid-column:1;flex-direction:column;margin:0}
+ #workbench .environment-sensors>.sensor-assembly {grid-column:2;margin:0}
+ #workbench .environment-sensors .sensor-command-bank .tools button {
+ background:#191c1f url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;
+ color:#fff3ce;text-shadow:0 1px 1px black;border:1px solid #30251a;padding:.36em .5em;
+ }
+ #workbench .environment-sensors .sensor-command-bank .tools button[aria-pressed=true]{background-position-x:66.667%;color:#a7ffcb}
+ #workbench .environment-sensors .sensor-command-bank .tools button:active{background-position-x:33.333%}
+ #workbench .environment-sensors .sensor-command-bank .tools button[aria-pressed=true]:active{background-position-x:100%}
+}
+@media(prefers-reduced-motion:reduce){#workbench .recorder95 [data-recorder] span {transition:none}}
+
+#workbench .recorder95 [data-recorder] {
+ background:repeating-conic-gradient(from -130deg,#211d17 0 1.4deg,transparent 1.4deg 13deg);
+}
+#workbench .recorder95 [data-recorder] span {width:83%}
+.weather-command-rail canvas[data-film] {display:none}
+@media(min-width:1800px) and (min-height:960px){
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button {
+  background:#161d24 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200% no-repeat;
+  color:#f7edcc;border:1px solid #232624;text-shadow:0 1px 2px #111;
+  box-shadow:0 2px 3px #21190e88;transition:translate 100ms ease-out;
+ }
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button[aria-pressed=true] {background-position:66.667% 0;color:#b4ffec}
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button[data-action=acquire] {background-position:66.667% 100%}
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button:enabled:active {background-position-x:33.333%;translate:0 2px;transition-duration:20ms}
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button:is([aria-pressed=true],[data-action=acquire]):enabled:active {background-position-x:100%}
+ #workbench .weather-command-rail canvas[data-film] {
+  display:block;width:90%;height:auto;aspect-ratio:1.5;margin:0 auto .19rem;
+  background:#08131a;box-shadow:0 0 0 1px #69665f;pointer-events:none;
+ }
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button[aria-pressed=true] canvas {outline:2px solid #ffda65}
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button:disabled {color:#969897}
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button:focus-visible {outline:2px solid #ffdc72;outline-offset:-3px}
+ #workbench .environment-weather .weather-assembly .weather-rotary-slot {--front-rotary:5.15vh}
+}
+@media(prefers-reduced-motion:no-preference){
+ #workbench .environment-weather [data-weather-rotary] span {transition:transform 136ms cubic-bezier(.18,.6,.22,1)}
+ #workbench .environment-weather [data-weather-rotary].is-turning span {transition-duration:40ms}
+}
+
+#workbench .recorder95 .sample95 {font-size:clamp(10px,.64vw,25px);color:#adffdb;white-space:normal;text-align:center}
+#workbench .recorder95 [data-recorder] span {position:relative}
+@media(prefers-reduced-motion:reduce) {
+ #workbench .environment-weather .weather-command-rail .control-bank .tools>button:enabled:active {transition:none;translate:none}
+}
+
+@media(min-width:1800px) and (min-height:960px){#workbench .environment-weather .weather-rotary-limits {bottom:.47rem;left:-.48rem;right:-.48rem}}
+
+.environment-weather .environment-raster {cursor:crosshair}
+.environment-weather .environment-raster:focus-visible {outline:2px solid gold;outline-offset:-3px}
+#workbench .lens95 {display:grid;gap:.15em;margin:.2em;padding:.3em;border:2px inset #988974;color:#ffdfa2;text-align:center;background:#161a1a url(assets/rf95-clima-hardware.png) 33.333% 0/400% 200%;font:700 clamp(10px,.66vw,28px) Consolas}
+.lens95>div {position:relative;width:min(100%,12vh);margin:auto;line-height:0;border:3px ridge #a59b81;background:#060a0a}
+.lens95 canvas {width:100%;aspect-ratio:1;height:auto;image-rendering:pixelated}
+.lens95>div::after {content:'';position:absolute;inset:47%;border:1px solid #fff;box-shadow:0 0 0 1px #000}
+.lens95 nav {display:grid;grid-template-columns:repeat(3,1fr);gap:.2em}
+#workbench .lens95 button {padding:.15em 0;min-width:0;font:inherit;color:#171713;background:#cecabb}
+#workbench .lens95 button[aria-pressed=true] {background:#002486;color:white;border-style:inset}
+#lensRGB95 {color:#8efac8}
+
+.environment-weather .environment-raster .lens-marker95 {position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);border:1px solid #ffec77;outline:1px solid #191815;box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){.lens-marker95 {transition:width .14s,height .14s,left .14s,top .14s}}
+
+/* Clima • instrumentos de leitura */
+#workbench .environment-weather .weather-desk .weather-photometer svg{
+ background:#ece1bd url(assets/rf95-mostradores-medidor-rf-v1.png) 0 0/200% 200% no-repeat;
+}
+#workbench .environment-weather .weather-desk [data-photometer=band] svg{background-position:0 100%}
+#workbench .weather-photometer svg line{stroke:#45341c;stroke-width:.75}
+#workbench .weather-photometer svg line.major{stroke:#281a09;stroke-width:1.35}
+#workbench .weather-photometer svg text{fill:#1c1b12;stroke:none;font:700 8px Tahoma;text-anchor:middle}
+#workbench .weather-photometer .weather-needle{filter:sepia(1) saturate(10) hue-rotate(-44deg) brightness(.74) contrast(1.25) drop-shadow(.5px .6px .45px #241000a0)}
+#workbench .weather-photometer output{padding:.28em .3em;text-align:center;background:#210e08 url(assets/rf95-contador-arquivo-v1.png) center/100% 100%;color:#ffce77;font:bold clamp(12px,.77vw,35px) Consolas}
+#weatherReadings .weatherDrum95{display:grid;justify-items:center;align-content:center;gap:.22em;padding:.25em .08em;color:#ffebba;background:#292826 url(assets/rf95-materiais-fotograficos.png) 33.333% 0/400% 200%;border:2px ridge #887c64;font:700 clamp(10px,.58vw,27px) Consolas}
+#weatherReadings .weatherDrum95 strong{display:flex;justify-content:center;gap:1px;width:94%;padding:.14em .02em;background:#120b09 url(assets/rf95-contador-arquivo-v1.png) center/100% 100%;font-size:1.68em;color:#fff3d7}
+#weatherReadings .weatherDrum95 i{font-style:normal;padding:0 .06em;line-height:1.1;background:#131619 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;text-shadow:0 2px 2px black}
+#weatherReadings .weatherDrum95:nth-child(3) i{color:#ffd06d}
+#weatherReadings .weatherDrum95:nth-child(4) i{color:#72ffcd}
+#workbench .lens95>div{border:0;width:min(100%,12vh);padding:4%;background:#141c23 url(assets/rf95-mostradores-medidor-rf-v1.png) 100% 100%/200% 200%;box-sizing:border-box}
+#workbench .lens95 canvas{display:block;outline:1px solid #c1b798}
+.lens95 .reticle95{position:absolute;inset:6%;width:88%;height:88%;stroke:#fff7c9;stroke-width:.53;filter:drop-shadow(1px 1px .5px #000);pointer-events:none}
+#workbench .lens95 output{color:#ffd186;background:#190e0a url(assets/rf95-contador-arquivo-v1.png) center/100% 100%;padding:.12em}
+#workbench .lens95 #lensRGB95{color:#88f5db}
+#workbench .lens95 button{color:#fff4d8;background:#151919 url(assets/rf95-teclas-fotograficas.png) 0 0/400% 200%;border:1px solid #080a0b}
+#workbench .lens95 button[aria-pressed=true]{background-position-x:66.67%;color:#a3ffea}
+#workbench .lens95 button:active{translate:0 2px;background-position-x:33.33%}
+
+#workbench .environment-weather .weather-desk .weather-photometer svg.enamel17{background:none}
+#weatherReadings .weatherDrum95 strong{background:#080808;perspective:250px;padding:.08em;font-size:1.82em}
+#weatherReadings .weatherDrum95 strong i{position:relative;display:inline-block;min-width:.84em;line-height:1.33;background:#121212 url(assets/rf95-flip17.png) center/100% 100%;color:#fff5d9}
+#weatherReadings .weatherDrum95 i:after{content:'';position:absolute;inset:50% 5% auto;border-top:1px solid #080605}
+@media(prefers-reduced-motion:no-preference){
+ #weatherReadings i[data-old]:before{content:attr(data-old);position:absolute;inset:0;clip-path:inset(0 0 50%);background:inherit;animation:old17 .16s ease-in forwards}
+ #weatherReadings i[data-old]{animation:new17 .32s ease-out}
+ @keyframes old17{to{transform:rotateX(-90deg)}}
+ @keyframes new17{0%,48%{clip-path:inset(0 0 49%)}100%{clip-path:inset(0)}}
+}
+
+#workbench .sensors-desk .sensor-photo-meter{position:relative}
+#workbench .sensors-desk .sensor-photo-meter button.meterSelect22{position:absolute;inset:0;z-index:2;background:transparent!important;border:none;box-shadow:none;cursor:pointer;width:100%;height:100%;padding:0}
+#workbench .sensors-desk button.meterSelect22:focus-visible{outline:2px solid #ffdc90;outline-offset:-3px}
+#workbench .sensors-desk button.meterSelect22:active{background:#ffcb7624!important;translate:none}
+#workbench .sensors-desk button.meterSelect22:after,.battery22:before{content:'';display:inline-block;border-radius:50%;width:.58em;height:.58em;border:2px ridge #887954;background:#292923;margin-right:.35em}
+#workbench .sensors-desk button.meterSelect22:after{position:absolute;right:3%;top:8%;font-size:clamp(12px,.7vw,30px)}
+#workbench .sensors-desk button.meterSelect22[aria-pressed=true]:after,.battery22[data-charge=ok]:before{background:#baff63;box-shadow:0 0 .38em #65ed2c}
+.battery22[data-charge=low]:before{background:#ff5831;box-shadow:0 0 .38em #ef4517}
+#workbench .sensor-table tr[data-hit=sensor-row] .row-open{font:inherit;color:inherit;background:none;border:none;box-shadow:none;padding:0;min-height:0;text-align:left}
+#workbench .sensor-table tr[data-hit=sensor-row]{cursor:pointer}
+#workbench .sensor-table tr[data-hit=sensor-row]:hover td{background:#cde0ca;color:#102820}
+#workbench .sensor-table tr[data-hit=sensor-row].selected td{background:#164d46;color:#fff5cd}
+#workbench .environment-sensors>.tools button[data-action=sensor-tab],#workbench .sensor-assembly .sensor-command-bank .tools>button{background:#211e19 url(assets/rf95-key17.png) center/100% 100%;color:#ffedc9;border:0;text-shadow:0 1px 2px black}
+#workbench .environment-sensors>.tools button[aria-pressed=true],#workbench .sensor-assembly .sensor-command-bank .tools>button[aria-pressed=true]{color:#acffd9;box-shadow:inset 0 0 .42em #51af88}
+
+@media(min-width:1800px) and (min-height:1050px){
+ #workbench .sensor-assembly .sensor-ledger-well>.sheet{height:100%;display:flex;flex-direction:column;min-height:0;margin:0;padding-block:0}
+ #workbench .sensor-ledger-well .inside{display:flex;flex-direction:column;min-height:0;flex:1;padding-block:0}
+ #workbench .sensor-ledger-well .sensor-table{flex:1;min-height:4em}
+ #workbench .sensor-ledger-well .sensor-table .scroll{height:100%;max-height:none;overflow:auto;scrollbar-width:thin}
+ #workbench .sensor-ledger-well .hint{margin:.1em;font-size:.72rem}
+}

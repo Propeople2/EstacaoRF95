@@ -1,0 +1,102 @@
+COMPONENTES DE TERCEIROS
+
+O SNAP da bancada usa html-to-image 1.11.13 sob a licença MIT.
+Licença em app/wwwroot/vendor/LICENSE-html-to-image.txt.
+https://github.com/bubkoo/html-to-image/tree/v1.11.13
+
+rtl_433 25.12, compilação oficial Windows x64 estática.
+Versão distribuída pelo projeto em
+https://github.com/merbanan/rtl_433/releases/tag/25.12
+Código, licença e instruções de compilação em
+https://github.com/merbanan/rtl_433/tree/25.12
+O arquivo-fonte correspondente também está em terceiros.
+
+AIS-catcher v0.71 e SatDump 1.2.2, compilações oficiais Windows x64.
+Binários, código e documentação de compilação:
+https://github.com/jvde-github/AIS-catcher/releases/tag/v0.71
+https://github.com/jvde-github/AIS-catcher/tree/v0.71
+https://github.com/SatDump/SatDump/releases/tag/1.2.2
+https://github.com/SatDump/SatDump/tree/1.2.2
+Os arquivos-fonte correspondentes também estão em terceiros.
+
+Satellite.js 6.0.1 (MIT), incluído no aplicativo em wwwroot/vendor.
+https://github.com/shashwatak/satellite-js
+O texto da licença acompanha o módulo local.
+
+Os runtimes oficiais .NET e ASP.NET Core 10.0.15 acompanham a edição
+portátil sob a pasta runtime, com seus avisos e licenças.
+https://dotnet.microsoft.com/download/dotnet/10.0
+
+Analog Devices libiio v0.26, utilitários oficiais Windows VS 2022 x64.
+Versão distribuída pelo projeto em
+https://github.com/analogdevicesinc/libiio/releases/tag/v0.26
+Código, licença e instruções de compilação em
+https://github.com/analogdevicesinc/libiio/tree/v0.26
+O arquivo-fonte correspondente também está em terceiros.
+
+Os mostradores de metal e o ponteiro foram produzidos para o aplicativo
+com geração de imagens. Escalas, gráficos e movimentos são renderizados
+pelo aplicativo a partir da fonte de dados selecionada.
+
+Os decodificadores locais usam as referências ITU-R M.1677 (Morse) e
+ITU-T S.1 (alfabeto telegráfico ITA2):
+https://www.itu.int/rec/R-REC-M.1677/en
+https://www.itu.int/rec/T-REC-S.1/en
+
+FT8/FT4 usa ft8_lib, revisão 9fec6ca39886edbf96f4f5e71edc76da5074e871.
+O ft8_lib usa MIT, com os avisos do Kiss FFT na fonte correspondente.
+https://github.com/kgoba/ft8_lib/tree/9fec6ca39886edbf96f4f5e71edc76da5074e871
+O executável inclui o adaptador de recepção da Estação RF 95. A fonte,
+a revisão e o script de compilação para MSVC acompanham a pasta terceiros.
+Para reproduzir a organização de compilação, extraia a fonte em
+work/ft8-lib-upstream, coloque a revisão em work/ft8-lib-upstream/commit.txt,
+o adaptador em work/EstacaoRF95/distribution e o script em work.
+
+O importador GRC usa js-yaml 5.5.0 sob a licença MIT.
+O aviso de licença acompanha o módulo em app/wwwroot/vendor.
+https://github.com/nodeca/js-yaml
+
+Codec 2 1.2.0, biblioteca dinâmica LGPL-2.1.
+Binário conda-forge win-64 libcodec2 1.2.0 hb66ff0d_3,
+carregado pelo serviço local para reprodução de voz M17.
+A fonte correspondente, a receita com os patches e a licença
+estão na pasta terceiros/codec2. Os runtimes MinGW fornecidos
+para o SatDump também atendem à biblioteca Codec 2.
+https://github.com/drowe67/codec2/tree/1.2.0
+https://conda.anaconda.org/conda-forge/win-64/libcodec2-1.2.0-hb66ff0d_3.conda
+
+HackRF host 2026.01.3 para Windows x64, conda-forge:
+hackrf h2e2b56c_0 e libhackrf0 hfd05255_0, GPL-2.0-or-later.
+O conjunto usa libusb 1.0.29 h1839187_0 (LGPL-2.1-or-later),
+FFTW 3.3.11 nompi_h6877c38_100 e libwinpthread
+12.0.0.r4.gg4f2fc60ca h11686cb_11 (MIT / BSD-3-Clause-Clear).
+As receitas, patches, hashes e licenças ficam em terceiros/hackrf.
+As fontes correspondentes do host HackRF, FFTW e libusb acompanham
+o ZIP. A receita de libwinpthread aponta para MinGW-w64 dc42231f0.
+https://github.com/conda-forge/hackrf-feedstock
+https://github.com/greatscottgadgets/hackrf/releases/tag/v2026.01.3
+https://github.com/mingw-w64/mingw-w64/commit/dc42231f0
+
+mpegts.js 1.8.2, Apache License 2.0, distribuído como JavaScript do navegador.
+O pacote inclui um ajuste local para a configuração explícita de HE-AAC em LATM.
+Os avisos da biblioteca e do es6-promise 4.2.8 (MIT) estão em app/wwwroot/vendor.
+O monitor usa a biblioteca para reproduzir arquivos locais H.264.
+https://github.com/xqq/mpegts.js/releases/tag/v1.8.2
+
+xng 0.35.0 para Windows x64, MIT ou Apache License 2.0.
+O binário, os avisos e o manifesto SHA-256 ficam em app/tools/xng.
+A Estação chama o modo de decodificação de arquivos pela saída JSON local.
+https://github.com/airframesio/xng/releases/tag/v0.35.0
+
+samedec 0.4.2 para Windows x64, MIT ou Apache License 2.0.
+O binário, as licenças e o manifesto SHA-256 ficam em app/tools/samedec.
+A Estação chama o motor localmente com áudio PCM de arquivo.
+https://github.com/cbs228/sameold/releases/tag/samedec-0.4.2
+
+Decodificador JS8Call 2.3.1 em modo de arquivo, GPL versão 3.
+Executável omitido nesta beta. As fontes,
+o adaptador, a receita da compilação e os hashes ficam em terceiros/js8.
+https://github.com/js8call/js8call/tree/v2.3.1
+TSDuck 3.45-4798 para Windows x64. O tuner terrestre usa tsp, plugins dvb e until e as bibliotecas tscore e tsduck. Licenças no portátil em app/tools/tsduck/LICENSE.txt e OTHERS.txt. Origem: https://tsduck.io/download/tsduck/
+SoapySDR ABI 0.8, distribuição conda-forge, licença Boost em app/tools/soapy/LICENSE_1_0.txt. O auxiliar soapy-receive foi compilado para esta estação usando a API de recepção. O preparador opcional guarda os avisos de cada pacote junto dos módulos.
+
